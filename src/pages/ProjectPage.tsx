@@ -26,6 +26,7 @@ import { NotFoundPage } from "./NotFoundPage";
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"] as const;
 const ORDERED_FOLIO_SLUGS = [
+  "remarque",
   "still-life",
   "an-echo-has-no-shape",
   "fallen-valkyrie",
@@ -34,11 +35,12 @@ const ORDERED_FOLIO_SLUGS = [
 ] as const;
 
 const SHEAF_FOLIO_LABELS: Record<string, { en: string; zh: string }> = {
-  "still-life": { en: "I. Still Life", zh: "I · 静物" },
-  "an-echo-has-no-shape": { en: "II. Echo", zh: "II · 回声无形" },
-  "fallen-valkyrie": { en: "III. Fallen Valkyrie", zh: "III · 堕落女武神" },
-  starshore: { en: "IV. Starshore", zh: "IV · 星岸" },
-  "sacred-forest": { en: "V. Sacred Forest", zh: "V · 圣域森林" },
+  remarque: { en: "I. Remarque", zh: "I · Remarque" },
+  "still-life": { en: "II. Still Life", zh: "II · 静物" },
+  "an-echo-has-no-shape": { en: "III. Echo", zh: "III · 回声无形" },
+  "fallen-valkyrie": { en: "IV. Fallen Valkyrie", zh: "IV · 堕落女武神" },
+  starshore: { en: "V. Starshore", zh: "V · 星岸" },
+  "sacred-forest": { en: "VI. Sacred Forest", zh: "VI · 圣域森林" },
 };
 
 function toRoman(n: number): string {

@@ -130,7 +130,7 @@ export function GalleryPage() {
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div>
               <p className="font-numeral text-[12.5px] font-bold tracking-[0.22em] text-warm uppercase">
-                {text("ARCHIVE CATALOGUE · XXIX PLATES", "馆藏技术与美术标本目录")}
+                {text("ARCHIVE CATALOGUE · XXX PLATES", "馆藏技术与美术标本目录")}
               </p>
               <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                 {text("Atelier Archive & Visual Studies", "视觉美术与技术拆解画廊")}

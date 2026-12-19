@@ -25,6 +25,17 @@ const routes = [
     lang: "en",
   },
   {
+    path: "/projects/remarque",
+    title: "Remarque | Leficious",
+    description:
+      "A 20-30 minute narrative tattooing game about reading the person in the chair, balancing numeric line precision against unspoken guest comfort across five days of ink and small talk.",
+    image: "/projects/remarque/hero-poster.webp",
+    imageWidth: 1920,
+    imageHeight: 1080,
+    schemaType: "CreativeWork",
+    lang: "en",
+  },
+  {
     path: "/projects/still-life",
     title: "Still Life | Leficious",
     description:
@@ -107,6 +118,17 @@ const routes = [
     imageWidth: 1200,
     imageHeight: 630,
     schemaType: "ProfilePage",
+    lang: "zh-CN",
+  },
+  {
+    path: "/zh/projects/remarque",
+    title: "Remarque | Leficious",
+    description:
+      "一款 20 至 30 分钟的叙事纹身游戏：在周一至周五的五日闲聊与落墨之间，权衡屏幕上显性的描线精度与椅上客人无声的舒适度。",
+    image: "/projects/remarque/hero-poster.webp",
+    imageWidth: 1920,
+    imageHeight: 1080,
+    schemaType: "CreativeWork",
     lang: "zh-CN",
   },
   {

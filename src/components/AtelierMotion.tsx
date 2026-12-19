@@ -221,8 +221,8 @@ export function AtelierIntroCurtain({
       criticalImages.push(
         "/reels/game-design-reel-2026.webp",
         "/reels/environment-props-reel-2026.jpg",
+        "/projects/remarque/hero-poster.webp",
         "/projects/still-life/hero-poster.webp",
-        "/projects/an-echo-has-no-shape/hero-poster.webp",
       );
     } else if (cleanPath === "/about") {
       criticalImages.push("/about/lefi-shan-portrait.webp");

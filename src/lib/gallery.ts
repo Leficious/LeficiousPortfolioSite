@@ -58,6 +58,42 @@ export type GalleryEntry = {
 
 export const galleryEntries: GalleryEntry[] = [
   {
+    id: "remarque",
+    title: "Remarque",
+    description:
+      "A 20-30 minute narrative tattooing game about reading the person in the chair, balancing numeric Precision% against diegetic guest comfort across five days of ink and small talk.",
+    contribution:
+      "Lead Game Designer & sole Writer: Nov 6 concept pivot, competing-values loop & 3x3 review matrix, 6,851-word script (280 VO lines, 12 choices, 28 reviews), audio/VO direction, Lumi design, and USC usability lab analysis",
+    software: ["Unity", "C#"],
+    year: "2026",
+    tags: ["Technical Design", "2D", "Realtime"],
+    cover: "/projects/remarque/hero-poster.webp",
+    coverAlt: "Remarque official trailer key art showing the four walk-in parlor guests inside the side-street atelier",
+    aspect: "landscape",
+    pinned: true,
+    projectUrl: "/projects/remarque",
+    projectLabel: "View full GDD, script & case study",
+    media: [
+      { type: "image", src: "/projects/remarque/hero-poster.webp", alt: "Remarque official trailer key visual featuring Mise, Lumi, Coda, and Vector" },
+      { type: "image", src: "/projects/remarque/banner-atelier.webp", alt: "Remarque atelier signboard banner" },
+      { type: "youtube", url: "https://www.youtube.com/watch?v=UytIRl5J6LA", title: "Remarque official launch trailer" },
+      { type: "youtube", url: "https://www.youtube.com/watch?v=cMppv1KGz2w", title: "Remarque full 27-minute walkthrough" },
+      { type: "image", src: "/projects/remarque/map-01-week-architecture.webp", alt: "Remarque 5-day String-of-Pearls and Competing-Values architectural blueprint" },
+      { type: "image", src: "/projects/remarque/shot-01-title-open.webp", alt: "Living dawn storefront title screen where tracing OPEN begins the game" },
+      { type: "image", src: "/projects/remarque/shot-02-epi-letter.webp", alt: "Mentor Epicurious's wax-sealed opening letter" },
+      { type: "image", src: "/projects/remarque/shot-04-mise-choice.webp", alt: "Day 1 Mise burger tracing paused into release-gated 3-choice dialogue prompt" },
+      { type: "image", src: "/projects/remarque/shot-05-lumi-koi.webp", alt: "Day 2 Lumi Pisces-koi tracing with Mood Face Circle and Precision% HUD" },
+      { type: "image", src: "/projects/remarque/shot-06-lumi-persona.webp", alt: "Day 2 Lumi switching into SugarLumi persona typography and portrait" },
+      { type: "image", src: "/projects/remarque/shot-07-coda-stamp.webp", alt: "Day 3 Coda aligning the swallow stencil over her faded musical staff" },
+      { type: "image", src: "/projects/remarque/shot-08-coda-review.webp", alt: "Day 3 Coda 5-star Goggle Maps review card and Polaroid snapshot" },
+      { type: "image", src: "/projects/remarque/shot-09-vector-fatigue.webp", alt: "Day 4 Vector origami crane under double-vision exhaustion vignette" },
+      { type: "image", src: "/projects/remarque/shot-10-friday-freehand.webp", alt: "Day 5 silent freehand self-tattoo with complete UI subtraction" },
+      { type: "image", src: "/projects/remarque/shot-11-polaroid-credits.webp", alt: "Five-Polaroid corkboard wall and live interactive Open Margin Credits" },
+      { type: "image", src: "/projects/remarque/chart-01-survey-progression.webp", alt: "Playtest survey progression comparing Informal Nov (4.02) vs Dec 4 USC Lab (4.18)" },
+      { type: "image", src: "/projects/remarque/chart-02-difficulty-pacing.webp", alt: "Difficulty shift and 15-minute lab pacing coverage analysis" },
+    ],
+  },
+  {
     id: "still-life",
     title: "Still Life",
     description:

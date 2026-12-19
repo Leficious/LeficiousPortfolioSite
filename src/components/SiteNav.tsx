@@ -4,8 +4,9 @@ import { projects } from "../lib/projects";
 import { AstrolabeCrest } from "./AtelierChrome";
 import { B04ColophonSeal, LeficiousWordmark } from "./BrandMark";
 
-const ROMAN = ["I", "II", "III", "IV", "V"] as const;
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"] as const;
 const FOLIO_SLUGS = [
+  "remarque",
   "still-life",
   "an-echo-has-no-shape",
   "fallen-valkyrie",
@@ -38,8 +39,8 @@ export function SiteNav({ activeFolioSlug, onSelectFolioSlug, detentStep = 0 }: 
   const renderCoinMedallion = (label: string, active: boolean, isReel = false) => (
     <span
       style={{ borderRadius: "50%" }}
-      className={`relative flex h-9.5 w-9.5 items-center justify-center border-2 font-display ${
-        isReel ? "text-[11.5px]" : "text-[15.5px]"
+      className={`relative flex h-9 w-9 items-center justify-center border-2 font-display ${
+        isReel ? "text-[11px]" : "text-[14.5px]"
       } tracking-wider transition-colors duration-200 ${
         active
           ? "border-[#fff2d4] bg-gradient-to-b from-[#fbf3e2] to-[#dfd0b2] font-bold text-[#8f1616] shadow-[0_4px_12px_rgba(0,0,0,0.85),0_0_0_2px_#6e1515,inset_0_1px_0_rgba(255,255,255,0.9)]"
@@ -91,8 +92,8 @@ export function SiteNav({ activeFolioSlug, onSelectFolioSlug, detentStep = 0 }: 
           </span>
         </Link>
 
-        {/* Center Chased-Bronze & Ivory-Enamel Coin Medallions (Reel + Folios I - V) */}
-        <nav aria-label={text("Showcase Reel & Case Folios I to V", "年度集锦与档案卷一至五")} className="flex w-full flex-col items-center">
+        {/* Center Chased-Bronze & Ivory-Enamel Coin Medallions (Reel + Folios I - VI) */}
+        <nav aria-label={text("Showcase Reel & Case Folios I to VI", "年度集锦与档案卷一至六")} className="flex w-full flex-col items-center">
           <div className="mb-1.5 flex items-center gap-1">
             <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-rubric" />
             <span className="font-display text-[11.5px] font-bold tracking-[0.18em] text-[#d8b47c] uppercase">
@@ -101,7 +102,7 @@ export function SiteNav({ activeFolioSlug, onSelectFolioSlug, detentStep = 0 }: 
             <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-rubric" />
           </div>
 
-          <div className="flex w-full flex-col items-center gap-1.5 py-0.5">
+          <div className="flex w-full flex-col items-center gap-1 py-0.5">
             {isHome && onSelectFolioSlug ? (
               <button
                 type="button"

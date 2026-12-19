@@ -32,10 +32,25 @@ type FolioBoardMeta = {
 };
 
 const BOARD_META: Record<string, FolioBoardMeta> = {
-  "still-life": {
+  remarque: {
     roman: "I",
-    tabShortEn: "I. Still Life",
-    tabShortZh: "I · 静物",
+    tabShortEn: "I. Remarque",
+    tabShortZh: "I · Remarque",
+    subtitleEn: "Narrative Tattooing & Dexterity Game",
+    subtitleZh: "叙事纹身与手感交互游戏",
+    cinemaThumbSrc: "/projects/remarque/hero-poster.webp",
+    plateSrc: "/projects/remarque/map-01-week-architecture.webp",
+    plateSrcZh: "/projects/remarque/map-01-week-architecture-zh.webp",
+    plateMode: "ink",
+    plateLabelEn: "5-Day Architecture & Loop",
+    plateLabelZh: "五日架构与双轴循环图",
+    telemetryEn: ["5-Day Story Arc", "6,851-Word Script", "280 VO · 9 Fonts"],
+    telemetryZh: ["五日叙事弧线", "6,851 字主线剧本", "280 配音 · 9 字体"],
+  },
+  "still-life": {
+    roman: "II",
+    tabShortEn: "II. Still Life",
+    tabShortZh: "II · 静物",
     subtitleEn: "First-Person Surrealist Puzzle Game",
     subtitleZh: "第一人称超现实空间解谜游戏",
     cinemaThumbSrc: "/projects/still-life/hero-poster.webp",
@@ -48,9 +63,9 @@ const BOARD_META: Record<string, FolioBoardMeta> = {
     telemetryZh: ["配重与护送解谜", "5 座展厅关卡", "零对白 · 零 UI"],
   },
   "an-echo-has-no-shape": {
-    roman: "II",
-    tabShortEn: "II. Echo",
-    tabShortZh: "II · 回声无形",
+    roman: "III",
+    tabShortEn: "III. Echo",
+    tabShortZh: "III · 回声无形",
     subtitleEn: "First-Person Echolocation Puzzle Game",
     subtitleZh: "第一人称回声定位解谜游戏",
     cinemaThumbSrc: "/projects/an-echo-has-no-shape/hero-poster.webp",
@@ -63,9 +78,9 @@ const BOARD_META: Record<string, FolioBoardMeta> = {
     telemetryZh: ["无常驻视野", "单键声波探路", "3 大声学解谜区"],
   },
   "fallen-valkyrie": {
-    roman: "III",
-    tabShortEn: "III. Fallen Valkyrie",
-    tabShortZh: "III · 堕落女武神",
+    roman: "IV",
+    tabShortEn: "IV. Fallen Valkyrie",
+    tabShortZh: "IV · 堕落女武神",
     subtitleEn: "3D Action Combat Prototype",
     subtitleZh: "3D 动作战斗原型",
     cinemaThumbSrc: "/projects/fallen-valkyrie/cover.avif",
@@ -77,9 +92,9 @@ const BOARD_META: Record<string, FolioBoardMeta> = {
     telemetryZh: ["三阶段 Boss AI", "双武器姿态切换", "受击方向硬直"],
   },
   starshore: {
-    roman: "IV",
-    tabShortEn: "IV. Starshore",
-    tabShortZh: "IV · 星岸",
+    roman: "V",
+    tabShortEn: "V. Starshore",
+    tabShortZh: "V · 星岸",
     subtitleEn: "3D Action-RPG Prototype",
     subtitleZh: "3D 动作角色扮演原型",
     cinemaThumbSrc: "/projects/starshore/hero-poster.jpg",
@@ -91,9 +106,9 @@ const BOARD_META: Record<string, FolioBoardMeta> = {
     telemetryZh: ["陆空无缝战斗", "半自动索敌", "背包与商店系统"],
   },
   "sacred-forest": {
-    roman: "V",
-    tabShortEn: "V. Sacred Forest",
-    tabShortZh: "V · 圣域森林",
+    roman: "VI",
+    tabShortEn: "VI. Sacred Forest",
+    tabShortZh: "VI · 圣域森林",
     subtitleEn: "Unreal Engine 5 Stylized Environment",
     subtitleZh: "Unreal Engine 5 风格化场景",
     cinemaThumbSrc: "/projects/sacred-forest/cover.avif",
@@ -107,6 +122,7 @@ const BOARD_META: Record<string, FolioBoardMeta> = {
 };
 
 const ORDERED_SLUGS = [
+  "remarque",
   "still-life",
   "an-echo-has-no-shape",
   "fallen-valkyrie",
@@ -128,7 +144,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
   const [playingVideo, setPlayingVideo] = useState(false);
   const [activeReelKind, setActiveReelKind] = useState<"design" | "environment">("design");
   const [folioSwitchCount, setFolioSwitchCount] = useState(0);
-  const lastProjectSlugRef = useRef<string>("still-life");
+  const lastProjectSlugRef = useRef<string>("remarque");
   const blueprintBoxRef = useRef<HTMLDivElement>(null);
   const loupeRef = useRef<HTMLDivElement>(null);
   const loupeImgRef = useRef<HTMLImageElement>(null);
@@ -147,9 +163,9 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
     orderedProjects.findIndex((p) => p.slug === (isReelActive ? lastProjectSlugRef.current : activeFolioSlug)),
   );
   const activeProject = orderedProjects[currentProjectIndex];
-  const activeMeta = BOARD_META[activeProject.slug] ?? BOARD_META["still-life"];
+  const activeMeta = BOARD_META[activeProject.slug] ?? BOARD_META["remarque"];
 
-  // On the landing Reel spread, flank the showcase with Flagship Folios I (Still Life) and II (Echo)
+  // On the landing Reel spread, flank the showcase with Flagship Folios I (Remarque) and II (Still Life)
   const leftBgProject = isReelActive
     ? orderedProjects[0]
     : orderedProjects[(currentProjectIndex + 1) % orderedProjects.length];
@@ -484,8 +500,8 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                           </div>
                         </div>
 
-                        {/* 5 Single-Row Embossed Case-Folio Index Tickets (proportional flex so III. Fallen Valkyrie never cramps) */}
-                        <div className="flex flex-wrap items-stretch gap-1.5 sm:flex-nowrap">
+                        {/* 6 Symmetrical Embossed Case-Folio Index Tickets (3x2 grid so every folio title breathes cleanly) */}
+                        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
                           {orderedProjects.map((proj) => {
                             const shortLabel = isChinese
                               ? BOARD_META[proj.slug].tabShortZh
@@ -495,7 +511,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                                 key={proj.slug}
                                 type="button"
                                 onClick={() => selectBinder(proj.slug)}
-                                className="victorian-ticket victorian-ticket-vellum victorian-ticket-vellum-interactive embossed-ticket flex-1 cursor-pointer bg-[#fcf7eb] px-2 py-2 text-center font-display text-[12.5px] font-bold tracking-[0.02em] whitespace-nowrap text-parchment-ink transition-colors hover:bg-[#15100c] hover:text-[#f7f0e2] sm:flex-auto xl:px-2.5 xl:text-[13px] 2xl:text-[13.5px]"
+                                className="victorian-ticket victorian-ticket-vellum victorian-ticket-vellum-interactive embossed-ticket cursor-pointer bg-[#fcf7eb] px-2 py-2 text-center font-display text-[12.5px] font-bold tracking-[0.02em] whitespace-nowrap text-parchment-ink transition-colors hover:bg-[#15100c] hover:text-[#f7f0e2] xl:px-2.5 xl:text-[13px] 2xl:text-[13.5px]"
                               >
                                 {shortLabel}
                               </button>
@@ -541,7 +557,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                           </div>
                         </button>
 
-                        {/* Cohesive Museum Ebony-Morocco Doorways into Gallery (29 Plates) & About / Dossier */}
+                        {/* Cohesive Museum Ebony-Morocco Doorways into Gallery (30 Plates) & About / Dossier */}
                         <div className="flex flex-col gap-2.5">
                           <Link
                             to={localizedPath("/gallery")}
@@ -551,7 +567,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                             <div className="min-w-0">
                               <p className="flex items-center gap-2 font-display text-[15px] font-bold tracking-[0.09em] whitespace-nowrap text-[#f7f0e2] uppercase group-hover:text-white">
                                 <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e8c78c]" />
-                                {text("Gallery · 29 Plates", "作品画廊 · 29 件")}
+                                {text("Gallery · 30 Plates", "作品画廊 · 30 件")}
                               </p>
                               <p className="mt-0.5 truncate font-display text-[15px] italic text-[#ded1bc]">
                                 {text(
@@ -795,7 +811,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
       {/* Bottom Folio Hint Bar */}
       <div className="relative z-20 mt-2 flex items-center justify-center gap-3 text-[14px] text-[#d8cbb6] 2xl:mt-4">
         <span className="font-numeral text-[12.5px] font-semibold tracking-[0.18em] text-warm uppercase">
-          {text("CASE INDEX", "卷宗索引")} {isReelActive ? "00" : activeMeta.roman} / V
+          {text("CASE INDEX", "卷宗索引")} {isReelActive ? "00" : activeMeta.roman} / VI
         </span>
         <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-rubric" />
         <span className="hidden font-display italic sm:inline">

@@ -15,7 +15,13 @@ export type EchoGddWidgetId =
   | "still-life-room2-combinatorics"
   | "still-life-room3-foundry-system"
   | "still-life-subversion-arc"
-  | "still-life-shader-telemetry";
+  | "still-life-shader-telemetry"
+  | "remarque-pivot-and-pillars"
+  | "remarque-week-progression"
+  | "remarque-competing-values-matrix"
+  | "remarque-script-and-audio-dossier"
+  | "remarque-rupture-release-timeline"
+  | "remarque-iteration-log";
 
 export function EchoGddWidget({ id }: { id: EchoGddWidgetId }) {
   switch (id) {
@@ -45,6 +51,18 @@ export function EchoGddWidget({ id }: { id: EchoGddWidgetId }) {
       return <StillLifeSubversionDiagram />;
     case "still-life-shader-telemetry":
       return <StillLifeShaderDrawer />;
+    case "remarque-pivot-and-pillars":
+      return <RemarquePivotAndPillarsDiagram />;
+    case "remarque-week-progression":
+      return <RemarqueWeekProgressionDiagram />;
+    case "remarque-competing-values-matrix":
+      return <RemarqueCompetingValuesDiagram />;
+    case "remarque-script-and-audio-dossier":
+      return <RemarqueScriptAndAudioDrawer />;
+    case "remarque-rupture-release-timeline":
+      return <RemarqueRuptureReleaseDiagram />;
+    case "remarque-iteration-log":
+      return <RemarqueIterationLogDiagram />;
   }
 }
 
@@ -943,5 +961,629 @@ function StillLifeShaderDrawer() {
         </table>
       </div>
     </SpecDrawer>
+  );
+}
+
+/* ============================================================================
+ * REMARQUE - NATIVE ARCHITECTURAL DIAGRAMS & SCRIPT DOSSIERS
+ * ========================================================================== */
+
+function RemarquePivotAndPillarsDiagram() {
+  const { text } = useLanguage();
+
+  const pillars = [
+    {
+      index: "01",
+      title: text("Precision vs. Presence", "精度与在场感"),
+      body: text(
+        "What happens when the numeric score (Precision%) rewards obsessive speed and line lock, while the person in the chair quietly suffers?",
+        "当界面上唯一的数字指标（精度%）奖励极致线条控制时，坐在椅上的客人却在悄悄忍痛，玩家该如何取舍？",
+      ),
+    },
+    {
+      index: "02",
+      title: text("Cover-Up vs. Erasure", "覆绘而非抹除"),
+      body: text(
+        "Every walk-in arrives carrying an awkward bet, an old scar, a faded band tattoo, or a crumpled crane. Ink reframes a flaw without erasing it.",
+        "每位访客都带着遗憾或印记而来：赌注、旧疤、褪色的五线谱、压皱的纸鹤。纹身不是抹除过去，而是重塑它的意义。",
+      ),
+    },
+    {
+      index: "03",
+      title: text("Routine, Rupture, Release", "日常、断裂与释放"),
+      body: text(
+        "Three routine days build perfectionist muscle memory, Thursday shatters it under exhaustion, and Friday strips away every stencil and score bar.",
+        "前三天建立精准描线的惯性，周四在过劳中令完美主义崩断，周五撤去所有模板与分数条，归还自由落针。",
+      ),
+    },
+  ];
+
+  const professions = [
+    {
+      role: text("Piercer", "穿孔师"),
+      action: text("Single sudden puncture", "瞬间单点穿刺"),
+      permanence: text("Too fast for sustained small talk", "动作过快，难以承载长段闲聊"),
+      verdict: text("Rejected", "淘汰"),
+      selected: false,
+    },
+    {
+      role: text("Medical Therapist", "临床治疗师"),
+      action: text("Pure verbal counseling", "纯口头问诊对话"),
+      permanence: text("Weak tactile dexterity verb", "缺乏具身手感与操作张力"),
+      verdict: text("Rejected", "淘汰"),
+      selected: false,
+    },
+    {
+      role: text("Pharmacist", "药剂师"),
+      action: text("Sorting & dispensing bottles", "分拣与配药"),
+      permanence: text("Transactional; lacks intimate permanence", "偏交易流程，缺少私人留痕"),
+      verdict: text("Rejected", "淘汰"),
+      selected: false,
+    },
+    {
+      role: text("Tattoo Artist", "纹身师"),
+      action: text("Sustained tracing on skin + live conversation", "贴肤描线 + 实时对话"),
+      permanence: text("Permanent mark; merges dexterity, pain & empathy", "永久留痕；融合精度、痛感与共情"),
+      verdict: text("Selected (Nov 6)", "最终选定 (11/6)"),
+      selected: true,
+    },
+  ];
+
+  return (
+    <div className="my-8 space-y-4">
+      <DiagramFrame
+        title={text("Three Core Design Questions", "三大核心设计命题")}
+        subtitle={text("Remarque = 'Marginal Sketch' · 'Notice' · 'Re-mark'", "Remarque 三重语义：版画余笔 · 留意倾听 · 重绘印记")}
+      >
+        <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
+          {pillars.map((p) => (
+            <div key={p.index} className="bg-background/85 p-4">
+              <span className="font-numeral tabular-nums text-[13.5px] text-warm">{p.index}</span>
+              <h4 className="mt-1.5 font-display text-[16px] font-semibold text-foreground">{p.title}</h4>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </DiagramFrame>
+
+      <div className="overflow-x-auto border border-border bg-surface">
+        <table className="w-full min-w-[640px] border-collapse text-left text-[14.5px]">
+          <thead>
+            <tr className="border-b border-border bg-background/60 font-semibold text-foreground">
+              <th className="p-3.5">{text("Nov 6 Candidate Profession", "11/6 转型备选职业")}</th>
+              <th className="border-l border-border p-3.5">{text("Core Physical Verb", "核心操作动词")}</th>
+              <th className="border-l border-border p-3.5">{text("Narrative & Permanence Fit", "叙事留痕适配度")}</th>
+              <th className="border-l border-border p-3.5">{text("Verdict", "结论")}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {professions.map((row) => (
+              <tr key={row.role} className={row.selected ? "bg-warm/10" : undefined}>
+                <td className="p-3.5 font-medium text-foreground whitespace-nowrap">{row.role}</td>
+                <td className="border-l border-border p-3.5 text-muted-foreground">{row.action}</td>
+                <td className="border-l border-border p-3.5 text-muted-foreground">{row.permanence}</td>
+                <td
+                  className={`border-l border-border p-3.5 font-numeral tabular-nums whitespace-nowrap ${
+                    row.selected ? "font-semibold text-warm" : "text-muted-foreground"
+                  }`}
+                >
+                  {row.verdict}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function RemarqueWeekProgressionDiagram() {
+  const { text } = useLanguage();
+
+  const days = [
+    {
+      day: text("MON · Day 1", "周一 · 第 1 天"),
+      guest: text("Mise (@Mise_LineCook)", "Mise（餐厅厨师）"),
+      design: text("Kids'-menu cheeseburger mascot", "儿童菜单芝士汉堡吉祥物"),
+      twist: text("7-step interactive tutorial; forgiving pace", "7 步交互式教学；宽松节奏与基础描线"),
+      payoff: text("Challenges art elitism ('20 bucks is 20 bucks')", "打破清高傲气：快乐不必高雅"),
+    },
+    {
+      day: text("TUE · Day 2", "周二 · 第 2 天"),
+      guest: text("Lumi (@totally_not_lumi99)", "Lumi（高人气虚拟主播）"),
+      design: text("Pisces-Koi over hidden forearm scar", "双鱼锦鲤（覆盖前臂敏感旧疤）"),
+      twist: text("Unmarked tender zone + Persona font switch", "无标记痛区反馈 + 双人格字体切换"),
+      payoff: text("Teaches reading unspoken wincing over pure speed", "学会读懂无声皱眉，而非埋头冲精度"),
+    },
+    {
+      day: text("WED · Day 3", "周三 · 第 3 天"),
+      guest: text("Coda (@RedEye_Coda)", "Coda（乐队老友）"),
+      design: text("Swallow layered over faded band staff", "雨夜飞燕（叠印在褪色旧五线谱上）"),
+      twist: text("Manual stencil alignment over crooked old ink", "手动对位模板，与十年前歪斜旧线共存"),
+      payoff: text("Reframes imperfection as lived history, not error", "理解“不完美”是岁月故事，而非废稿"),
+    },
+    {
+      day: text("THU · Day 4", "周四 · 第 4 天"),
+      guest: text("Vector (@V.Arch)", "Vector（建筑师 · Epi 同学）"),
+      design: text("Late brother Ori's redrawn origami crane", "亡弟 Ori 的直线重绘折纸鹤"),
+      twist: text("Fatigue double-vision, wrist drift & 90% slip", "过劳重影、手腕漂移与 90% 强制失手"),
+      payoff: text("Rupture: Caliper's slip makes the crane feel alive", "情感断裂：意外失手反而还原弟弟的灵气"),
+    },
+    {
+      day: text("FRI · Day 5", "周五 · 第 5 天"),
+      guest: text("Caliper (11:30 PM After Hours)", "Caliper（深夜 23:30 闭店）"),
+      design: text("Silent freehand self-tattoo on left arm", "左臂无模板自由手绘自纹"),
+      twist: text("Complete UI subtraction (0 stencils, 0 score, 0 BGM)", "彻底撤除 UI：无模板、无精度条、无配乐"),
+      payoff: text("Release: '1st remarque' + Open Margin Credits", "释放收束：寄出回信，在片尾空白处自由落墨"),
+    },
+  ];
+
+  return (
+    <DiagramFrame
+      title={text("Mon - Fri String-of-Pearls Macro Architecture", "周一至周五“串珠式”五日宏架构")}
+      subtitle={text("5 Days · 20 - 30 min full run · Lethe cut Nov 25 to lock 1:1 daily pacing", "5 天完整流程 · 20 - 30 分钟 · 11/25 裁剪第 5 位客源锁定 1:1 节奏")}
+    >
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[700px] border-collapse text-left text-[14.5px]">
+          <thead>
+            <tr className="border-b border-border bg-background/60 font-semibold text-foreground">
+              <th className="p-3">{text("Day", "日程")}</th>
+              <th className="border-l border-border p-3">{text("Guest & Commission", "访客与委托")}</th>
+              <th className="border-l border-border p-3">{text("Mechanical Twist", "机制递进")}</th>
+              <th className="border-l border-border p-3">{text("Emotional Shift", "情绪转折")}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {days.map((d) => (
+              <tr key={d.day}>
+                <td className="p-3 font-numeral tabular-nums text-[13.5px] font-semibold text-warm whitespace-nowrap">
+                  {d.day}
+                </td>
+                <td className="border-l border-border p-3">
+                  <div className="font-medium text-foreground">{d.guest}</div>
+                  <div className="text-[13.5px] text-muted-foreground">{d.design}</div>
+                </td>
+                <td className="border-l border-border p-3 leading-relaxed text-muted-foreground">{d.twist}</td>
+                <td className="border-l border-border p-3 leading-relaxed text-muted-foreground">{d.payoff}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </DiagramFrame>
+  );
+}
+
+function RemarqueCompetingValuesDiagram() {
+  const { text } = useLanguage();
+
+  const samples = [
+    {
+      quadrant: text("High Precision · Low Comfort", "高精度 · 低舒适度"),
+      stars: text("2★ - 3★ (Clinical)", "2★ - 3★（冷酷机器）"),
+      quote: text(
+        "\"Lines came out clean as hell, can't complain about the art. Dude just dug into my arm like he was pissed at me and barely said two words.\"",
+        "“线条干净得没话说，画工确实服气。但这哥们扎我胳膊像跟我有仇一样，全程几乎没说两句话。”",
+      ),
+      guest: "Mise · @Mise_LineCook",
+    },
+    {
+      quadrant: text("Low Precision · High Comfort", "低精度 · 高舒适度"),
+      stars: text("2★ - 3★ (Warm Mess)", "2★ - 3★（暖心翻车）"),
+      quote: text(
+        "\"Dude was super nice and made the whole session pretty enjoyable, barely hurt at all... no idea what happened to the tattoo itself though. The bun looks like a malformed potato.\"",
+        "“人超级好聊，整个过程很放松也没怎么疼……就是不知道纹身本身怎么搞的，汉堡面包看起来像颗畸形土豆。”",
+      ),
+      guest: "Mise · @Mise_LineCook",
+    },
+    {
+      quadrant: text("High Precision · High Comfort", "高精度 · 高舒适度"),
+      stars: text("5★ (Warm Craft)", "5★（匠心与温度兼具）"),
+      quote: text(
+        "\"Wanted to build off an old faded tat without blacking it out and he actually listened. Very chill vibe and the artist is easy to talk to. He really needs a nap though.\"",
+        "“想在褪色旧纹身上接着画而不直接涂黑，他真的听进去了。氛围很松弛人也好聊，不过他确实该去睡一觉了。”",
+      ),
+      guest: "Coda · @RedEye_Coda",
+    },
+  ];
+
+  return (
+    <DiagramFrame
+      title={text("Competing Values & Decoupled 3x3 Review Architecture", "双轴张力机制与解耦 3x3 线上评价矩阵")}
+      subtitle={text("Post-lab shipped formula: score = Comfort * (Precision / 100)", "实测迭代后实装公式：星级 = 舒适度 ×（精度 / 100）")}
+    >
+      <div className="space-y-4">
+        <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2">
+          <div className="bg-background/85 p-4">
+            <span className="font-numeral tabular-nums text-[13px] text-warm">
+              {text("EXPLICIT METRIC · LEFT BRAIN", "显性数值 · 精准执念")}
+            </span>
+            <h4 className="mt-1 font-display text-[16.5px] font-semibold text-foreground">
+              {text("Precision% (0 - 100%)", "描线精度 Precision% (0 - 100%)")}
+            </h4>
+            <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
+              {text(
+                "Displayed clearly beside the ink bar. Tracks stencil accuracy, bleed outside outlines, and wipe recovery (RMB), tempting perfectionists to zoom in and stare only at the lines.",
+                "以清晰数字条固定显示在 HUD 上，实时统计贴合度、晕墨与右键擦拭修正，天然诱惑完美主义者紧盯线条而忽略客人。",
+              )}
+            </p>
+          </div>
+          <div className="bg-background/85 p-4">
+            <span className="font-numeral tabular-nums text-[13px] text-warm">
+              {text("DIEGETIC FEEDBACK · RIGHT BRAIN", "叙事感知 · 椅上之人")}
+            </span>
+            <h4 className="mt-1 font-display text-[16.5px] font-semibold text-foreground">
+              {text("Guest Comfort (No Raw Number)", "客人舒适度 Comfort（去数值化）")}
+            </h4>
+            <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
+              {text(
+                "Read through portrait expressions, the liquid Mood Face Circle, vocal wincing when dragging too fast or over Lumi's hidden scar, and 12 release-gated untimed dialogue choices.",
+                "通过立绘微表情、液态情绪脸谱、过快拉线或触碰 Lumi 旧疤时的语音痛呼，以及 12 个松手触发的无限时对话抉择间接传达。",
+              )}
+            </p>
+          </div>
+        </div>
+
+        <div className="border border-border bg-background/70 px-4 py-3 font-numeral tabular-nums text-[13.5px] text-muted-foreground">
+          <span className="font-semibold text-foreground">
+            {text("Multiplicative Star Thresholds: ", "乘积星级阈值：")}
+          </span>
+          <span>5★ &gt;= 0.66 · 4★ &gt;= 0.48 · 3★ &gt;= 0.33 · 2★ &gt;= 0.18 · 1★ &lt; 0.18</span>
+          <span className="mt-1 block text-[13px]">
+            {text(
+              "Why decoupled from 3x3 text: either terrible lines or terrible bedside manner alone pulls stars to 1-2★, while the 3x3 grid (0-50 / 50-75 / 75-100%) guarantees the written Goggle Maps review accurately diagnoses why.",
+              "星级与文案解耦的用意：单一维度崩坏即可将星级拖至 1-2 星，而 3x3 独立文案格（0-50 / 50-75 / 75-100%）确保 Goggle Maps 评论精准指出到底是手抖了还是态度冷漠。",
+            )}
+          </span>
+        </div>
+
+        <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
+          {samples.map((s) => (
+            <div key={s.quadrant} className="flex flex-col justify-between bg-background/85 p-4">
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-display text-[15px] font-semibold text-foreground">{s.quadrant}</span>
+                </div>
+                <span className="mt-0.5 block font-numeral tabular-nums text-[12.5px] text-warm">{s.stars}</span>
+                <p className="mt-2.5 text-[14px] italic leading-relaxed text-muted-foreground">{s.quote}</p>
+              </div>
+              <p className="mt-3 border-t border-border/60 pt-2 font-numeral text-[12.5px] text-muted-foreground/85">
+                {s.guest}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </DiagramFrame>
+  );
+}
+
+function RemarqueScriptAndAudioDrawer() {
+  const { text } = useLanguage();
+
+  const stats = [
+    { val: "6,851", label: text("Script Words", "全剧本字数") },
+    { val: "280", label: text("Voiced Lines (-18.6 LUFS)", "配音台词 (-18.6 LUFS)") },
+    { val: "12", label: text("Untimed 3-Tier Prompts", "无限时三项抉择") },
+    { val: "28", label: text("Goggle Maps Reviews", "线上评价文案") },
+    { val: "9", label: text("Character & Letter Fonts", "角色专属字体") },
+    { val: "6 + 29", label: text("BGM Tracks & Foley SFX", "配乐与拟音音效") },
+  ];
+
+  const castFonts = [
+    {
+      char: text("Caliper (Protagonist)", "Caliper（主角）"),
+      font: "Lora + Architects Daughter",
+      voice: text("Guarded prodigy; clipped studio jargon softening by Friday.", "高傲克制的学院派天才；周五深夜逐渐卸下防备。"),
+    },
+    {
+      char: text("Epicurious (Mentor Letter)", "Epicurious（导师信件）"),
+      font: "Caveat (Handwritten)",
+      voice: text("Warm, teasing, deliberately vague about what he is 'missing'.", "温和狡黠，故意不点破他究竟“缺了什么”。"),
+    },
+    {
+      char: text("Mise (Day 1 · Line Cook)", "Mise（周一 · 餐厅厨师）"),
+      font: "Shantell Sans",
+      voice: text("Loose, playful kitchen banter; unbothered by fine-art pretension.", "松弛风趣的后厨口吻，毫不把学院派规矩放在眼里。"),
+    },
+    {
+      char: text("Lumi (Day 2 · Streamer)", "Lumi（周二 · 虚拟主播）"),
+      font: "Space Mono / DynaPuff",
+      voice: text("Switches typeface mid-sentence between deadpan off-clock Lumi and bubbly SugarLumi Persona.", "随状态实时切换字体：私下冷淡倦怠（Space Mono）vs 镜头甜美（DynaPuff）。"),
+    },
+    {
+      char: text("Coda (Day 3 · Ex-Bassist)", "Coda（周三 · 前贝斯手）"),
+      font: "Alegreya Italic",
+      voice: text("Reflective, wry, unhurried against rainy parlor ambience.", "雨声中的沉静自嘲，对旧日遗憾坦然释怀。"),
+    },
+    {
+      char: text("Vector (Day 4 · Architect)", "Vector（周四 · 建筑师）"),
+      font: "Jost (Geometric Sans)",
+      voice: text("Measured, polite precision that mirrors Caliper's own rigidity.", "冷静克制的几何理性，如同 Caliper 执念的一面镜子。"),
+    },
+  ];
+
+  return (
+    <div className="my-8 space-y-4">
+      <div className="slate-folio border border-warm/40 p-4 sm:p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-numeral text-[12.5px] uppercase tracking-[0.18em] text-warm">
+              {text("PRIMARY WRITING DELIVERABLE · SOLE AUTHOR", "核心编剧交付 · 独立执笔")}
+            </p>
+            <h4 className="mt-1 font-display text-[19px] font-bold text-[#f2e8d5]">
+              {text("Remarque Master Dialogue Script (Complete English Manuscript)", "《Remarque》完整主线对话与评价剧本（英文原稿）")}
+            </h4>
+            <p className="mt-1 text-[14.5px] leading-relaxed text-muted-foreground">
+              {text(
+                "Includes Act 0 through Day 5, all 12 release-gated [+] / [0] / [-] choice branches, pain exclamations, bookend letters, and all 28 Goggle Maps reviews.",
+                "完整收录序幕至周五终章、12 组 [+]/[0]/[-] 抉择分支、痛呼台词、往来书信及 28 条 Goggle Maps 完整评价。",
+              )}
+            </p>
+          </div>
+          <a
+            href="/projects/remarque/Remarque_Master_Dialogue_Script.pdf"
+            download
+            className="inline-flex shrink-0 items-center justify-center gap-2 border border-warm/65 bg-warm/15 px-4 py-2.5 font-display text-[14.5px] font-semibold text-[#f5ebd6] transition-colors hover:border-warm hover:bg-warm/28"
+          >
+            <span>{text("Download Full Script (17-Page PDF)", "下载完整英文剧本 (17 页 PDF)")}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
+          {stats.map((s) => (
+            <div key={s.label} className="bg-background/85 px-3 py-2.5">
+              <div className="font-numeral tabular-nums text-[17px] font-bold text-warm">{s.val}</div>
+              <div className="mt-0.5 text-[12.5px] leading-snug text-muted-foreground">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <SpecDrawer
+        summary={text("Inspect 9-font voice roster & annotated script excerpt (Coda · Prompt 3)", "展开查看 9 套角色字体声线表与剧本节选（Coda · 第 3 抉择）")}
+        meta={text("6 speakers · verbatim excerpt", "6 位角色 · 实装原稿节选")}
+      >
+        <div className="space-y-5 p-4 sm:p-5">
+          <div className="overflow-x-auto border border-border">
+            <table className="w-full min-w-[580px] border-collapse text-left text-[14px]">
+              <thead>
+                <tr className="border-b border-border bg-background/70 font-semibold text-foreground">
+                  <th className="p-3">{text("Speaker", "角色")}</th>
+                  <th className="border-l border-border p-3">{text("Assigned Typeface", "专属字体")}</th>
+                  <th className="border-l border-border p-3">{text("Voice & Characterization Rule", "声线与台词法则")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {castFonts.map((c) => (
+                  <tr key={c.char}>
+                    <td className="p-3 font-medium text-foreground whitespace-nowrap">{c.char}</td>
+                    <td className="border-l border-border p-3 font-numeral text-[13px] text-warm whitespace-nowrap">
+                      {c.font}
+                    </td>
+                    <td className="border-l border-border p-3 leading-relaxed text-muted-foreground">{c.voice}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="border border-warm/30 bg-background/80 p-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border/80 pb-2">
+              <span className="font-display text-[15px] font-semibold text-foreground">
+                {text("Verbatim Excerpt · Day 3 (Wed) Coda · Prompt 3 (85% Ink, Release-Gated)", "剧本节选 · 周三 Coda · 第 3 次抉择（85% 进度松手触发）")}
+              </span>
+              <span className="font-numeral tabular-nums text-[12.5px] text-warm">Alegreya Italic / Lora</span>
+            </div>
+            <div className="mt-3 space-y-2.5 text-[14px] leading-relaxed text-muted-foreground">
+              <p>
+                <strong className="text-foreground">CODA [Talk]:</strong>{" "}
+                &ldquo;You&apos;re gonna throw your back out leaning in that close. Reminds me of our old drummer. She used to lose her mind even if we were a little off tempo.&rdquo;
+              </p>
+              <div className="grid gap-2 pt-1 md:grid-cols-3">
+                <div className="border border-border/80 bg-surface/60 p-2.5">
+                  <span className="font-numeral text-[12px] font-semibold text-emerald-400">[+] EMPATHETIC</span>
+                  <p className="mt-1 font-medium text-foreground">&ldquo;Is that why it ended?&rdquo;</p>
+                  <p className="mt-1 text-[13px]">
+                    Coda laughs softly: &ldquo;Looking back, it&apos;s honestly kinda funny how seriously we took ourselves.&rdquo; Caliper: &ldquo;...Doesn&apos;t feel that small when you&apos;re the one making the mistake.&rdquo;
+                  </p>
+                </div>
+                <div className="border border-border/80 bg-surface/60 p-2.5">
+                  <span className="font-numeral text-[12px] font-semibold text-warm">[0] NEUTRAL</span>
+                  <p className="mt-1 font-medium text-foreground">&ldquo;Bad tattoos last longer.&rdquo;</p>
+                  <p className="mt-1 text-[13px]">
+                    Coda: &ldquo;Mine stuck around ten years. Faded lines and all, it didn&apos;t ruin my life. It just turned into a funny story.&rdquo;
+                  </p>
+                </div>
+                <div className="border border-border/80 bg-surface/60 p-2.5">
+                  <span className="font-numeral text-[12px] font-semibold text-rose-400">[-] DEFENSIVE</span>
+                  <p className="mt-1 font-medium text-foreground">&ldquo;Clean lines are the job.&rdquo;</p>
+                  <p className="mt-1 text-[13px]">
+                    Coda: &ldquo;Fair enough. Just remember to breathe while you&apos;re down there.&rdquo;
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </SpecDrawer>
+    </div>
+  );
+}
+
+function RemarqueRuptureReleaseDiagram() {
+  const { text } = useLanguage();
+
+  const fatiguePhases = [
+    {
+      pct: "0 - 14%",
+      title: text("False Normalcy", "虚幻的常态"),
+      detail: text(
+        "Vector's architect-drafted crane stencil renders razor sharp; Caliper welcomes a 'normal morning' on two hours of sleep.",
+        "建筑师自绘的直线模板锐利无比；仅睡两小时的 Caliper 以为终于迎来“正常的一单”。",
+      ),
+    },
+    {
+      pct: "14 - 30%",
+      title: text("Drowsy Ghosting", "疲倦重影"),
+      detail: text(
+        "Slow eyelid blinks darken the edges while subtle double-vision begins splitting Vector's crisp blueprint lines.",
+        "沉重眨眼与边缘暗角浮现，细微重影开始将原本笔直的折纸鹤线条撕裂成双影。",
+      ),
+    },
+    {
+      pct: "30 - 88%",
+      title: text("Wrist Drift & Pitch Sag", "手腕漂移与音高下沉"),
+      detail: text(
+        "Organic cursor drift pulls against player aim as BGM sags -3.2% in pitch; holding straight lines becomes physically exhausting.",
+        "有机手腕漂移对抗鼠标瞄准，配乐音高下沉 -3.2%；维持直线本身化作一场体力消耗战。",
+      ),
+    },
+    {
+      pct: "90% RUPTURE",
+      title: text("Scripted Cramp & 5s Hold", "强制抽筋失手与 5 秒凝滞"),
+      detail: text(
+        "Hand-cramp slash cuts off-stencil, lamp flashes white, BGM cuts dead into 5600 Hz glassy tinnitus, and 2.39:1 letterbox bars lock for 5 seconds.",
+        "手腕抽筋在纸鹤翅尖划出偏斜墨痕，台灯白闪，配乐骤断为 5600 Hz 玻璃耳鸣，2.39:1 宽银幕定格 5 秒。",
+      ),
+    },
+  ];
+
+  const subtractions = [
+    text("0 Stencils: blank left forearm, freehand ink only", "零模板：空白左臂，纯粹自由落针"),
+    text("0 Precision% Bar: numeric judgment erased from UI", "零精度条：彻底移除分数与对错评判"),
+    text("0 Guest Portrait / Mood HUD: no one left to impress", "零立绘与情绪槽：不再需要迎合任何人"),
+    text("0 BGM: only soft rotary hum -> Polaroid Wall & Open Margin Credits", "零配乐：唯有轻柔针鸣 → 拍立得墙与手绘签字片尾"),
+  ];
+
+  return (
+    <DiagramFrame
+      title={text("Act II Mechanical Rupture vs. Act III UI Subtraction", "第二幕机制断裂对比第三幕界面剥离")}
+      subtitle={text("Day 4 exhaustion escalation -> Day 5 silent release", "周四过劳崩断 → 周五无界释放")}
+    >
+      <div className="space-y-4">
+        <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {fatiguePhases.map((p) => (
+            <div key={p.pct} className="bg-background/85 p-4">
+              <span className="font-numeral tabular-nums text-[13px] font-semibold text-warm">{p.pct}</span>
+              <h4 className="mt-1.5 font-display text-[15.5px] font-semibold text-foreground">{p.title}</h4>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{p.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="border border-warm/35 bg-background/75 p-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 className="font-display text-[16px] font-semibold text-foreground">
+              {text("Day 5 (Fri 11:30 PM) · Complete System Subtraction", "周五深夜 23:30 · 全系统剥离与留白释放")}
+            </h4>
+            <span className="font-numeral text-[12.5px] text-warm">
+              {text("Keepsake PNG export on completion", "通关支持导出专属纪念 PNG")}
+            </span>
+          </div>
+          <ul className="mt-2.5 grid gap-2 text-[14px] text-muted-foreground sm:grid-cols-2">
+            {subtractions.map((item) => (
+              <li key={item} className="border-l-2 border-warm/50 pl-3 leading-relaxed">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </DiagramFrame>
+  );
+}
+
+function RemarqueIterationLogDiagram() {
+  const { text } = useLanguage();
+
+  const rows = [
+    {
+      date: text("Nov 5 -> Nov 6", "11/5 → 11/6"),
+      stage: text("Pre-Pivot Sci-Fi Prototype", "转型前科幻原型"),
+      friction: text(
+        "27-node telepathy prototype ('Day and Night, Wrong or Right') hit 'Too Bleak, Stopped Caring' in classroom tests.",
+        "27 节点科幻读心原型（《Day and Night, Wrong or Right》）课堂实测反响“过于压抑致玩家失去共情”。",
+      ),
+      fix: text(
+        "Audited 4 tactile service professions and pivoted to a cozy side-street tattoo atelier built around cover-ups.",
+        "横向评估 4 种近距离服务职业，转型为温暖街角纹身工作室与“重绘旧印记”主题。",
+      ),
+      result: text("Immediate warmth & clear physical verb", "瞬间确立情感温度与具身操作动词"),
+    },
+    {
+      date: text("Nov 17 -> Nov 19", "11/17 → 11/19"),
+      stage: text("First Digital Build (Mise)", "首个数字原型（Mise）"),
+      friction: text(
+        "Cramped 4-panel split screen split eye tracking; playtesters ignored narrative dialogue while tracing.",
+        "四分屏布局割裂视线，测试玩家埋头描线时几乎完全忽略角落对话。",
+      ),
+      fix: text(
+        "Rebuilt into FullScreenArm_OverlayHUD with a near-needle orbiting dialogue bubble and full cast VO.",
+        "重构为全屏手臂叠加 HUD + 跟随针尖的贴近气泡，并确立全员配音管线。",
+      ),
+      result: text("Players tracked conversation while inking", "玩家在描线时可自然同步感知对话"),
+    },
+    {
+      date: text("Nov 25", "11/25"),
+      stage: text("Scope Lock & Economy Cut", "范围锁定与去计时"),
+      friction: text(
+        "5th guest (Lethe) pushed runtime past 30 min; session timer and 10s prompt countdown rushed reading.",
+        "原定第 5 位客人（Lethe）拖长流程；全局倒计时与 10 秒抉择限时迫使玩家跳过阅读。",
+      ),
+      fix: text(
+        "Cut Lethe to lock 1:1 Mon-Fri arc, removed all timers, added 7-step Mise tutorial & 0% hard-fail floor.",
+        "裁剪 Lethe 锁定 1:1 周一至周五节奏，移除全部倒计时，补足 7 步教学与 0% 不强制重来底线。",
+      ),
+      result: text("Clarity hit 5.00/5.00 in formal lab", "正式实验室“易懂度”达 5.00/5.00 满分"),
+    },
+    {
+      date: text("Dec 4 -> Ship", "12/4 → 终版"),
+      stage: text("USC SCI 301 Usability Lab (N=4)", "USC 正式可用性实验室"),
+      friction: text(
+        "Mid-stroke pop-ups jarred tracers; additive 68/32 score masked rude play; 15-min slot ended before Day 4.",
+        "划动中途弹出选项打断手感；加权 68/32 评分掩盖低舒适度；15 分钟槽位未能测至周四。",
+      ),
+      fix: text(
+        "Shipped release-gated prompts, multiplicative Comfort * Precision stars + 3x3 review matrix, peripheral comfort cue & tighter intro.",
+        "终版实装“松手弹出抉择”、乘积星级 + 独立 3x3 评价矩阵、边缘舒适度提示并收紧开场节奏。",
+      ),
+      result: text("Overall 4.02 -> 4.18/5.00 · Shipped live", "综合均分 4.02 → 4.18/5.00，顺利上线"),
+    },
+  ];
+
+  return (
+    <DiagramFrame
+      title={text("Chronological Iteration Log (12 Team Meetings · 2 Playtest Cycles)", "全周期迭代日志（12 次团队例会 · 两轮实测）")}
+      subtitle={text("Informal Nov (N=5, 4.02/5) -> Dec 4 USC Usability Lab (N=4, 4.18/5) -> Shipped Build", "11 月非正式测试 (N=5, 4.02) → 12/4 实验室 (N=4, 4.18) → 终版实装")}
+    >
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[720px] border-collapse text-left text-[14px]">
+          <thead>
+            <tr className="border-b border-border bg-background/60 font-semibold text-foreground">
+              <th className="p-3">{text("Milestone", "节点")}</th>
+              <th className="border-l border-border p-3">{text("Observed Friction", "实测痛点")}</th>
+              <th className="border-l border-border p-3">{text("Shipped Change", "迭代方案")}</th>
+              <th className="border-l border-border p-3">{text("Impact", "验证结果")}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {rows.map((r) => (
+              <tr key={r.date}>
+                <td className="p-3 whitespace-nowrap">
+                  <div className="font-numeral tabular-nums text-[13px] font-semibold text-warm">{r.date}</div>
+                  <div className="text-[13px] text-foreground">{r.stage}</div>
+                </td>
+                <td className="border-l border-border p-3 leading-relaxed text-muted-foreground">{r.friction}</td>
+                <td className="border-l border-border p-3 leading-relaxed text-muted-foreground">{r.fix}</td>
+                <td className="border-l border-border p-3 font-medium text-foreground/90">{r.result}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </DiagramFrame>
   );
 }

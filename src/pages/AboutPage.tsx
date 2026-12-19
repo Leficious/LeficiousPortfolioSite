@@ -39,8 +39,8 @@ const callingCards: {
     id: "itch",
     label: "itch.io",
     labelZh: "itch.io",
-    sublabel: "5 Playable Builds",
-    sublabelZh: "5 款实机试玩",
+    sublabel: "6 Playable Builds",
+    sublabelZh: "6 款实机试玩",
     href: "https://leficious.itch.io/",
     surfaceClass:
       "bg-gradient-to-br from-[#4f181a] via-[#330f11] to-[#190708] shadow-[3px_3px_0_-1px_#e8dcc2,5px_5px_0_0_#0c0907,0_18px_38px_rgba(0,0,0,0.88)]",

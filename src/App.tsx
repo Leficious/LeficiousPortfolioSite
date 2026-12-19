@@ -37,13 +37,14 @@ const loadProjectPage = () =>
 const ProjectPage = lazy(loadProjectPage);
 
 const ORDERED_FOLIO_SLUGS = [
+  "remarque",
   "still-life",
   "an-echo-has-no-shape",
   "fallen-valkyrie",
   "starshore",
   "sacred-forest",
 ] as const;
-const FOLIO_ROMAN = ["I", "II", "III", "IV", "V"] as const;
+const FOLIO_ROMAN = ["I", "II", "III", "IV", "V", "VI"] as const;
 
 type TransitionKind =
   | "pan-right"
@@ -382,7 +383,7 @@ export function App() {
       return {
         eyebrow: "LEFICIOUS",
         subtitle: project
-          ? `${text("Case Folio", "项目拆解卷")} ${roman} / V · ${project.year}`
+          ? `${text("Case Folio", "项目拆解卷")} ${roman} / VI · ${project.year}`
           : text("Atelier Archive", "作品档案馆"),
         rightSlotKey: "project-back",
         rightSlot: (
