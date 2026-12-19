@@ -974,26 +974,26 @@ function RemarquePivotAndPillarsDiagram() {
   const pillars = [
     {
       index: "01",
-      title: text("Precision vs. Presence", "精度与在场感"),
+      title: text("Precision vs. Comfort", "精度与舒适度"),
       body: text(
-        "What happens when the numeric score (Precision%) rewards obsessive speed and line lock, while the person in the chair quietly suffers?",
-        "当界面上唯一的数字指标（精度%）奖励极致线条控制时，坐在椅上的客人却在悄悄忍痛，玩家该如何取舍？",
+        "Precision% is the only raw number on screen, tempting players to focus solely on clean lines while the guest starts wincing.",
+        "屏幕上只有精度% 显示为具体数字，玩家很容易埋头冲线条而忽略椅上客人的痛感。",
       ),
     },
     {
       index: "02",
-      title: text("Cover-Up vs. Erasure", "覆绘而非抹除"),
+      title: text("Working With What's There", "接纳而非抹除"),
       body: text(
-        "Every walk-in arrives carrying an awkward bet, an old scar, a faded band tattoo, or a crumpled crane. Ink reframes a flaw without erasing it.",
-        "每位访客都带着遗憾或印记而来：赌注、旧疤、褪色的五线谱、压皱的纸鹤。纹身不是抹除过去，而是重塑它的意义。",
+        "Each request is a bet, an old scar, a faded tattoo, or a crumpled drawing. The work builds on what is already there instead of erasing it.",
+        "每单委托都是赌约、旧疤、褪色旧纹身或压皱的纸鹤：顺着原有痕迹去画，而不是抹掉重来。",
       ),
     },
     {
       index: "03",
       title: text("Routine, Rupture, Release", "日常、断裂与释放"),
       body: text(
-        "Three routine days build perfectionist muscle memory, Thursday shatters it under exhaustion, and Friday strips away every stencil and score bar.",
-        "前三天建立精准描线的惯性，周四在过劳中令完美主义崩断，周五撤去所有模板与分数条，归还自由落针。",
+        "Days 1 to 3 establish tracing and small talk, Day 4 introduces fatigue and a forced slip, and Day 5 removes the stencil and score bar completely.",
+        "前三天建立描线与闲聊循环，周四加入过劳与强制失手，周五撤掉所有模板与评分条。",
       ),
     },
   ];
@@ -1087,35 +1087,35 @@ function RemarqueWeekProgressionDiagram() {
       guest: text("Mise (@Mise_LineCook)", "Mise（餐厅厨师）"),
       design: text("Kids'-menu cheeseburger mascot", "儿童菜单芝士汉堡吉祥物"),
       twist: text("7-step interactive tutorial; forgiving pace", "7 步交互式教学；宽松节奏与基础描线"),
-      payoff: text("Challenges art elitism ('20 bucks is 20 bucks')", "打破清高傲气：快乐不必高雅"),
+      payoff: text("First test of Caliper's studio snobbery ('20 bucks is 20 bucks')", "打破 Caliper 的学院派架子：图个开心也值得好好画"),
     },
     {
       day: text("TUE · Day 2", "周二 · 第 2 天"),
-      guest: text("Lumi (@totally_not_lumi99)", "Lumi（高人气虚拟主播）"),
+      guest: text("Lumi (@totally_not_lumi99)", "Lumi（虚拟主播）"),
       design: text("Pisces-Koi over hidden forearm scar", "双鱼锦鲤（覆盖前臂敏感旧疤）"),
       twist: text("Unmarked tender zone + Persona font switch", "无标记痛区反馈 + 双人格字体切换"),
-      payoff: text("Teaches reading unspoken wincing over pure speed", "学会读懂无声皱眉，而非埋头冲精度"),
+      payoff: text("Forces players to watch pain cues instead of rushing lines", "引导玩家留意痛感反馈，而不是一味求快"),
     },
     {
       day: text("WED · Day 3", "周三 · 第 3 天"),
-      guest: text("Coda (@RedEye_Coda)", "Coda（乐队老友）"),
+      guest: text("Coda (@RedEye_Coda)", "Coda（前乐队贝斯手）"),
       design: text("Swallow layered over faded band staff", "雨夜飞燕（叠印在褪色旧五线谱上）"),
-      twist: text("Manual stencil alignment over crooked old ink", "手动对位模板，与十年前歪斜旧线共存"),
-      payoff: text("Reframes imperfection as lived history, not error", "理解“不完美”是岁月故事，而非废稿"),
+      twist: text("Manual stencil alignment over crooked old ink", "手动对位模板，衔接十年前歪斜的旧线条"),
+      payoff: text("Shows Caliper that an uneven tattoo does not need to be erased", "让 Caliper 看到歪斜的旧纹身本身也有意义"),
     },
     {
       day: text("THU · Day 4", "周四 · 第 4 天"),
       guest: text("Vector (@V.Arch)", "Vector（建筑师 · Epi 同学）"),
       design: text("Late brother Ori's redrawn origami crane", "亡弟 Ori 的直线重绘折纸鹤"),
-      twist: text("Fatigue double-vision, wrist drift & 90% slip", "过劳重影、手腕漂移与 90% 强制失手"),
-      payoff: text("Rupture: Caliper's slip makes the crane feel alive", "情感断裂：意外失手反而还原弟弟的灵气"),
+      twist: text("Fatigue double-vision, cursor drift & 90% slip", "过劳重影、鼠标漂移与 90% 强制失手"),
+      payoff: text("Caliper's slip makes the crane look like Ori's real fold", "意外滑出的一笔反而还原了弟弟原本折出的纸鹤"),
     },
     {
       day: text("FRI · Day 5", "周五 · 第 5 天"),
-      guest: text("Caliper (11:30 PM After Hours)", "Caliper（深夜 23:30 闭店）"),
+      guest: text("Caliper (11:30 PM After Hours)", "Caliper（深夜 23:30 打烊）"),
       design: text("Silent freehand self-tattoo on left arm", "左臂无模板自由手绘自纹"),
-      twist: text("Complete UI subtraction (0 stencils, 0 score, 0 BGM)", "彻底撤除 UI：无模板、无精度条、无配乐"),
-      payoff: text("Release: '1st remarque' + Open Margin Credits", "释放收束：寄出回信，在片尾空白处自由落墨"),
+      twist: text("UI subtraction (no stencil, no score, no BGM)", "撤除 UI：无模板、无精度条、无配乐"),
+      payoff: text("Reply letter to Epi + Polaroid wall & Open Margin Credits", "给 Epi 写回信、拍立得墙与可涂鸦片尾留白"),
     },
   ];
 
@@ -1197,29 +1197,29 @@ function RemarqueCompetingValuesDiagram() {
         <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2">
           <div className="bg-background/85 p-4">
             <span className="font-numeral tabular-nums text-[13px] text-warm">
-              {text("EXPLICIT METRIC · LEFT BRAIN", "显性数值 · 精准执念")}
+              {text("EXPLICIT METRIC · HUD BAR", "显性数值 · HUD 进度条")}
             </span>
             <h4 className="mt-1 font-display text-[16.5px] font-semibold text-foreground">
               {text("Precision% (0 - 100%)", "描线精度 Precision% (0 - 100%)")}
             </h4>
             <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
               {text(
-                "Displayed clearly beside the ink bar. Tracks stencil accuracy, bleed outside outlines, and wipe recovery (RMB), tempting perfectionists to zoom in and stare only at the lines.",
-                "以清晰数字条固定显示在 HUD 上，实时统计贴合度、晕墨与右键擦拭修正，天然诱惑完美主义者紧盯线条而忽略客人。",
+                "Shown as a numeric bar beside the ink meter. Tracks stencil coverage, bleed outside outlines, and wipe recovery (RMB).",
+                "以数字条固定显示在墨量旁，实时统计贴合度、晕墨与右键擦除修正。",
               )}
             </p>
           </div>
           <div className="bg-background/85 p-4">
             <span className="font-numeral tabular-nums text-[13px] text-warm">
-              {text("DIEGETIC FEEDBACK · RIGHT BRAIN", "叙事感知 · 椅上之人")}
+              {text("DIEGETIC SIGNAL · NO NUMBER", "非数值反馈 · 角色表现")}
             </span>
             <h4 className="mt-1 font-display text-[16.5px] font-semibold text-foreground">
-              {text("Guest Comfort (No Raw Number)", "客人舒适度 Comfort（去数值化）")}
+              {text("Guest Comfort (No Raw Number)", "客人舒适度 Comfort（无数字显示）")}
             </h4>
             <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
               {text(
-                "Read through portrait expressions, the liquid Mood Face Circle, vocal wincing when dragging too fast or over Lumi's hidden scar, and 12 release-gated untimed dialogue choices.",
-                "通过立绘微表情、液态情绪脸谱、过快拉线或触碰 Lumi 旧疤时的语音痛呼，以及 12 个松手触发的无限时对话抉择间接传达。",
+                "Signaled through portrait expressions, the liquid Mood Face Circle, vocal winces when dragging too fast or over Lumi's scar, and 12 release-gated choices.",
+                "通过立绘表情、液态情绪脸谱、拖针过快或触碰 Lumi 旧疤时的痛呼，以及 12 个松手触发的对话抉择反馈。",
               )}
             </p>
           </div>
@@ -1419,43 +1419,43 @@ function RemarqueRuptureReleaseDiagram() {
   const fatiguePhases = [
     {
       pct: "0 - 14%",
-      title: text("False Normalcy", "虚幻的常态"),
+      title: text("Clean Start", "常规开场"),
       detail: text(
-        "Vector's architect-drafted crane stencil renders razor sharp; Caliper welcomes a 'normal morning' on two hours of sleep.",
-        "建筑师自绘的直线模板锐利无比；仅睡两小时的 Caliper 以为终于迎来“正常的一单”。",
+        "Vector's drafted crane stencil looks sharp; Caliper expects a straightforward morning despite two hours of sleep.",
+        "建筑师自绘的直线模板很清晰；只睡两小时的 Caliper 以为能顺利画完这单。",
       ),
     },
     {
       pct: "14 - 30%",
       title: text("Drowsy Ghosting", "疲倦重影"),
       detail: text(
-        "Slow eyelid blinks darken the edges while subtle double-vision begins splitting Vector's crisp blueprint lines.",
-        "沉重眨眼与边缘暗角浮现，细微重影开始将原本笔直的折纸鹤线条撕裂成双影。",
+        "Slow blinks darken the screen edges while double-vision starts splitting the crane stencil lines.",
+        "慢眨眼与暗角浮现，细微重影开始把笔直的折纸鹤线条拉出双影。",
       ),
     },
     {
       pct: "30 - 88%",
-      title: text("Wrist Drift & Pitch Sag", "手腕漂移与音高下沉"),
+      title: text("Cursor Drift & Pitch Sag", "手腕漂移与音高下沉"),
       detail: text(
-        "Organic cursor drift pulls against player aim as BGM sags -3.2% in pitch; holding straight lines becomes physically exhausting.",
-        "有机手腕漂移对抗鼠标瞄准，配乐音高下沉 -3.2%；维持直线本身化作一场体力消耗战。",
+        "Organic cursor drift pulls against player aim while BGM sags -3.2% in pitch, making straight lines harder to hold.",
+        "手腕漂移持续拉偏鼠标瞄准，配乐音高下沉 -3.2%，保持直线越来越费力。",
       ),
     },
     {
-      pct: "90% RUPTURE",
-      title: text("Scripted Cramp & 5s Hold", "强制抽筋失手与 5 秒凝滞"),
+      pct: "90% SLIP",
+      title: text("Scripted Cramp & 5s Hold", "强制抽筋失手与 5 秒定格"),
       detail: text(
-        "Hand-cramp slash cuts off-stencil, lamp flashes white, BGM cuts dead into 5600 Hz glassy tinnitus, and 2.39:1 letterbox bars lock for 5 seconds.",
-        "手腕抽筋在纸鹤翅尖划出偏斜墨痕，台灯白闪，配乐骤断为 5600 Hz 玻璃耳鸣，2.39:1 宽银幕定格 5 秒。",
+        "A scripted hand cramp slashes off the stencil, the lamp flashes white, BGM cuts to 5600 Hz ringing, and 2.39:1 letterbox bars hold for 5 seconds.",
+        "抽筋让针尖滑出纸鹤翅尖，台灯白闪，配乐骤断为 5600 Hz 耳鸣，2.39:1 宽银幕定格 5 秒。",
       ),
     },
   ];
 
   const subtractions = [
-    text("0 Stencils: blank left forearm, freehand ink only", "零模板：空白左臂，纯粹自由落针"),
-    text("0 Precision% Bar: numeric judgment erased from UI", "零精度条：彻底移除分数与对错评判"),
-    text("0 Guest Portrait / Mood HUD: no one left to impress", "零立绘与情绪槽：不再需要迎合任何人"),
-    text("0 BGM: only soft rotary hum -> Polaroid Wall & Open Margin Credits", "零配乐：唯有轻柔针鸣 → 拍立得墙与手绘签字片尾"),
+    text("No stencil: blank left forearm, freehand ink only", "无模板：空白左臂，自由手绘"),
+    text("No Precision% bar: accuracy scoring removed", "无精度条：移除数值评分"),
+    text("No portrait or Mood HUD: solo after-hours session", "无立绘与情绪槽：打烊后独自落针"),
+    text("No BGM: soft rotary hum -> Polaroid wall & Open Margin Credits", "无配乐：仅留针鸣 → 拍立得墙与可涂鸦片尾"),
   ];
 
   return (

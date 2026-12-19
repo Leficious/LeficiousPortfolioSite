@@ -28,7 +28,7 @@ const routes = [
     path: "/projects/remarque",
     title: "Remarque | Leficious",
     description:
-      "A 20-30 minute narrative tattooing game about reading the person in the chair, balancing numeric line precision against unspoken guest comfort across five days of ink and small talk.",
+      "A 20-30 minute narrative tattooing game where you trace stencils, manage needle speed, and navigate small talk with four walk-in guests over a five-day internship.",
     image: "/projects/remarque/hero-poster.webp",
     imageWidth: 1920,
     imageHeight: 1080,
@@ -124,7 +124,7 @@ const routes = [
     path: "/zh/projects/remarque",
     title: "Remarque | Leficious",
     description:
-      "一款 20 至 30 分钟的叙事纹身游戏：在周一至周五的五日闲聊与落墨之间，权衡屏幕上显性的描线精度与椅上客人无声的舒适度。",
+      "一款 20 至 30 分钟的叙事纹身游戏：在五天实习里贴模板、控速描线，并与四位推门而入的客人边纹身边闲聊。",
     image: "/projects/remarque/hero-poster.webp",
     imageWidth: 1920,
     imageHeight: 1080,

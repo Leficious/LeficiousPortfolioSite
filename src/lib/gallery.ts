@@ -61,7 +61,7 @@ export const galleryEntries: GalleryEntry[] = [
     id: "remarque",
     title: "Remarque",
     description:
-      "A 20-30 minute narrative tattooing game about reading the person in the chair, balancing numeric Precision% against diegetic guest comfort across five days of ink and small talk.",
+      "A 20-30 minute narrative tattooing game where you trace stencils, manage needle speed, and navigate small talk with four walk-in guests over a five-day internship.",
     contribution:
       "Lead Game Designer & sole Writer: Nov 6 concept pivot, competing-values loop & 3x3 review matrix, 6,851-word script (280 VO lines, 12 choices, 28 reviews), audio/VO direction, Lumi design, and USC usability lab analysis",
     software: ["Unity", "C#"],
