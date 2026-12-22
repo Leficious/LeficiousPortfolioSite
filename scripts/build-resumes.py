@@ -80,16 +80,16 @@ META = style("meta", 8.75, 11.4, color=MUTED)
 BODY = style("body", 9.1, 12.15)
 SMALL = style("small", 8.75, 11.6)
 
-# Calibrated compact styles for the 6-project 1-page Technical Game Designer resume
-T_NAME = style("t_name", 19.6, 21.8, bold=True)
-T_ROLE = style("t_role", 9.8, 12.5, bold=True, color=ACCENT)
-T_CONTACT = style("t_contact", 8.8, 11.4, color=MUTED)
-T_SECTION = style("t_section", 9.2, 11.3, bold=True, color=ACCENT)
-T_ENTRY = style("t_entry", 9.6, 12.1, bold=True)
-T_DATE = style("t_date", 8.85, 12.1, bold=True, color=MUTED, alignment=TA_RIGHT)
-T_META = style("t_meta", 8.5, 10.8, color=MUTED)
-T_BODY = style("t_body", 8.85, 11.55)
-T_SMALL = style("t_small", 8.55, 11.05)
+# Calibrated styles for the 4-flagship + 1 tech-art 1-page Master Design Resume
+T_NAME = style("t_name", 20.0, 22.4, bold=True)
+T_ROLE = style("t_role", 9.9, 12.6, bold=True, color=ACCENT)
+T_CONTACT = style("t_contact", 8.9, 11.6, color=MUTED)
+T_SECTION = style("t_section", 9.3, 11.5, bold=True, color=ACCENT)
+T_ENTRY = style("t_entry", 9.75, 12.3, bold=True)
+T_DATE = style("t_date", 8.95, 12.3, bold=True, color=MUTED, alignment=TA_RIGHT)
+T_META = style("t_meta", 8.65, 11.1, color=MUTED)
+T_BODY = style("t_body", 9.05, 11.95)
+T_SMALL = style("t_small", 8.7, 11.35)
 
 
 def link(label, url, color="#147f91"):
@@ -202,9 +202,9 @@ def safe_copy_or_replace(src: Path, dst: Path):
 
 def pdf(path, story, *, compact=False):
     tmp_path = path.with_name(path.stem + ".tmp.pdf")
-    lr_margin = (0.54 if compact else 0.60) * inch
-    top_margin = (0.38 if compact else 0.46) * inch
-    bot_margin = (0.36 if compact else 0.44) * inch
+    lr_margin = (0.56 if compact else 0.60) * inch
+    top_margin = (0.41 if compact else 0.46) * inch
+    bot_margin = (0.39 if compact else 0.44) * inch
     doc = BaseDocTemplate(
         str(tmp_path),
         pagesize=letter,
@@ -234,21 +234,46 @@ def pdf(path, story, *, compact=False):
 
 
 def technical_resume():
-    w = int(letter[0] - 2 * 0.54 * inch)  # 534 pt
+    w = int(letter[0] - 2 * 0.56 * inch)  # 531 pt
     story = header(
-        "GAME, LEVEL & TECHNICAL DESIGNER  (LEVEL · COMBAT 3C · SYSTEMS)",
+        "GAME, LEVEL & TECHNICAL DESIGNER  (SYSTEMS · LEVEL · COMBAT 3C)",
         "https://leficious.com/",
         "https://youtu.be/hphiglctUCw",
         compact=True,
     )
     story += [
         Paragraph(
-            "Game, level, and technical designer creating spatial puzzle layouts, combat 3C, and gameplay prototypes in Unreal Engine 5 and Unity, backed by Maya 3D modeling/rigging, environment production, and Python pipeline tooling.",
+            "Game, level, and technical designer creating narrative-driven systems, spatial puzzle layouts, and UE5 combat 3C prototypes, backed by Maya 3D modeling/rigging, environment production, and Python pipeline tooling.",
             T_BODY,
         ),
-        Spacer(1, 5.5),
+        Spacer(1, 6.0),
     ]
     story += section("Selected game, level & technical design projects", compact=True, width=w)
+    story.append(
+        project(
+            link("Remarque", "https://leficious.com/projects/remarque")
+            + "  |  "
+            + link("Play on itch.io", "https://leficious.itch.io/remarque")
+            + "  |  "
+            + link("Trailer", "https://youtu.be/UytIRl5J6LA")
+            + "  |  "
+            + link("GDD", "https://leficious.com/projects/remarque/Remarque_GDD.pdf")
+            + "  |  "
+            + link(
+                "Full Script",
+                "https://leficious.com/projects/remarque/Remarque_Master_Dialogue_Script.pdf",
+            ),
+            "4-person Unity 6 team (USC SCA)  |  Lead Game Designer & Writer, VO/Audio Direction, Character Design (Lumi)",
+            "2026",
+            [
+                "Co-led the concept pivot into a 5-day narrative tattooing game and designed its asymmetric core loop pairing explicit Precision% against diegetic guest Comfort, backed by a multiplicative star-rating model and decoupled 3x3 review matrix.",
+                "Authored the complete dialogue script, bookend letters, and character-coded typography (including Lumi's live persona font swap), designed Lumi, and directed full-cast voice recording and loudness mastering across VO, music, and foley.",
+                "Translated informal playtests and formal USC SCI 301 usability lab observations into a full-screen arm overlay, release-gated untimed choices, peripheral comfort cues, and a scope cut from 5 guests to 4 to protect single-sitting pacing.",
+            ],
+            compact=True,
+            width=w,
+        )
+    )
     story.append(
         project(
             link("Still Life", "https://leficious.com/projects/still-life")
@@ -260,11 +285,11 @@ def technical_resume():
             + link("GDD", "https://leficious.com/projects/still-life/Still_Life_GDD.pdf")
             + "  |  "
             + link("1-Page Pitch", "https://leficious.com/projects/still-life/Still_Life_1Page_Pitch.pdf"),
-            "Solo Unity prototype  |  Game & multi-floor level design, Maya 3D modeling/rigging, and AI-assisted C# prototyping",
+            "Solo Unity 6 prototype  |  Game & multi-floor level design, Maya 3D modeling/rigging, and AI-assisted C# prototyping",
             "2026",
             [
                 "Designed a 200m, 5-room surrealist puzzle facility centered on a 3-story, 4-stage counterweight atrium where unlocking each animal requires allocating 100% of a 235 kg weight pool across elevators, gap bridges, focus lenses, and gates.",
-                "Modeled and rigged an 18-joint Desk Lamp companion in Maya and directed its 5-state escort behavior, color-coded floor indicator lines, and inverted cold-vent and crusher puzzles to set up a wordless habit-reversal finale.",
+                "Modeled and rigged an 18-joint Desk Lamp companion in Maya and directed its 5-state escort behavior, color-coded floor conduit lines, and inverted cold-vent and crusher puzzles to set up a wordless habit-reversal finale.",
             ],
             compact=True,
             width=w,
@@ -282,7 +307,7 @@ def technical_resume():
                 "5-Page GDD",
                 "https://leficious.com/projects/an-echo-has-no-shape/An_Echo_Has_No_Shape_GDD.pdf",
             ),
-            "Solo 4-week Unity prototype  |  Level design, 4-scale sightless wayfinding, and AI-assisted C# prototyping",
+            "Solo 4-week Unity 6 prototype  |  Level design, 4-scale sightless wayfinding, and AI-assisted C# prototyping",
             "2026",
             [
                 "Designed a continuous 550m x 550m sightless acoustic labyrinth around a single echolocation input (Press E), connecting a central hub and three regional puzzles with zero HUD markers, minimaps, or loading screens via a 4-scale non-UI wayfinding hierarchy.",
@@ -294,7 +319,9 @@ def technical_resume():
     )
     story.append(
         project(
-            link("Fallen Valkyrie", "https://leficious.com/projects/fallen-valkyrie"),
+            link("Fallen Valkyrie", "https://leficious.com/projects/fallen-valkyrie")
+            + "  |  "
+            + link("Walkthrough", "https://youtu.be/b9TmdVsIF5s"),
             "Solo 10-week UE5 prototype  |  Combat 3C state machines, directional hit reactions, and multi-phase StateTree Boss AI",
             "2025",
             [
@@ -305,35 +332,7 @@ def technical_resume():
             width=w,
         )
     )
-    story.append(
-        project(
-            link("Starshore", "https://leficious.com/projects/starshore"),
-            "Solo 15-week UE5 prototype  |  Dual-mode locomotion 3C, GAS combat, and box-garden exploration",
-            "2025",
-            [
-                "Built ground and high-speed flight locomotion, dash cancels, and a 5-hit combo; double-tap forward blends into flight and release or interruption transitions smoothly back to ground movement.",
-                "Designed passive spell targeting within a 750-unit, 45-degree camera cone; connected GAS abilities (Attributes, Effects, Tags), physics-impulse loot, inventory, and dynamic grid vendors into one playable loop.",
-            ],
-            compact=True,
-            width=w,
-        )
-    )
-    story.append(
-        project(
-            link(
-                "Grid-Based Tactical RPG Template",
-                "https://leficious.com/gallery?entry=grid-based-tactical-rpg-template",
-            ),
-            "Solo UE5 systems prototype  |  Blueprint and UMG level-authoring tools",
-            "2026",
-            [
-                "Implemented a snappable tactical grid, A* pathfinding, Dijkstra movement ranges, and path-cost previews alongside a UMG grid-authoring and passability debugging tool with reusable data-driven unit, class, and Animation Blueprint templates.",
-            ],
-            compact=True,
-            width=w,
-        )
-    )
-    story += section("Additional 3D production, technical art & pipeline work", compact=True, width=w)
+    story += section("Additional technical art & 3D production", compact=True, width=w)
     story.append(
         project(
             link("Stylize Normals Toolkit v3.0", "https://github.com/Leficious/MayaStylizedNormalsToolkit")
@@ -353,17 +352,17 @@ def technical_resume():
     story += section("Tools and skills", compact=True, width=w)
     story += [
         Paragraph(
-            f'<font name="{EN_FONT_BOLD}">Gameplay & Level Design:</font> Unreal Engine 5, Blueprints, GAS, StateTree, Behavior Trees, Enhanced Input, UMG, Unity, level & puzzle layout, 3C & combat feel, non-UI spatial wayfinding, playtesting, data-driven systems',
+            f'<font name="{EN_FONT_BOLD}">Gameplay, Narrative & Level Design:</font> Unreal Engine 5, Blueprints, GAS, StateTree, Behavior Trees, Enhanced Input, UMG, Unity, level & puzzle layout, combat 3C, narrative & dialogue systems, non-UI wayfinding, usability testing, VO/audio direction, data-driven systems',
             T_SMALL,
         ),
-        Spacer(1, 1.2),
+        Spacer(1, 1.5),
         Paragraph(
             f'<font name="{EN_FONT_BOLD}">3D, Animation & Code:</font> Maya (modeling, IK/FK rigging, keyframe animation, Maya API, MEL), Animation Blueprints, state machines, Motion Warping, Anim Notifies, retargeting, ZBrush, Substance 3D, SpeedTree, Gaea, Houdini, Python, C++, C#, Git, Perforce',
             T_SMALL,
         ),
-        Spacer(1, 1.2),
+        Spacer(1, 1.5),
         Paragraph(
-            f'<font name="{EN_FONT_BOLD}">AI-Assisted Workflows:</font> Antigravity, Codex (AI-assisted scripting & rapid prototyping); Stable Diffusion (ComfyUI, Automatic1111), chaiNNer; Meshy AI, Suno, ElevenLabs',
+            f'<font name="{EN_FONT_BOLD}">AI-Assisted Workflows:</font> Antigravity, Codex (AI-assisted scripting and rapid prototyping)',
             T_SMALL,
         ),
     ]
@@ -718,7 +717,7 @@ def chinese_resume():
     story += cn_section_header("个人概况", "PROFILE", left_w)
     story.append(
         Paragraph(
-            "专注于空间关卡设计（多层立体配重解谜、四尺度无 UI 导引、无台词机制叙事与试玩迭代）以及 UE5 实时动作战斗机制（角色/敌人 3C 状态机、受击表现与镜头索敌）。兼具 USC 游戏设计训练与 Gnomon 3D 场景、Maya 建模绑定和动画功底，能用白盒、参数与可玩原型协同程序、动画、TA 与美术。",
+            "专注于叙事交互与系统博弈（团队主策、双轴核心循环与可用性实验室迭代）、空间关卡设计（多层立体配重解谜、四尺度无 UI 导引与无台词反转）以及 UE5 实时动作战斗机制（角色/敌人 3C 状态机与受击表现）。兼具 USC 游戏设计训练与 Gnomon 3D 场景、Maya 建模绑定功底，能用白盒、参数与可玩原型协同程序、动画、TA 与美术。",
             S_BODY,
         )
     )
@@ -727,8 +726,8 @@ def chinese_resume():
     story += cn_section_header("核心能力", "CORE SKILLS", left_w)
     skills = [
         (
-            "关卡与箱庭设计",
-            "UE5 与 Unity 关卡白盒搭建、多层立体配重与门锁设计、零 HUD 动线引导、单一动词与习惯反转机制递进、试玩迭代、战棋网格寻路、关卡平面图与 GDD",
+            "关卡、叙事与系统设计",
+            "UE5 与 Unity 关卡白盒搭建、多层立体配重与门锁设计、零 HUD 动线引导、双轴博弈系统与评价矩阵、多角色对白剧本、可用性测试迭代、配音/音频统筹、关卡平面图与 GDD",
         ),
         (
             "战斗机制与 3C 表现",
@@ -778,7 +777,26 @@ def chinese_resume():
     story.append(FrameBreak())
 
     # ==================== PAGE 1 RIGHT ====================
-    story += cn_section_header("重点可玩原型（关卡 · 战斗 · 3D与工具）", "SELECTED PROJECTS", right_w)
+    story += cn_section_header("重点可玩作品（团队主策 · 关卡 · 战斗）", "SELECTED PROJECTS", right_w)
+
+    story.append(
+        project_block(
+            link("Remarque", "https://leficious.com/zh/projects/remarque", "#148578")
+            + "｜"
+            + link("[GDD]", "https://leficious.com/projects/remarque/Remarque_GDD.pdf", "#148578")
+            + " "
+            + link("[完整剧本]", "https://leficious.com/projects/remarque/Remarque_Master_Dialogue_Script.pdf", "#148578")
+            + " "
+            + link("[试玩]", "https://leficious.itch.io/remarque", "#148578"),
+            "4人团队主策/编剧 · UNITY 6 · 2026",
+            [
+                "核心循环与叙事系统：主导南加大 4 人团队概念转向与五日纹身叙事交互游戏设计；构建“显性 Precision% 精度条”与“非量化客体舒适度”的双轴博弈循环，设计乘积星级模型与解耦式 3×3 评价矩阵，并以周四疲劳失手与周五无 UI 自由落针完成机制叙事收束。",
+                "全剧本创作、配音统筹与可用性迭代：独立编写全五日对白剧本、书信与多角色专属字体（设计角色 Lumi 及其双人格实时字体切换），统筹全角色配音录制与音频响度母带；基于 USC SCI 301 可用性实验室观察，迭代推出全屏手臂 HUD、松手触发无计时选项并精简访客数以稳固单次体验节奏。",
+            ],
+            right_w,
+            title_ratio=0.58,
+        )
+    )
 
     story.append(
         project_block(
@@ -789,13 +807,13 @@ def chinese_resume():
             + link("[英文GDD]", "https://leficious.com/projects/still-life/Still_Life_GDD.pdf", "#148578")
             + " "
             + link("[试玩]", "https://leficious.itch.io/still-life", "#148578"),
-            "UNITY · MAYA · 关卡设计 · 2026",
+            "UNITY 6 · MAYA · 关卡设计 · 2026",
             [
                 "三层立体满额配重与无台词反转：独立负责纵深 200m 的五厅超现实解谜关卡设计（C# 代码由 AI 辅助实现）；核心 2 号房设计三层立体大厅与四阶段 235 kg 满额配重推进（每解锁新动物均须将当前总重 100% 同步分配于升降梯、4.2m 断口桥梁、聚光灯座与门锁，0 kg 剩余），3 号房以“取走即断电”冷风踏板与冲压机齿轮卡塞反转常规逻辑，借操作习惯铺垫终局粉碎机的无台词反转。",
                 "伙伴行为设计、Maya 建模绑定与空间引导：在 Maya 中自制台灯 3D 模型与 18 骨骼绑定，设计受惊逃跑、角落发抖、抚摸回暖、跳跃跟随与遇险停步五态行为交互，配合聚光定身宝箱怪与三色地面导流线完成零文字教学。",
             ],
             right_w,
-            title_ratio=0.66,
+            title_ratio=0.64,
         )
     )
 
@@ -808,7 +826,7 @@ def chinese_resume():
             + link("[英文GDD]", "https://leficious.com/projects/an-echo-has-no-shape/An_Echo_Has_No_Shape_GDD.pdf", "#148578")
             + " "
             + link("[试玩]", "https://leficious.itch.io/an-echo-has-no-shape", "#148578"),
-            "UNITY · 2026",
+            "UNITY 6 · 2026",
             [
                 "单一动词与三区域关卡递进：4 周独立完成 550m×550m 无视觉声学盆地的关卡与规则设计（AI 辅助脚本实现，全程零 HUD、零小地图、零加载）；围绕单一回声按键设计三套区域规则：冰川之海（塞壬干扰波隐藏实冰并伪造诱饵冰）、遗忘之城（三翼街区顺序唤醒闭环）、幻影之森（静默停顿 3.0s 方可通行的活体迷宫）。",
                 "四尺度无 UI 寻路与试玩迭代：设计远景天际光柱、双层体积雾与分轨配乐、微观声学流光及常驻地标剪影四级导引；针对试玩中玩家高频连按 E 错过静默机制的问题，补充声波相撞与树墙闭合反馈，让玩家自然领悟停顿解法。",
@@ -833,38 +851,10 @@ def chinese_resume():
     )
 
     story.append(
-        project_block(
-            link("Starshore", "https://leficious.com/zh/projects/starshore", "#148578")
-            + "｜双态高速移动 3C、GAS 战斗与箱庭探索原型",
-            "UNREAL ENGINE 5 · 2025",
-            [
-                "双态移动 3C 与 GAS 探索闭环：15 周独立开发二次元动作角色控制器，支持双击前进无缝切入高速飞行、闪避取消与五段连击，设计 750u / 45° 镜头圆锥被动法术索敌；基于 GAS（Attribute / Effect / Tag）解耦技能冷却与反馈，并用 Data Table 串联稀有度物理掉落、模块化背包与动态网格商店。",
-            ],
-            right_w,
-        )
-    )
-
-    story.append(
-        project_block(
-            link("战棋网格模板", "https://leficious.com/zh/gallery?entry=grid-based-tactical-rpg-template", "#148578")
-            + " & "
-            + link("Stylize Normals Toolkit", "https://github.com/Leficious/MayaStylizedNormalsToolkit", "#148578")
-            + "｜关卡与3D工具",
-            "UE5 · MAYA · PYTHON",
-            [
-                "UE5 战棋关卡编辑器：实现吸附式战术网格、A* 寻路、Dijkstra 移动范围与路径耗时预览，开发 UMG 网格生成与通行调试工具，配套可复用兵种数据结构与动画蓝图模板。",
-                "Maya 开源法线工具与实时环境：独立完成《Sacred Forest》风格化场景（Maya/ZBrush/Substance/UE5 RVT），用 Python + Maya API 开发法线工具集 v3.0，支持多物体法线传递、实时预览对比与单步撤销。",
-            ],
-            right_w,
-            title_ratio=0.75,
-        )
-    )
-
-    story.append(
         card_box(
             "核心可交付内容  DELIVERABLES",
             [
-                "可玩 UE5 / Unity 原型 Demo  ·  多层关卡平面图与白盒  ·  Maya 建模绑定与 UE5 战斗状态机  ·  完整中英文 GDD  ·  Python / UMG 工具与 2026 实机混剪（见 leficious.com/zh）",
+                "可玩 UE5 / Unity 6 作品 Demo  ·  团队 GDD 与全语音剧本  ·  多层关卡平面图与白盒  ·  Maya 建模绑定与 UE5 战斗状态机  ·  Python 开源法线工具与 2026 实机混剪（见 leficious.com/zh）",
             ],
             right_w,
             vpad=3.4,
@@ -987,17 +977,15 @@ def chinese_resume():
 
     story.append(
         project_block(
-            link("Sacred Forest", "https://leficious.com/zh/projects/sacred-forest", "#148578")
+            link("Stylize Normals Toolkit v3.0", "https://github.com/Leficious/MayaStylizedNormalsToolkit", "#148578")
             + " & "
-            + link("Water Blossoms", "https://leficious.com/zh/gallery?entry=water-blossoms", "#148578")
-            + " & "
-            + link("手绘透视/分镜", "https://leficious.com/zh/gallery?entry=architectural-sketches", "#148578"),
-            "UE5 · HOUDINI · 手绘",
+            + link("Sacred Forest", "https://leficious.com/zh/projects/sacred-forest", "#148578"),
+            "PYTHON · UE5 · HOUDINI",
             [
-                "使用 UE5 RVT、SpeedTree、Gaea 与 Houdini 完成实时场景构建、程序化散布及从白盒到成品的冷暖光影地标引导（Vista）；具备扎实铅笔透视手绘、悬浮岛概念及电影分镜景别/构图拆解功底。",
+                "用 Python + Maya API 开源开发多物体自定义法线生成、传递、实时预览对比与单步撤销工具；使用 UE5 RVT、SpeedTree、Gaea 与 Houdini 构建《Sacred Forest》《Water Blossoms》实时场景与光影地标引导（Vista），具备手绘透视与分镜构图功底。",
             ],
             p2_left_w,
-            title_ratio=0.74,
+            title_ratio=0.72,
             space_after=3.5,
         )
     )
@@ -1037,7 +1025,7 @@ def chinese_resume():
         card_box(
             "② 身体律动向战斗动作需求的转化",
             [
-                "· 竞技花样滑冰与芭蕾/拉丁舞训练让我对重心转移、角动量、预备缓冲与跟随恢复高度敏感；在《Fallen Valkyrie》与《Starshore》中将其转化为起步/急停 Blend Space、上下半身分层槽、Kawaii Physics 次级惯性及点积方向受击判定。",
+                "· 竞技花样滑冰与芭蕾/拉丁舞训练让我对重心转移、角动量、预备缓冲与跟随恢复高度敏感；在《Fallen Valkyrie》中将其转化为三态武器 Blend Space、上下半身分层槽、Kawaii Physics 次级惯性及点积方向受击判定。",
             ],
             p2_right_w,
             vpad=3.6,
@@ -1047,9 +1035,9 @@ def chinese_resume():
 
     story.append(
         card_box(
-            "③ 零 HUD 空间引导、配重闭环与试玩迭代",
+            "③ 零 HUD 空间引导、双轴博弈与可用性迭代",
             [
-                "· 在《静物》《回声无形》与《火焰之纹章》实践中，坚持用“空间拓扑、地面导流线与操作习惯”替代文字说教：以 100% 满额配重锁死跳关漏洞，用常驻剪影与错误操作的即时状态反馈引导直觉探索，并通过试玩持续打磨关卡可读性。",
+                "· 在《Remarque》《静物》《回声无形》实践中，坚持用“空间拓扑、视听反馈与操作习惯”驱动理解：以全屏手臂 HUD 与松手选项解决描线/阅读注意力冲突，以 100% 满额配重锁死跳关漏洞，并基于试玩与可用性实验室持续打磨可读性。",
             ],
             p2_right_w,
             vpad=3.6,
@@ -1095,6 +1083,17 @@ def chinese_resume():
     links_data = [
         [Paragraph("作品集主站（国内直连）", S_MUTED), Paragraph(link("leficious.com/zh", "https://leficious.com/zh", "#148578"), S_SMALL)],
         [Paragraph("2026 游戏设计实机混剪", S_MUTED), Paragraph(link("youtu.be/hphiglctUCw", "https://youtu.be/hphiglctUCw", "#148578"), S_SMALL)],
+        [
+            Paragraph("《Remarque》文档", S_MUTED),
+            Paragraph(
+                link("GDD PDF", "https://leficious.com/projects/remarque/Remarque_GDD.pdf", "#148578")
+                + " / "
+                + link("完整剧本", "https://leficious.com/projects/remarque/Remarque_Master_Dialogue_Script.pdf", "#148578")
+                + " / "
+                + link("试玩", "https://leficious.itch.io/remarque", "#148578"),
+                S_SMALL,
+            ),
+        ],
         [
             Paragraph("《静物》完整 GDD", S_MUTED),
             Paragraph(
@@ -1145,7 +1144,7 @@ def chinese_resume():
     qr_desc = [
         Paragraph("<font color='#148578'>扫码直达中文作品集（国内无需VPN）</font>", S_SUBHEAD),
         Spacer(1, 1.8),
-        Paragraph("含 2026 实机混剪、《静物》《回声无形》平面图与中英文 GDD、3C 状态机及开源工具源码。", S_MUTED),
+        Paragraph("含 2026 实机混剪、《Remarque》《静物》《回声无形》拆解文档与 GDD、3C 状态机及开源工具源码。", S_MUTED),
     ]
     qr_table = Table([[d_qr, qr_desc]], colWidths=[62, p2_right_w - 62])
     qr_table.setStyle(
