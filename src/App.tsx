@@ -21,8 +21,6 @@ import { SiteNav } from "./components/SiteNav";
 import { markClientHydratedForPortals, useDeskParallax } from "./lib/atelierMotion";
 import { useLanguage } from "./lib/language";
 import { getProject } from "./lib/projects";
-import { AboutPage } from "./pages/AboutPage";
-import { GalleryPage } from "./pages/GalleryPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
@@ -35,6 +33,30 @@ const loadProjectPage = () =>
     return { default: module.ProjectPage };
   });
 const ProjectPage = lazy(loadProjectPage);
+
+let galleryPageLoaded = false;
+const loadGalleryPage = () =>
+  import("./pages/GalleryPage").then((module) => {
+    galleryPageLoaded = true;
+    return { default: module.GalleryPage };
+  });
+const GalleryPage = lazy(loadGalleryPage);
+
+let aboutPageLoaded = false;
+const loadAboutPage = () =>
+  import("./pages/AboutPage").then((module) => {
+    aboutPageLoaded = true;
+    return { default: module.AboutPage };
+  });
+const AboutPage = lazy(loadAboutPage);
+
+function safeDecodeHash(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return hash.slice(1);
+  }
+}
 
 const ORDERED_FOLIO_SLUGS = [
   "remarque",
@@ -159,6 +181,8 @@ export function App() {
     markClientHydratedForPortals();
     const timer = window.setTimeout(() => {
       void loadProjectPage();
+      void loadGalleryPage();
+      void loadAboutPage();
     }, 450);
     return () => window.clearTimeout(timer);
   }, []);
@@ -211,17 +235,22 @@ export function App() {
       enterSafetyTimerRef.current = null;
     }
 
-    const needProjectChunk =
-      stripZhPrefix(cleanActual).startsWith("/projects/") && !projectPageLoaded
+    const cleanTarget = stripZhPrefix(cleanActual);
+    const needRouteChunk =
+      cleanTarget.startsWith("/projects/") && !projectPageLoaded
         ? loadProjectPage()
-        : Promise.resolve();
+        : cleanTarget.startsWith("/gallery") && !galleryPageLoaded
+          ? loadGalleryPage()
+          : cleanTarget.startsWith("/about") && !aboutPageLoaded
+            ? loadAboutPage()
+            : Promise.resolve();
 
     let cancelled = false;
     const minWait = new Promise<void>((resolve) => {
       exitTimerRef.current = window.setTimeout(resolve, exitMs);
     });
 
-    void Promise.all([minWait, needProjectChunk]).then(() => {
+    void Promise.all([minWait, needRouteChunk]).then(() => {
       if (cancelled) return;
       const dest = latestLocationRef.current;
       const finalKind = classifyRouteTransition(cleanDisplayed, normalizePath(dest.pathname));
@@ -256,7 +285,7 @@ export function App() {
     }
 
     if (pending.hash) {
-      const target = document.getElementById(decodeURIComponent(pending.hash.slice(1)));
+      const target = document.getElementById(safeDecodeHash(pending.hash));
       if (target) {
         target.scrollIntoView({ behavior: "instant", block: "start" });
       }
@@ -277,7 +306,7 @@ export function App() {
     }
 
     const scrollToTarget = () => {
-      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const target = document.getElementById(safeDecodeHash(location.hash));
       if (!target) return false;
       target.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
@@ -433,9 +462,9 @@ export function App() {
         detentStep={dialStep}
       />
 
-      <div className="relative z-10 flex min-h-[calc(100vh-56px)] flex-col lg:min-h-screen lg:pl-[88px]">
-        {/* Persistent Top Archival Header Rail — never unmounts across route switches */}
-        <div className="px-4 pt-5 sm:px-8 lg:px-10 lg:pt-6 xl:pl-11 xl:pr-28">
+      <div className="relative z-10 flex min-h-[calc(100dvh-92px)] flex-col sm:min-h-[calc(100dvh-56px)] lg:min-h-screen lg:pl-[88px]">
+        {/* Persistent Top Archival Header Rail (Desktop lg+; mobile uses compact sticky SiteNav bar without duplicating logo/CV) */}
+        <div className="hidden px-4 pt-5 sm:px-8 lg:block lg:px-10 lg:pt-6 xl:pl-11 xl:pr-28">
           <AtelierHeaderRail
             eyebrow={headerSpec.eyebrow}
             subtitle={headerSpec.subtitle}

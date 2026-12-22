@@ -1,9 +1,28 @@
 import type { EchoGddWidgetId } from "../components/EchoGddComponents";
 
+export type YouTubeVideoKind = "trailer" | "walkthrough" | "gameplay" | "soundtrack" | "reel" | "video";
+
+export function getYouTubePlayLabel(kind: YouTubeVideoKind | undefined, isChinese: boolean): string {
+  switch (kind) {
+    case "trailer":
+      return isChinese ? "播放预告片" : "Play Trailer";
+    case "walkthrough":
+      return isChinese ? "播放实机演示" : "Play Walkthrough";
+    case "gameplay":
+      return isChinese ? "播放实机演示" : "Play Gameplay";
+    case "soundtrack":
+      return isChinese ? "播放赛题配乐" : "Play Soundtrack";
+    case "reel":
+      return isChinese ? "播放作品集锦" : "Play Reel";
+    default:
+      return isChinese ? "播放视频" : "Play Video";
+  }
+}
+
 export type MediaItem =
   | { type: "image"; src: string; alt: string; caption?: string; width?: number; height?: number; fullWidth?: boolean; naturalAspect?: boolean }
   | { type: "video"; src: string; poster?: string; caption?: string }
-  | { type: "youtube"; id: string; caption?: string; thumbnailSrc?: string };
+  | { type: "youtube"; id: string; kind?: YouTubeVideoKind; caption?: string; thumbnailSrc?: string };
 
 export type CodeSnippet = {
   language: "cpp" | "python";
@@ -30,8 +49,6 @@ export type Project = {
   heroImage?: string;
   coverWidth: number;
   coverHeight: number;
-  designGoal: string;
-  ownership: string;
   scope: string;
   outcomes: string[];
   relatedGalleryIds?: string[];
@@ -40,7 +57,6 @@ export type Project = {
   externalLink?: { url: string; label: string };
   downloads?: Array<{ url: string; label: string }>;
   references?: Array<{ url: string; label: string }>;
-  responsibilities: string[];
   media: MediaItem[];
   snippets: CodeSnippet[];
   sections?: ProjectSection[];
@@ -53,27 +69,23 @@ export const projects: Project[] = [
     role: "Lead Game Designer & Writer",
     year: "2026",
     summary:
-      "A 20-30 minute narrative tattooing game where you trace stencils, manage needle speed, and navigate small talk with four walk-in guests over a five-day internship.",
+      "A narrative tattooing game about tracing stencils, controlling needle speed, and keeping up a conversation with four walk-in guests over a five-day apprenticeship.",
     tags: ["Unity 6", "Narrative Design", "Game Design", "Systems & Audio"],
     cover: "/projects/remarque/card-cover.webp",
     heroImage: "/projects/remarque/hero-poster.webp",
     coverWidth: 1920,
     coverHeight: 1080,
-    designGoal:
-      "Put an explicit Precision% score against unnumbered guest comfort inside a mouse-driven tattooing loop so players have to split attention between clean lines and the person in the chair.",
-    ownership:
-      "Lead Game Designer and sole Writer on a 4-person USC team: co-led the Nov 6 concept pivot, designed the core loop and 3x3 review system, wrote the 6,851-word dialogue script (280 VO lines, 12 untimed choices, 28 reviews), handled VO casting and audio loudness mastering, designed Lumi, and ran formal usability lab analysis.",
     scope:
-      "4-person Unity 6 capstone project for USC School of Cinematic Arts (CTIN 541 / 534): Lead Game Designer & Writer, Programmer, Artist & Usability, and Producer.",
+      "Four-person Unity 6 capstone for USC School of Cinematic Arts (CTIN 541 / 534): Lead Game Designer & Writer, Programmer, Artist & Usability, and Producer.",
     outcomes: [
-      "Wrote the full 6,851-word Master Dialogue Script (280 voiced lines, 12 release-gated 3-option choices, opening and closing letters, and 28 Goggle Maps reviews) and managed casting, retakes, and loudness normalization (-18.6 LUFS VO, -17.9 LUFS BGM, 29 Soniss foley SFX).",
-      "Iterated across 12 team meetings, informal November playtests (N=5, 4.02/5.00), and the Dec 4 USC SCI 301 usability lab (N=4, 4.18/5.00 overall; 5.00 Easy to Understand; 4.75 Visual Design and Learnability), shipping release-gated choices and the multiplicative 3x3 review matrix.",
+      "Co-led the concept pivot, designed the competing-values loop and 3×3 review matrix, and wrote the full script across all five days, letters, and reviews.",
+      "Directed full-cast voice recording and loudness mastering, designed Lumi, and ran formal USC SCI 301 usability lab analysis to guide pre-ship fixes.",
     ],
     relatedGalleryIds: ["remarque"],
     overview:
-      "Caliper is an award-winning studio prodigy sent by his mentor Epicurious to a cramped side-street shop for a week-long internship to figure out what his work is 'missing.' Each weekday from Monday to Friday brings a new walk-in and request while you stamp stencils, trace ink, control needle speed, and talk through untimed dialogue choices.",
+      "Caliper, a studio-trained prodigy, is sent by his mentor Epicurious to a side-street parlor for one week to figure out what his work is missing. Because Precision% is numbered on screen while guest comfort is shown only through faces, voice cues, and dialogue, every appointment pulls the player between clean linework and the person in the chair.",
     authorNote:
-      "Unlike solo projects where I handle everything myself, Remarque was built on a four-person USC team under a weekly playtest schedule. The hardest problem as Lead Designer and Writer was keeping tattooing and dialogue from fighting over the player's attention. Switching to a full-screen arm HUD, voicing all 280 lines, and waiting for mouse release before opening choices fixed that split without losing the pacing.",
+      "On a four-person USC team with weekly playtests, the hardest problem was basic ergonomics: tracing tight curves and reading dialogue both want your eyes. Switching to a full-screen arm overlay, voicing the cast, and waiting for mouse release before opening choices fixed that clash without slowing the game down.",
     externalLink: {
       url: "https://leficious.itch.io/remarque",
       label: "Play on itch.io",
@@ -87,23 +99,24 @@ export const projects: Project[] = [
         url: "/projects/remarque/Remarque_Master_Dialogue_Script.pdf",
         label: "Download Full Script (PDF)",
       },
-    ],
-    responsibilities: [
-      "Co-led the Nov 6 concept pivot from a bleak sci-fi telepathy prototype to a side-street tattoo parlor, writing the GDD, Macro Blueprint, and Playtest Analysis.",
-      "Designed the core loop (numeric Precision% vs. diegetic Comfort), multiplicative star formula (Comfort * Precision), decoupled 3x3 review matrix, and Day 4-5 finale mechanics.",
-      "Wrote the complete 6,851-word dialogue script, paired 9 fonts to character voices (including Lumi's live Persona typeface swap), designed Lumi, and directed VO recording and audio mastering.",
+      {
+        url: "/projects/remarque/Day_and_Night_Wrong_or_Right_Script.pdf",
+        label: "Pre-Pivot Script (PDF)",
+      },
     ],
     media: [
       {
         type: "youtube",
         id: "UytIRl5J6LA",
+        kind: "trailer",
         caption: "Official launch trailer for Remarque.",
         thumbnailSrc: "/projects/remarque/hero-poster.webp",
       },
       {
         type: "youtube",
         id: "cMppv1KGz2w",
-        caption: "Full uncut 27-minute walkthrough covering all five days, Thursday's fatigue sequence, and Friday's freehand ending.",
+        kind: "walkthrough",
+        caption: "Full uncut walkthrough covering all five days, Thursday's fatigue sequence, and Friday's freehand ending.",
         thumbnailSrc: "/projects/remarque/cover.webp",
       },
     ],
@@ -111,11 +124,11 @@ export const projects: Project[] = [
     sections: [
       {
         eyebrow: "01 / Concept Pivot & Pillars",
-        title: "The Nov 6 pivot and experience goal",
+        title: "Concept pivot and experience goal",
         body: [
-          "Remarque started on October 31 as a very different project: a 27-node sci-fi telepathy prototype called 'Day and Night, Wrong or Right.' Early classroom playtests hit a wall: testers called the tone too bleak and stopped caring what happened to the cast. On November 6, I ran a quick comparison across four hands-on service jobs (Piercer, Medical Therapist, Pharmacist, and Tattoo Artist) looking for a physical action that gave players something steady to do while talking.",
-          "Tattooing worked on both fronts: tracing a stencil takes focus, guests react physically if you drag too fast, and sitting in the chair gives both characters a natural reason to talk. The title Remarque plays on three meanings: a French printmaking marginal sketch, 'remark' (noticing the person in front of you), and 're-mark' (working with an old tattoo or scar rather than erasing it).",
-          "The title screen opens on the storefront at dawn, where tracing the word 'OPEN' starts the game and introduces the mouse-tracing control before any tutorial text appears. Act 0 follows with Epicurious's letter sending Caliper to the side-street shop for five days to figure out what his studio work is missing.",
+          "Remarque started as a bleak wartime telepathy prototype (Day and Night, Wrong or Right). Early classroom playtesters found the tone too heavy and stopped caring what happened to the cast. Comparing four hands-on service jobs (Piercer, Medical Therapist, Pharmacist, and Tattoo Artist) gave us a physical task that naturally supports an ongoing conversation.",
+          "Tattooing ties manual control directly to the other person in the chair: tracing takes concentration, dragging too fast hurts the guest, and sitting for a piece gives both characters a reason to talk. The title carries three meanings: a French printmaking marginal sketch (remarque), 'remark' (noticing the person in front of you), and 're-mark' (working with an old scar or faded tattoo instead of erasing it).",
+          "At the dawn title screen, tracing the storefront 'OPEN' sign teaches mouse-driven inking before any tutorial text appears, leading straight into Epicurious's letter setting up the week.",
         ],
         widget: "remarque-pivot-and-pillars",
         media: [
@@ -133,7 +146,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-01-title-open.webp",
             alt: "Remarque dawn title screen where tracing OPEN starts the game",
-            caption: "Title screen: tracing the OPEN sign introduces the mouse-ink control immediately.",
+            caption: "Title screen: tracing the OPEN sign introduces mouse-driven inking right away.",
             width: 1920,
             height: 1080,
           },
@@ -141,7 +154,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-02-epi-letter.webp",
             alt: "Epicurious's opening letter sending Caliper to the side-street shop",
-            caption: "Act 0: Mentor Epicurious's letter (Caveat typeface) setting up the five-day internship.",
+            caption: "Act 0: Mentor Epicurious's letter (Caveat typeface) setting up the five-day apprenticeship.",
             width: 1920,
             height: 1080,
           },
@@ -151,8 +164,8 @@ export const projects: Project[] = [
         eyebrow: "02 / Mon - Fri Macro Arc",
         title: "Five-day string-of-pearls structure",
         body: [
-          "The week uses a String-of-Pearls structure split into three acts: Act I Routine (Monday through Wednesday), Act II Rupture (Thursday), and Act III Release (Friday night). Our earlier outline included a fifth walk-in guest named Lethe, whom we cut on November 25 to keep a 1:1 Monday-to-Friday cadence inside a 20-to-30-minute run.",
-          "Each walk-in adds one mechanical wrinkle alongside a different attitude toward tattoos. Monday's line cook Mise asks for a kids'-menu cheeseburger mascot for a $20 bet, serving as a forgiving 7-step tutorial. Tuesday's off-clock VTuber Lumi adds an unmarked tender scar on her inner forearm and mid-scene persona switches. Wednesday's ex-bassist Coda asks Caliper to align a swallow over a faded, crooked ten-year-old musical staff rather than covering it up. On Thursday morning, Caliper is running on two hours of sleep when Epi's university classmate Vector arrives with a tightly drafted origami crane.",
+          "The week uses a String-of-Pearls structure split into three acts: Routine (Monday through Wednesday), Rupture (Thursday), and Release (Friday night). Cutting a planned fifth walk-in guest (Lethe) during scope lock kept a clean one-guest-per-weekday rhythm that fits into a single sitting.",
+          "Each guest adds one mechanical wrinkle and brings a different attitude toward getting inked. Monday's line cook Mise asks for a kids'-menu cheeseburger mascot on a bet, acting as a forgiving onboarding day. Tuesday's off-clock streamer Lumi adds an unmarked tender scar on her forearm and mid-scene persona switches. Wednesday's ex-bassist Coda asks Caliper to align a swallow over a crooked, faded musical staff instead of covering it up. On Thursday morning, sleep-deprived Caliper gets Epi's former classmate Vector with a rigidly drafted origami crane.",
         ],
         widget: "remarque-week-progression",
         media: [
@@ -160,7 +173,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/map-01-week-architecture.webp",
             alt: "Remarque five-day String-of-Pearls and Competing-Values architectural blueprint",
-            caption: "Macro Architecture Blueprint: five-day progression, competing-values loop, and Day 4-5 finale flow.",
+            caption: "Macro Architecture Blueprint: five-day progression, competing-values loop, and finale structure.",
             width: 1600,
             height: 900,
             fullWidth: true,
@@ -170,7 +183,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-03-mise-counter.webp",
             alt: "Day 1 Mise at the counter requesting the kids' menu cheeseburger mascot",
-            caption: "Day 1 (Mon): Mise walks in with a kids'-menu cheeseburger mascot from a $20 bet.",
+            caption: "Day 1 (Mon): Mise walks in asking for a kids'-menu cheeseburger mascot from a casual bet.",
             width: 1920,
             height: 1080,
           },
@@ -178,7 +191,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-07-coda-stamp.webp",
             alt: "Day 3 Coda aligning the swallow stencil directly over her faded high-school sheet-music tattoo",
-            caption: "Day 3 (Wed): Manual stencil placement aligns Coda's swallow directly over her faded high-school musical staff.",
+            caption: "Day 3 (Wed): Manual stencil placement aligns Coda's swallow directly over her faded musical staff.",
             width: 1920,
             height: 1080,
           },
@@ -186,10 +199,10 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "03 / Competing Values & Reviews",
-        title: "Precision% vs. Comfort and 3x3 reviews",
+        title: "Precision vs. Comfort and decoupled reviews",
         body: [
-          "The main tension comes from asymmetric UI feedback. Inside the mouse-driven tattoo loop (Stamp -> Trace with LMB -> Wipe excess ink with RMB -> Dip ink bottle -> Zoom/Pan -> Talk), Precision% is always shown as a number on screen. Guest Comfort has no raw number: players read it through portrait expressions, the liquid Mood Face Circle, vocal winces when dragging too fast or over Lumi's tender inner forearm, and three untimed dialogue prompts per guest.",
-          "Earlier builds scored star ratings with an additive 68/32 split, which let players rush high-precision runs and still walk away with strong ratings even while ignoring guests. After the December 4 usability lab, we switched to a multiplicative star formula, score = Comfort * (Precision / 100), so either messy ink or poor bedside manner alone drops the rating to 1-2 stars. We then decoupled the written Goggle Maps reviews into an independent 3x3 Precision x Comfort grid (Bad 0-50%, Meh 50-75%, Good 75-100%) across Mise, Lumi, and Coda (27 unique reviews plus Vector's fixed 5-star story review), so the review text always reflects which half went wrong.",
+          "The main tension comes from asymmetric feedback inside the mouse-driven loop (Stamp → Trace with LMB → Wipe excess ink with RMB → Dip ink → Zoom/Pan → Talk). Precision% is always shown as a number on screen, while guest Comfort has no numeric readout and has to be read from portrait expressions, a liquid mood indicator, vocal pain cues when dragging too fast or over sensitive skin, and untimed dialogue choices.",
+          "Early builds combined both axes additively, which let players rush high-precision runs and still walk away with strong ratings while ignoring guests. After the usability lab, star ratings switched to a multiplicative model (Comfort × Precision) so failing either half drops the rating. Written Goggle Maps reviews were separated into an independent 3×3 Precision-by-Comfort grid (Low, Mid, High on each axis) across the first three guests plus Vector's fixed story review, so the written text always tells the player which side went wrong.",
         ],
         widget: "remarque-competing-values-matrix",
         media: [
@@ -197,15 +210,15 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-04-mise-choice.webp",
             alt: "Day 1 burger tracing paused into an untimed three-tier dialogue choice prompt",
-            caption: "Safe-Pause Prompt: post-lab release-gated choices wait for LMB release before opening untimed [+]/[0]/[-] dialogue options.",
+            caption: "Release-Gated Prompt: post-lab dialogue choices wait for mouse release before opening untimed [+]/[0]/[-] branches.",
             width: 1920,
             height: 1080,
           },
           {
             type: "image",
             src: "/projects/remarque/shot-05-lumi-koi.webp",
-            alt: "Day 2 Lumi Pisces-koi tattoo session showing the full-screen arm HUD, Mood Face Circle, and Precision bar",
-            caption: "Day 2 (Tue): FullScreenArm_OverlayHUD pairs numeric Precision% against Lumi's portrait and Mood Face Circle while hiding her tender scar zone.",
+            alt: "Day 2 Lumi Pisces-koi tattoo session showing the full-screen arm HUD, mood indicator, and Precision bar",
+            caption: "Day 2 (Tue): Full-screen arm overlay pairs numeric Precision% with Lumi's portrait and mood indicator while hiding her tender scar zone.",
             width: 1920,
             height: 1080,
           },
@@ -213,7 +226,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-08-coda-review.webp",
             alt: "Day 3 Coda 5-star Goggle Maps review card and Polaroid snapshot after the session",
-            caption: "End-of-Day Summary: Coda's Polaroid snapshot paired with a Goggle Maps review pulled from the decoupled 3x3 text grid.",
+            caption: "End-of-Day Summary: Coda's Polaroid snapshot paired with a Goggle Maps review pulled from the decoupled 3×3 matrix.",
             width: 1920,
             height: 1080,
             fullWidth: true,
@@ -221,12 +234,12 @@ export const projects: Project[] = [
         ],
       },
       {
-        eyebrow: "04 / Writing, Type & Audio Direction",
-        title: "6,851-word script, 9 fonts, and 280 VO lines",
+        eyebrow: "04 / Writing, Typography & Audio",
+        title: "Dialogue script, character typography, and voice direction",
         body: [
-          "As sole writer, I wrote the complete 6,851-word Master Dialogue Script from Act 0 through Day 5: 12 untimed [+] / [0] / [-] choice branches, speed-spike pain exclamations, three outcome variants per guest, both handwritten letters, Polaroid captions, and all 28 Goggle Maps reviews. Each guest has their own cadence and vocabulary so conversations feel distinct without running long.",
-          "To make speakers recognizable while players keep their eyes near the needle, I paired each character with a distinct font across 9 typefaces: Lora for Caliper, Caveat for Epi's letter, Architects Daughter for Caliper's reply, Shantell Sans for Mise, Alegreya Italic for Coda, and Jost for Vector. For Lumi (whom I also designed), her text swaps fonts mid-conversation between Space Mono when she is off-clock and DynaPuff whenever her SugarLumi stream persona comes out.",
-          "Because November playtests showed silent text pulled eyes off the stencil, I directed the VO and audio pipeline: casting the five voice actors, recording pickup retakes for pain cues and Vector's climax, editing and loudness-normalizing all 280 VO lines to -18.6 LUFS (with 6 licensed BGM tracks mastered to -17.9 LUFS and 29 Soniss foley SFX for rotary hum, paper, door chimes, rain, and Polaroid shutters).",
+          "As sole writer, I wrote the full dialogue script from prologue through finale: untimed choice branches, speed-triggered pain cues, branching daily outcomes, bookend letters, Polaroid captions, and the review matrix. Each guest has a distinct rhythm and vocabulary so lines stay brief and recognizable while tracing.",
+          "So players can tell who is speaking without pulling their eyes off the needle, each character and letter uses its own typeface: Lora for Caliper, Caveat for Epi's letter, Architects Daughter for Caliper's reply, Shantell Sans for Mise, Alegreya Italic for Coda, and Jost for Vector. For Lumi (whom I also designed), the font switches mid-conversation between Space Mono off-clock and DynaPuff whenever her SugarLumi stream persona comes out.",
+          "Early silent builds showed that reading text pulled focus away from stencil curves. I therefore directed full-cast voice recording, ran pickup sessions for pain cues and Thursday's climax, and mastered dialogue, licensed music, and foley to consistent loudness levels.",
         ],
         widget: "remarque-script-and-audio-dossier",
         media: [
@@ -234,7 +247,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-06-lumi-persona.webp",
             alt: "Day 2 Lumi switching into her SugarLumi streaming persona with DynaPuff typography and portrait shift",
-            caption: "Live Font Swap: Lumi switching into her SugarLumi persona changes both her portrait and dialogue font from Space Mono to DynaPuff.",
+            caption: "Live Font Shift: Lumi slipping into her SugarLumi persona changes both her portrait and dialogue typeface from Space Mono to DynaPuff.",
             width: 1920,
             height: 1080,
             fullWidth: true,
@@ -243,10 +256,10 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "05 / Rupture & Release",
-        title: "Thursday fatigue rupture and Friday release",
+        title: "Thursday mechanical rupture and Friday UI subtraction",
         body: [
-          "Rather than handling the ending in a cutscene, Days 4 and 5 use the tattoo controls themselves to pay off the week. On Thursday, Vector brings an origami crane folded by his late younger brother Ori, redrawn into rigid architectural lines because Vector could not bring himself to ink it crooked. Running on two hours of sleep, Caliper's fatigue escalates across the session: clean at 0-14%, slow blinks and double-vision stencil ghosting at 14-30%, organic cursor drift alongside a -3.2% BGM pitch sag from 30-88%, ending at 90% in a scripted hand-cramp slash off the stencil, white lamp flash, dead BGM cut to 5600 Hz ringing, and a five-second 2.39:1 hold.",
-          "Caliper assumes he ruined the tattoo, but Vector says the stray wing line actually makes it look like the real crane Ori folded. That leads into Friday night at 11:30 PM: with the shop closed, Caliper tattoos his own forearm while the game strips out every system from the previous four days (no stencil, no Precision% bar, no Mood HUD, no BGM), leaving only the rotary hum and freehand ink before Caliper writes back to Epi, pins all five Polaroids to the corkboard, and opens the live Open Margin Credits canvas with PNG export.",
+          "Days 4 and 5 resolve the arc through the tattooing controls instead of a cutscene. On Thursday, Vector brings an origami crane folded by his late younger brother Ori, redrawn into rigid architectural lines because Vector cannot bear to ink it crooked. Exhausted from sleeplessness, Caliper's session degrades in stages: slow blinks, double-vision stencil ghosting, cursor drift, and a subtle drop in music pitch, ending near completion in a forced hand-cramp slip off the stencil, a lamp flash, a sudden cut to ringing silence, and a held widescreen pause.",
+          "Caliper thinks he ruined the piece, but Vector sees that the stray wing line brings back the real irregularity of Ori's fold. Friday night closes through UI subtraction: after hours, Caliper tattoos his own forearm with the stencil, Precision% bar, mood HUD, and music removed, leaving only the rotary hum and freehand ink before writing back to Epi, pinning all five Polaroids to the corkboard, and opening an interactive Open Margin Credits canvas with PNG export.",
         ],
         widget: "remarque-rupture-release-timeline",
         media: [
@@ -254,7 +267,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-09-vector-fatigue.webp",
             alt: "Day 4 Vector's origami crane session under heavy exhaustion vignette and double-vision stencil ghosting",
-            caption: "Day 4 (Thu): progressive eyelid vignette, double-vision stencil ghosting, and cursor drift build up to the scripted 90% slip.",
+            caption: "Day 4 (Thu): Eyelid vignette, double-vision ghosting, and cursor drift build toward the scripted hand-cramp slip.",
             width: 1920,
             height: 1080,
           },
@@ -262,7 +275,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-10-friday-freehand.webp",
             alt: "Day 5 Friday night silent freehand self-tattoo with zero stencils and zero Precision UI",
-            caption: "Day 5 (Fri, 11:30 PM): UI subtraction removes the stencil, Precision% bar, portrait HUD, and BGM for a silent freehand session.",
+            caption: "Day 5 (Fri): UI subtraction strips away the stencil, Precision% bar, portrait HUD, and BGM for a quiet freehand session.",
             width: 1920,
             height: 1080,
           },
@@ -270,7 +283,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/remarque/shot-11-polaroid-credits.webp",
             alt: "Five-Polaroid corkboard wall and live interactive Open Margin Credits canvas",
-            caption: "Ending Screen: all five inked Polaroids pinned beside the interactive Open Margin Credits canvas with PNG keepsake export.",
+            caption: "Ending Screen: All five inked Polaroids pinned beside the interactive Open Margin Credits canvas with PNG keepsake export.",
             width: 1920,
             height: 1080,
             fullWidth: true,
@@ -279,18 +292,18 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "06 / Playtesting & Iteration",
-        title: "12-meeting log and USC usability lab",
+        title: "Playtesting and USC usability lab",
         body: [
-          "Across 12 logged team meetings (October 31 to December 4), every major layout and systems change came directly from playtest observations. Early November tests on the first Mise prototype showed that a cramped four-panel layout caused players to ignore dialogue completely, so we rebuilt around FullScreenArm_OverlayHUD with a near-needle dialogue bubble. On November 25, we cut our planned fifth guest (Lethe), removed both the session timer and 10-second choice countdown that rushed readers, added a 7-step interactive tutorial, and dropped the hard-fail precision floor to 0% so messy runs still finished cleanly.",
-          "On December 4, we ran formal one-way-glass observation sessions in USC's SCI 301 Usability Lab (N=4) benchmarked against our informal November tests (N=5). Survey averages rose from 4.02 to 4.18 out of 5.00, with Easy to Understand hitting 5.00 (+0.40), Visual Design rising to 4.75 (+0.35), Learnability climbing to 4.75 (+0.55), Dramatic Theme rising to 4.25 (+0.45), and perceived difficulty shifting from 80% 'Easy' to 50% 'Average' (4.00, +0.40). The lab also flagged three clear issues: Backstory Comprehension dipped to 3.50 (-0.70) when testers skimmed Epi's letter, mid-stroke choice pop-ups interrupted players holding LMB, and 0 of 4 testers reached Day 4 inside a 15-minute slot. All three became pre-ship fixes: release-gated choices, peripheral comfort cues near the stencil, neutral-choice tuning, tighter opening pacing, and the multiplicative 3x3 review matrix.",
+          "Every major layout and systems change came from playtest observation. Early tests on the Mise prototype showed that a multi-panel split caused players to ignore dialogue altogether, so we rebuilt around a full-screen arm overlay with near-needle speech bubbles. At scope lock, we cut the fifth guest (Lethe), removed session and choice timers that rushed readers, added an interactive onboarding sequence, and removed hard-fail precision gating so imperfect runs still ended in reviews.",
+          "Formal one-way-glass sessions in USC's SCI 301 Usability Lab benchmarked those changes against earlier informal tests. Ratings rose overall, with clear gains in clarity, learnability, visual presentation, and theme, while perceived difficulty shifted from overly lenient to balanced. The sessions also flagged three problems: skimming the opening letter hurt backstory retention, mid-stroke choice pop-ups interrupted tracing, and shorter lab slots rarely reached Thursday. All three became pre-ship fixes: release-gated choices, peripheral comfort cues near the stencil, neutral-choice tuning, tighter early pacing, and the multiplicative 3×3 review matrix.",
         ],
         widget: "remarque-iteration-log",
         media: [
           {
             type: "image",
             src: "/projects/remarque/chart-01-survey-progression.webp",
-            alt: "Remarque playtest survey progression chart comparing Informal November (N=5, 4.02) against Dec 4 USC Usability Lab (N=4, 4.18)",
-            caption: "Survey Progression (Nov Informal N=5 vs. Dec 4 USC Usability Lab N=4): clarity hit 5.00/5.00 while flagging the letter-skimming dip we fixed pre-ship.",
+            alt: "Remarque playtest survey progression chart comparing informal playtests against the USC Usability Lab",
+            caption: "Survey Progression (Informal Playtests vs. USC Usability Lab): Clarity, learnability, and visual presentation rose while exposing the letter-skimming dip fixed pre-ship.",
             width: 1800,
             height: 840,
             fullWidth: true,
@@ -299,8 +312,8 @@ export const projects: Project[] = [
           {
             type: "image",
             src: "/projects/remarque/chart-02-difficulty-pacing.webp",
-            alt: "Remarque difficulty perception shift and 15-minute usability lab pacing coverage chart",
-            caption: "Difficulty & Slot Pacing: perceived difficulty moved from 80% Easy toward 50% Average, alongside where 15-minute lab slots ended versus full 25-minute runs.",
+            alt: "Remarque difficulty perception shift and usability lab pacing coverage chart",
+            caption: "Difficulty & Pacing: Perceived difficulty shifted from lenient toward balanced, alongside lab-slot progress relative to a complete run.",
             width: 1860,
             height: 700,
             fullWidth: true,
@@ -310,10 +323,10 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "07 / Team Ownership & Retrospective",
-        title: "Four-person team split and design lessons",
+        title: "Team split and retrospective",
         body: [
-          "Working on a four-person team made clear ownership essential for keeping weekly iteration fast. I owned game systems, the Nov 6 concept pivot, the complete 6,851-word script and review matrix, VO/audio direction, Lumi's character design, and playtest analysis; our Programmer built the Unity 6 tattoo and stencil systems, Day 4 fatigue tech, and tattoo artwork; our Artist & Usability lead designed the other characters, painted the 2D parlor art, and moderated our usability lab sessions; and our Producer ran the 12-meeting design journal, QA passes, and scope lock.",
-          "The main design lesson was how easily tracing and reading compete for the player's eyes. Putting silent text in the corner while asking players to follow tight curves meant one half always got ignored. Voicing all 280 lines, placing short dialogue bubbles near the needle, and waiting for mouse release before opening untimed choices let both halves work together cleanly.",
+          "Clear ownership kept weekly iteration predictable across our four-person team. I handled core systems, the concept pivot, the full script and review matrix, VO and audio direction, Lumi's character design, and playtest analysis; our Programmer built the Unity 6 tattoo and stencil systems, Day 4 fatigue effects, and tattoo art; our Artist & Usability lead designed the rest of the cast, painted the 2D parlor environments, and moderated lab sessions; and our Producer ran the design log, QA passes, and scope lock.",
+          "The clearest lesson was how directly fine motor control and silent reading fight over attention. Putting unvoiced text at the edge of the screen guaranteed one half would get ignored; voicing the cast, moving bubbles beside the needle, and waiting for mouse release before opening choices let both halves work together.",
         ],
       },
     ],
@@ -324,27 +337,23 @@ export const projects: Project[] = [
     role: "Solo Game & Level Designer",
     year: "2026",
     summary:
-      "First-person surrealist puzzle game where motionless animals serve as counterweights, bridges, and gear wedges while a skittish Desk Lamp relies on you for warmth.",
+      "First-person surrealist puzzle game where motionless animals act as counterweights, bridges, and gear wedges while a skittish Desk Lamp relies on you for warmth.",
     tags: ["Unity 6", "Game Design", "Level Design", "3D Modeling & Rigging"],
     cover: "/projects/still-life/card-cover.webp",
     heroImage: "/projects/still-life/hero-poster.webp",
     coverWidth: 1920,
     coverHeight: 1080,
-    designGoal:
-      "Build a five-room puzzle progression that trains players to treat motionless animals as physical puzzle tools while escorting a skittish Desk Lamp companion toward a silent reversal in Room 4.",
-    ownership:
-      "Solo game design, multi-floor puzzle and level design, Maya 3D companion modeling and 18-joint rigging, floor indicator line wayfinding, world assembly, and AI-assisted C# prototyping.",
     scope:
-      "Solo project in Unity 6 developed for USC Professor Peter Brinson's course around [Situated Player Role 4: The Dreamer, World as Enigma](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma).",
+      "Solo Unity 6 project for USC Professor Peter Brinson's course around [Situated Player Role 4: The Dreamer, World as Enigma](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma) (game/level design, Maya companion model & rig, AI-assisted C# prototyping).",
     outcomes: [
-      "Designed a 4-stage, 235 kg multi-floor puzzle room (Room 2) where unlocking each new animal requires allocating 100% of your currently unlocked weight pool across elevators, bridges, focus stands, and gates with 0 kg left over.",
-      "Modeled and rigged an 18-joint Desk Lamp companion in Maya 2026 and designed its 5-state behavior flow (startled flee, cornered shivering, petting recovery, hopping follow, and hazard stops) across 5 rooms.",
+      "Built a five-room facility centered on a zero-slack, four-stage multi-floor archive (Room 2) where every tier commits the entire unlocked weight pool across lifts, bridges, focus stands, and gates.",
+      "Modeled and rigged a Desk Lamp companion in Maya with a five-state reactive behavior flow (flee, shiver, petting recovery, hopping follow, hazard halt) guided by color-coded floor conduits.",
     ],
     relatedGalleryIds: ["still-life"],
     overview:
-      "Inside a monochrome gallery and foundry, the behavioral cues of animals and household objects are swapped. Animals stand still and silent on pedestals, so players carry them around as pressure-plate weights, gap bridges, and gear wedges, while a Desk Lamp shivers in the dark, flees when startled, and warms up when petted.",
+      "Set inside a monochrome gallery and foundry, Still Life swaps the behavioral cues of animals and household objects. Animals stand silent on calibration pedestals while a Desk Lamp shivers in the dark, flees when startled, and warms under your hand, setting up a five-room puzzle progression that turns player habit into the ending.",
     authorNote:
-      "I built Still Life for Peter Brinson's class at USC to test whether level design could make a thematic point through habit formation alone. Across the first three rooms, every pressure plate, floor gap, and crusher rewards treating silent animals as weight numbers and the Desk Lamp as a companion, so when Room 4's shredder rejects the Dog as a 'Living Organism,' the player has already enacted the premise with their own hands.",
+      "I made Still Life for Peter Brinson's USC class to test whether level design could make a thematic argument through habit alone, without a line of dialogue. Across the first three rooms, every plate, gap, and crusher rewards treating silent animals as calibrated mass and the Lamp as a companion, so the reversal in Room 4 lands through the player's own hands.",
     externalLink: {
       url: "https://leficious.itch.io/still-life",
       label: "Play on itch.io",
@@ -365,21 +374,18 @@ export const projects: Project[] = [
         label: "Peter Brinson: The Dreamer, World as Enigma",
       },
     ],
-    responsibilities: [
-      "Designed the role-inversion premise, 9-item counterweight roster (5 kg to 100 kg), and 3-step core puzzle loop.",
-      "Built the 200m linear facility across 5 rooms and 3 connecting hallways, including Room 2's 4-stage 235 kg weight progression and Room 3's vent-powering tile layout.",
-      "Modeled and rigged the 18-joint Desk Lamp companion in Maya 2026, designed Chest Mimic and Cold Vent soft gates, and laid out color-coded floor indicator lines across all 5 rooms.",
-    ],
     media: [
       {
         type: "youtube",
         id: "4zkp4cTV8LU",
+        kind: "trailer",
         caption: "Official trailer for Still Life.",
         thumbnailSrc: "/projects/still-life/hero-poster.webp",
       },
       {
         type: "youtube",
         id: "LAEXC_xDIP4",
+        kind: "walkthrough",
         caption: "Full uncut walkthrough across all five rooms and the Pure White finale.",
         thumbnailSrc: "/projects/still-life/cover.webp",
       },
@@ -388,11 +394,11 @@ export const projects: Project[] = [
     sections: [
       {
         eyebrow: "01 / Premise, Audio Prompt & Core Loop",
-        title: "Role inversion, the soundtrack prompt, and the three-step puzzle loop",
+        title: "Role inversion, soundtrack structure, and core loop",
         body: [
-          "Still Life was designed around USC Professor Peter Brinson's environmental storytelling concept of [Situated Player Role 4: The Dreamer, World as Enigma](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma). In his four-role course framework, a standard puzzle game asks what the world's rules permit, whereas a Dreamer game runs on surreal dream logic where mechanics double as metaphors and the player's own puzzle solutions enact what the world expresses (alongside touchstones like Lewis Carroll's Alice's Adventures in Wonderland, Papo & Yo, and Satoshi Kon's Paprika). Combining that brief with Rene Magritte's object paradoxes, Still Life swaps the behavioral cues of living creatures and household hardware.",
-          "Built for thatgamejam #02, the facility was paced around the jam's 66-second soundtrack prompt composed by Jason Grace. Its three sonic shifts shaped the progression of Rooms 1 through 5: the opening switch clicks and sparse winding music-box melody in the dark (0:00 to 0:21) inspired Room 1's startled Desk Lamp fleeing through a silent room of motionless animals; the steady clockwork percussion loop beneath warm strings (0:21 to 0:53) drove the core loop of hauling silent animals as 15 kg to 80 kg counterweights while protecting the Lamp from hazards in Rooms 2 and 3; and the abrupt mechanical cutoff (0:53 to 1:06) inspired Room 4's Industrial Shredder reversal and Room 5's silent white awakening.",
-          "Every room runs on a three-step loop: collect and place motionless animals onto brass pressure plates, across 4.2m floor gaps, and into crusher gears; clear route hazards (using Gold Focus Stands to pin Chest Mimics and shutting off cold air vents); and escort the Desk Lamp to the room's optical socket to open the exit.",
+          "Still Life grew out of USC Professor Peter Brinson's framework of [Situated Player Role 4: The Dreamer, World as Enigma](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma). Conventional puzzles ask what a physical ruleset permits; a Dreamer work runs on dream logic where mechanics act as metaphor and solving the space acts out its meaning (alongside references like Lewis Carroll's Alice's Adventures in Wonderland, Papo & Yo, and Satoshi Kon's Paprika). Combining that brief with René Magritte's object paradoxes, the game swaps the behavioral cues of living creatures and domestic hardware.",
+          "Built for thatgamejam #02, the five-room arc follows Jason Grace's three-part soundtrack prompt. Opening switch clicks and a sparse music-box melody shaped Room 1's startled Lamp fleeing through dark silence among motionless animals; the central clockwork percussion under warm strings paced the counterweight-and-escort loop of Rooms 2 and 3; and the sudden mechanical cutoff informed Room 4's Shredder reversal and Room 5's white awakening.",
+          "Every room runs on a three-step loop: place motionless animals on pressure plates, across floor gaps, or into crusher gears; clear route hazards (pinning Chest Mimics under Gold Focus Stands and cutting off cold air vents); and escort the Desk Lamp to the optical socket to unlock the exit.",
         ],
         widget: "still-life-inversion-matrix",
         media: [
@@ -400,7 +406,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/still-life/banner-diorama.webp",
             alt: "Still Life key visual banner (POSE // PULSE) showing the Horse and Tiger on calibration pedestals",
-            caption: "Key visual banner (POSE // PULSE): the Horse (100 kg) and Tiger (80 kg) staged on upper-archive calibration pedestals.",
+            caption: "Key visual banner (POSE // PULSE): the Horse and Tiger staged on upper-archive calibration pedestals.",
             width: 1920,
             height: 480,
             fullWidth: true,
@@ -409,13 +415,14 @@ export const projects: Project[] = [
           {
             type: "youtube",
             id: "z71a6UtZ6GY",
-            caption: "thatgamejam #02 soundtrack prompt composed by Jason Grace (0:00–0:21 switch click & music box → Room 1; 0:21–0:53 clockwork pulse & strings → Rooms 2 & 3; 0:53–1:06 abrupt cutoff → Rooms 4 & 5).",
+            kind: "soundtrack",
+            caption: "thatgamejam #02 soundtrack prompt composed by Jason Grace: switch clicks and music box (Room 1), clockwork pulse and warm strings (Rooms 2 and 3), and sudden mechanical cutoff (Rooms 4 and 5).",
           },
           {
             type: "image",
             src: "/projects/still-life/map-01-overview.webp",
-            alt: "Master Facility Plan of Still Life (Z = -12m to +188m) showing Rooms 1 through 5 and Hallways 1 through 3",
-            caption: "Master Facility Plan (Z = -12m to +188m): orthographic floorplan and gating overview across Rooms 1 to 5 and Hallways 1 to 3.",
+            alt: "Master Facility Plan of Still Life showing Rooms 1 through 5 and connecting corridors",
+            caption: "Master Facility Plan: orthographic floorplan and gating progression across Rooms 1 through 5 and connecting corridors.",
             width: 1600,
             height: 1200,
             fullWidth: true,
@@ -432,43 +439,43 @@ export const projects: Project[] = [
           {
             type: "image",
             src: "/projects/still-life/shot-02-loading-fig01.webp",
-            alt: "Archival loading blueprint FIG. 01: HORSE (100 KG)",
-            caption: "Loading screen blueprint (FIG. 01: HORSE, 100 kg) framing animals as calibrated counterweight hardware.",
+            alt: "Archival loading blueprint FIG. 01: HORSE framing animals as counterweight hardware",
+            caption: "Archival loading blueprint (FIG. 01: HORSE) framing animals as standardized counterweight hardware.",
             width: 1920,
             height: 1080,
           },
           {
             type: "image",
             src: "/projects/still-life/lamp-maya-model.webp",
-            alt: "Custom 3D Desk Lamp companion mesh in Autodesk Maya 2026 (Lamp.mb)",
-            caption: "Custom 3D Desk Lamp companion mesh in Autodesk Maya 2026 (Lamp.mb: 2,665 vertices across 16 hardware sub-meshes).",
+            alt: "Custom 3D Desk Lamp companion mesh modeled in Autodesk Maya",
+            caption: "Custom 3D Desk Lamp companion mesh modeled in Autodesk Maya.",
             width: 1920,
             height: 1080,
           },
           {
             type: "image",
             src: "/projects/still-life/lamp-maya-rig.webp",
-            alt: "Maya 18-joint skeleton hierarchy and procedural rig bindings for the Desk Lamp companion",
-            caption: "Maya 18-joint skeleton hierarchy (Root_Jnt, Base_Jnt, Neck_01..08_Jnt, Head_Jnt, Switch_Jnt, Tail_01..06_Jnt) bound to DeskLampProceduralRig.cs.",
+            alt: "Maya skeletal hierarchy and procedural rig bindings for the Desk Lamp companion",
+            caption: "Articulated Maya skeletal hierarchy bound to the runtime procedural companion rig.",
             width: 1920,
             height: 1080,
           },
         ],
       },
       {
-        eyebrow: "02 / Counterweight Roster",
-        title: "The 9-item counterweight catalog",
+        eyebrow: "02 / Counterweight Taxonomy",
+        title: "Standardized mass tiers and the hardware outlier",
         body: [
-          "To keep pressure-plate math readable without messy physics stacking, every animal in the facility is tuned to a clean multiple of 5 kg (from the 5 kg Chicken up to the 100 kg Horse), with only one non-multiple entry in the entire catalog: FIG. 04: Desk Lamp (1.4 kg).",
+          "To keep plate math legible without finicky physics stacking, every animal follows clean, evenly stepped mass tiers from small birds up to heavy quadrupeds. One entry breaks that scale: FIG. 04: Desk Lamp, listed with an irregular domestic-appliance weight that foreshadows its classification in Room 4.",
         ],
         widget: "still-life-specimen-catalog",
       },
       {
         eyebrow: "03 / Room 1 & Hallway 1",
-        title: "Companion onboarding and soft hazard gates",
+        title: "Wordless companion onboarding and soft gates",
         body: [
-          "Room 1 (The Study & The Horse) teaches both halves of the core loop without tutorial text. Approaching the Desk Lamp startles it: the lamp flashes brightly, leaps off the desk, and flees around the dark perimeter. Fifteen seconds into the chase, a central floor hatch opens and the Horse rises on a hydraulic lift, physically blocking the loop and cornering the Lamp so the player can hold and drag LMB across its shade to calm it down.",
-          "Once comforted, the Lamp hops behind the player and mounts the optical socket while the Horse weighs down the 100 kg brass plate to open the exit. In Hallway 1, the Lamp stops and shivers outside the reach of a lunging Chest Mimic until the player places the Cat onto a 10 kg Gold Plate, powering a Focus Stand whose golden spotlight levitates and pins the Mimic in mid-air.",
+          "Room 1 (The Study & The Horse) teaches both halves of the loop with zero tutorial text. Approaching the Desk Lamp startles it into a bright flash and sends it hopping around the dark perimeter. Mid-chase, a central floor hatch opens and the Horse rises on a hydraulic lift, physically blocking the loop so the player can corner the Lamp and hold and drag LMB across its shade to calm it.",
+          "Once comforted, the Lamp follows behind the player and mounts the optical socket while the Horse weighs down the exit plate. Hallway 1 introduces the first escort hazard: the Lamp stops and shivers outside a lunging Chest Mimic's reach until the player places the Cat on a Gold Plate, powering an overhead Focus Stand that levitates and pins the Mimic.",
         ],
         widget: "still-life-lamp-ai-fsm",
         media: [
@@ -484,7 +491,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/still-life/shot-05-hallway1-focus.webp",
             alt: "Hallway 1 Focus Stand projecting a golden beam to levitate and pin a Chest Mimic",
-            caption: "Hallway 1: Placing the Cat on the 10 kg Gold Plate powers the Focus Stand, levitating the Chest Mimic so the Lamp can pass.",
+            caption: "Hallway 1: Placing the Cat on the Gold Plate powers the Focus Stand, levitating the Chest Mimic so the Lamp can pass.",
             width: 1920,
             height: 1080,
           },
@@ -492,18 +499,18 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "04 / Room 2",
-        title: "The Three-Story Archive (235 kg full-allocation progression)",
+        title: "The Three-Story Archive: zero-slack progression",
         body: [
-          "Room 2 expands into a three-story vertical hall (1F Courtyard, 2F Mezzanine, and 3F Penthouse) containing 7 animals totaling 235 kg. To prevent leftover items from bypassing later doors, the room uses a 4-stage progression (55 kg → 115 kg → 195 kg → 235 kg) where unlocking each new animal requires simultaneously committing 100% of your currently unlocked weight pool across elevators, gold focus plates, gap bridges, and vault gates with 0 kg left over.",
-          "The Giraffe acts as a multi-use prop: it can be tipped horizontally across 4.2m floor gaps on 2F and 3F as a walkable bridge, or picked back up to serve as a 60 kg counterweight on vault plates. Once the 40 kg Deer is unlocked in Stage 3, the Giraffe locks permanently across the 3F gap so the player cannot accidentally strand themselves on the top floor during the 235 kg finale.",
+          "Room 2 opens into a three-story vertical hall (Courtyard, Mezzanine, and Penthouse) holding seven animals across four stages. To stop spare props from bypassing later gates, every tier enforces zero-slack allocation: unlocking the next animal requires committing every currently available specimen across lifts, focus plates, gap bridges, and vault gates at once, forcing players to reclaim and reassign earlier placements.",
+          "The Giraffe works as a dual-purpose prop: it tips horizontally across mezzanine and penthouse chasms as a walkable bridge, or gets picked back up as a heavy vault counterweight. Once the Deer unlocks in Stage 3, the Giraffe locks across the top-floor gap so players cannot accidentally strand themselves during the Penthouse finale.",
         ],
         widget: "still-life-room2-combinatorics",
         media: [
           {
             type: "image",
             src: "/projects/still-life/map-02-three-story-archive.webp",
-            alt: "Room 2 Architectural Map: The Three-Story Archive (1F, 2F, 3F) and 235 kg flow layout",
-            caption: "Room 2 Flow & Gating Map: Multi-elevation floorplan (1F Courtyard, 2F Mezzanine, 3F Penthouse) showing player flow, all 7 animal vaults, 3 Focus Stands, 2 elevators, and 4.2m Giraffe bridges.",
+            alt: "Room 2 Architectural Map: The Three-Story Archive (1F, 2F, 3F) flow and gating layout",
+            caption: "Room 2 Flow & Gating Map: Multi-elevation floorplan across Courtyard, Mezzanine, and Penthouse showing animal vaults, Focus Stands, lifts, and Giraffe bridges.",
             width: 1600,
             height: 1200,
             fullWidth: true,
@@ -520,8 +527,8 @@ export const projects: Project[] = [
           {
             type: "image",
             src: "/projects/still-life/shot-08-room2-giraffe-bridge.webp",
-            alt: "Tipping the Giraffe across the 2F 4.2m gap as a walkable bridge",
-            caption: "Multi-use prop: tipping the 60 kg Giraffe across the 4.2m 2F floor gap to reach the SwitchBox and latch the elevator.",
+            alt: "Tipping the Giraffe across the mezzanine chasm as a walkable bridge",
+            caption: "Dual-purpose prop: tipping the Giraffe across the mezzanine chasm to reach the elevator switch before reclaiming it as a vault weight.",
             width: 1920,
             height: 1080,
           },
@@ -529,18 +536,18 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "05 / Hallway 2 & Room 3",
-        title: "The Cryo-Foundry and vent-powering tiles",
+        title: "The Cryo-Foundry and inverted vent tiles",
         body: [
-          "Hallway 2 introduces cold air vents that blast freezing streams across the corridor. While the player can walk straight through cold jets, the Desk Lamp shivers and stops at the edge of the stream until a brass plate cuts power to the vent.",
-          "Room 3 (The Cryo-Foundry) reverses standard pressure-plate behavior with vent-powering tiles. Pre-placed animals sit on floor tiles that actively keep the room's cold jets running. Picking an animal up off its tile shuts off the cold air stream (clearing a safe path for the Desk Lamp) and adds that animal to your inventory so you can wedge the heavy animals directly into the three gear intakes of the Central Crusher.",
+          "Hallway 2 adds freezing air jets across the corridor. The player can walk straight through the cold stream, but the Desk Lamp shivers and stops at the edge until a brass shutoff plate cuts airflow.",
+          "Room 3 (The Cryo-Foundry) flips standard pressure-plate logic with vent-powering tiles. Pre-placed animals hold down floor switches that actively run the cold jets blocking the Lamp. Lifting an animal off its tile does two things at once: it turns off the freezing barrier for the companion and frees a heavy counterweight to wedge into the Central Crusher's three gear intakes.",
         ],
         widget: "still-life-room3-foundry-system",
         media: [
           {
             type: "image",
             src: "/projects/still-life/map-03-cryo-foundry.webp",
-            alt: "Hallway 2 & Room 3 Architectural Map: The Cryo-Foundry, Vent-Powering Tiles, and 3-Jammer Central Crusher",
-            caption: "Hallway 2 & Room 3 Flow & Gating Map: Cold air vent streams, vent-powering tiles, and the 3 green indicator lines feeding the Central Crusher.",
+            alt: "Hallway 2 & Room 3 Architectural Map: The Cryo-Foundry, Vent-Powering Tiles, and Central Crusher",
+            caption: "Hallway 2 & Room 3 Flow & Gating Map: Cold air streams, inverted vent-powering tiles, and the three green conduits feeding the Central Crusher.",
             width: 1600,
             height: 1200,
             fullWidth: true,
@@ -550,14 +557,14 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/still-life/shot-09-hallway2-cryo.webp",
             alt: "Hallway 2 freezing air vent stream blocking the Desk Lamp",
-            caption: "Hallway 2: Cold air jets block the shivering Desk Lamp until the Dog weighs down the shutoff plate.",
+            caption: "Hallway 2: Cold air jets halt the shivering Desk Lamp until the Dog weighs down the shutoff plate.",
             width: 1920,
             height: 1080,
           },
           {
             type: "image",
             src: "/projects/still-life/shot-10-room3-foundry.webp",
-            alt: "Room 3 Cryo-Foundry catwalk view showing the Penguin and 3 glowing intakes on the Central Crusher",
+            alt: "Room 3 Cryo-Foundry catwalk view showing the Penguin and three glowing intakes on the Central Crusher",
             caption: "Room 3 ('Keep it warm.'): Catwalk view past the Penguin toward the three glowing intakes of the Central Crusher.",
             width: 1920,
             height: 1080,
@@ -566,15 +573,15 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/still-life/shot-11-room3-tiger-jam.webp",
             alt: "Jamming the Central Crusher gears with the Tiger",
-            caption: "Mechanical jamming: wedging the Tiger directly into Jammer Intake #2 to lock the central gears.",
+            caption: "Mechanical jamming: wedging the Tiger directly into the central gear intake to stop the crusher.",
             width: 1920,
             height: 1080,
           },
           {
             type: "image",
             src: "/projects/still-life/shot-12-room3-horse-conduits.webp",
-            alt: "Room 3 upper flywheel jammed by the Horse with all 3 green indicator lines deactivated",
-            caption: "Jamming the upper flywheel with the Horse turns off the final green indicator line and locks open the Central Crusher.",
+            alt: "Room 3 upper flywheel jammed by the Horse with all three green conduits deactivated",
+            caption: "Jamming the upper flywheel with the Horse extinguishes the final green conduit and locks the Central Crusher open.",
             width: 1920,
             height: 1080,
           },
@@ -584,16 +591,16 @@ export const projects: Project[] = [
         eyebrow: "06 / Room 4 & Room 5 Finale",
         title: "Subverting player habit at the Shredder gate",
         body: [
-          "Before entering Hallway 3 and Room 4, the loading screen displays FIG. 04: DESK LAMP (1.4 KG) with a catalog note: 'It shivers in the dark and leans into your hand like something alive, but to the gallery's sensors it is still just an object.' Inside Room 4's 4-directional infinite steel lattice, an Industrial Shredder blocks the exit with the prompt: INSERT 1 OBJECT TO PROCEED. Sitting beside the hopper is the Dog.",
-          "Trained by three rooms of using animals as puzzle hardware, players instinctively grab the Dog and drop it into the chute, only for the shredder to blare 'BZZZT! SAFETY MECHANISM ACTIVATED: LIVING ORGANISM DETECTED!' and eject the Dog unharmed. With no other loose props in the room, the realization lands without a word of dialogue: the silent animals were alive all along, and the Desk Lamp is the only object the sensor will accept. Sacrificing the Lamp opens the portal into Room 5's pure white space, where the ink outlines dissolve and the Dog wakes up: breathing, perking its ears, tilting its head, and wagging its tail.",
+          "Before Hallway 3 and Room 4, loading blueprint FIG. 04: DESK LAMP adds a brief catalog note: 'It shivers in the dark and leans into your hand like something alive, but to the gallery's sensors it is still just an object.' Inside Room 4's repeating steel lattice, an Industrial Shredder blocks the exit with the prompt INSERT 1 OBJECT TO PROCEED, with the Dog seated beside the hopper.",
+          "Trained by three rooms of treating animals as puzzle hardware, players instinctively drop the Dog into the chute, only for the shredder to blare 'BZZZT! SAFETY MECHANISM ACTIVATED: LIVING ORGANISM DETECTED!' and eject it unharmed. With no other loose props on the grating, the reversal lands without dialogue: the motionless animals were alive all along, and the Desk Lamp is the only inanimate object the sensor accepts. Dropping the Lamp in opens the portal to Room 5's pure white space, where the ink filter dissolves and the Dog wakes up, breathing, perking its ears, tilting its head, and wagging its tail.",
         ],
         widget: "still-life-subversion-arc",
         media: [
           {
             type: "image",
             src: "/projects/still-life/map-04-shredder-finale.webp",
-            alt: "Hallway 3, Room 4 & Room 5 Architectural Map: 4-Directional Repeating Lattice, Industrial Shredder, and Pure White Finale",
-            caption: "Hallway 3, Room 4 & Room 5 Flow & Gating Map: The 4-directional steel grating platform, the Industrial Shredder gate reversal, and the Room 5 Pure White Finale.",
+            alt: "Hallway 3, Room 4 & Room 5 Architectural Map: Repeating Lattice, Industrial Shredder, and Pure White Finale",
+            caption: "Hallway 3, Room 4 & Room 5 Flow & Gating Map: Repeating steel lattice, Industrial Shredder reversal, and Pure White Finale.",
             width: 1600,
             height: 1200,
             fullWidth: true,
@@ -602,8 +609,8 @@ export const projects: Project[] = [
           {
             type: "image",
             src: "/projects/still-life/shot-13-loading-fig04-lamp.webp",
-            alt: "Loading screen FIG. 04: DESK LAMP (1.4 KG) foreshadowing the shredder sensor rule",
-            caption: "Foreshadowing via loading screen: FIG. 04: DESK LAMP (1.4 KG) notes that to the gallery's sensors, the Lamp is still just an object.",
+            alt: "Loading screen FIG. 04: DESK LAMP foreshadowing the shredder sensor rule",
+            caption: "Loading-screen foreshadowing (FIG. 04: DESK LAMP): catalog note establishing that the gallery's sensors treat the Lamp as inanimate hardware.",
             width: 1920,
             height: 1080,
           },
@@ -619,7 +626,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/still-life/shot-15-room4-lamp-sacrifice.webp",
             alt: "Holding the shivering Desk Lamp in front of the Industrial Shredder hopper",
-            caption: "Room 4 Shredder Gate: After the Shredder rejects the Dog as a living organism, the shivering Desk Lamp is the only inanimate object the sensor accepts.",
+            caption: "Room 4 Shredder Gate: After the Shredder rejects the Dog as a living organism, the shivering Desk Lamp remains the only inanimate object accepted.",
             width: 1920,
             height: 1080,
           },
@@ -635,11 +642,10 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "07 / Presentation & Retrospective",
-        title: "Visual contrast, floor indicator lines, and level design takeaways",
+        title: "Visual contrast, conduit wayfinding, and takeaways",
         body: [
-          "The visual direction was chosen to reinforce the puzzle habit before Room 4 flips it. Animals use flat monochrome cross-hatching and zero idle motion so they read like archival hardware, whereas the Desk Lamp and Chest Mimics use 7 FPS boiling outlines, shivering motion, and warm light falloff.",
-          "Inside the multi-story rooms, every pressure plate, focus stand, elevator, and crusher connects to its target through right-angle floor and wall indicator lines (Cyan for gates and lifts, Gold for Focus Stands, and Green for Crusher jammers). That kept three-story cause and effect readable without floating UI icons.",
-          "In playtesting Room 2, requiring 100% of the player's unlocked animal weight pool at each stage (55 kg → 115 kg → 195 kg → 235 kg) solved sequence breaking cleanly: every animal had to be reclaimed and re-routed at each tier, so nothing could be left behind as spare weight.",
+          "The visual contrast does the quiet work of misdirection before Room 4. Animals render with flat monochrome cross-hatching and zero idle motion so they read like archival hardware, while the Desk Lamp and Chest Mimics use hand-drawn boiling outlines, shivering motion, and warm light falloff.",
+          "Across multi-story rooms, right-angle floor and wall conduits trace every causal link without floating HUD icons: Cyan maps gates and lifts, Gold links Focus Stands, and Green traces Crusher intakes. Together with Room 2's zero-slack weight budget, those constraints kept multi-floor puzzles readable and prevented sequence breaking without hand-holding.",
         ],
         widget: "still-life-shader-telemetry",
       },
@@ -657,21 +663,17 @@ export const projects: Project[] = [
     heroImage: "/projects/an-echo-has-no-shape/hero-poster.webp",
     coverWidth: 1920,
     coverHeight: 1080,
-    designGoal:
-      "Sustain a multi-region first-person exploration game on a single primary action (Press E to Emit Echo) without ability unlocks, combat, or HUD markers.",
-    ownership:
-      "Solo game design, level layout and gating, 4-layer sightless wayfinding, world assembly, 6-cohort playtesting, and AI-assisted C# prototyping.",
     scope:
-      "4-week solo project in Unity 6 developed for USC Professor Peter Brinson's course around [Situated Player Role 2: The Traveler, World as Presence](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-2---The-Traveler,-World-as-Presence).",
+      "Four-week solo Unity 6 project for USC Professor Peter Brinson's course around [Situated Player Role 2: The Traveler, World as Presence](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-2---The-Traveler,-World-as-Presence) (game/level design, wayfinding, AI-assisted C# prototyping).",
     outcomes: [
-      "Built a continuous ~550m x 550m fog-covered basin connecting a central hub and three spoke regions with zero HUD markers, minimaps, or loading screens.",
-      "Designed three distinct regional puzzle rules around the same E input: platform verification against decoy signals (Glacial Ocean), a 3-wing sequential street loop (Unremembered City), and a 3.0s pause-and-reply gate (Illusory Woods).",
+      "Built a continuous fog basin linking a central hub and three spokes with zero HUD markers, minimaps, or loading screens.",
+      "Reframed one echo button into three regional rulesets: decoy verification (Glacial Ocean), sequential architectural layering (Unremembered City), and silence-gated corridors (Illusory Woods).",
     ],
     relatedGalleryIds: ["an-echo-has-no-shape"],
     overview:
-      "I built An Echo Has No Shape over four weeks to test how far level layout and regional rule changes could sustain a single, unchanging action (Emit Echo on E, plus Interact on F) across a continuous ~550m x 550m fog basin.",
+      "Built solo over four weeks, An Echo Has No Shape tests how far level layout and regional rule shifts can carry a sightless exploration game when player input stays fixed to one primary verb (Emit Echo on E, plus Interact on F) across a hub-and-spoke basin.",
     authorNote:
-      "Most echolocation prototypes I played treated sound like a flashlight in the dark: once a pulse outlines the room, the relationship between player input and spatial information never changes. For Peter Brinson's class at USC, I wanted each region to change what pressing E actually does for navigation: verifying solid ice against decoy traps, completing a 3-wing city loop in sequence, and pausing long enough for the forest to open choke-point gates.",
+      "Most echolocation prototypes I played treat sound like a flashlight in the dark: once a pulse outlines the room, the relationship between input and space never changes. For Peter Brinson's USC class, I wanted each region to redefine what pressing E means for navigation, ending with a forest that only opens once you stop pressing it.",
     externalLink: {
       url: "https://leficious.itch.io/an-echo-has-no-shape",
       label: "Play on itch.io",
@@ -688,22 +690,19 @@ export const projects: Project[] = [
         label: "Peter Brinson: The Traveler, World as Presence",
       },
     ],
-    responsibilities: [
-      "Designed the single-verb core loop and three regional gating rules (platform verification, 3-wing sequential loop, and 3.0s silence gates).",
-      "Built the ~550m x 550m continuous hub-and-spoke basin with a 4-layer sightless wayfinding system.",
-      "Playtested and tuned the Illusory Woods 3.0s wait window and 0.35s wave-overwrite feedback across 6 test cohorts.",
-    ],
     media: [
       {
         type: "youtube",
         id: "AAVAfjhv6IA",
+        kind: "trailer",
         caption: "Official trailer for An Echo Has No Shape.",
         thumbnailSrc: "/projects/an-echo-has-no-shape/hero-poster.webp",
       },
       {
         type: "youtube",
         id: "fQMKXwIIvok",
-        caption: "Full uncut playthrough across all three regions and the Golden Gate ending.",
+        kind: "walkthrough",
+        caption: "Full uncut walkthrough across all three regions and the Golden Gate ending.",
         thumbnailSrc: "/projects/an-echo-has-no-shape/cover.webp",
       },
     ],
@@ -711,10 +710,10 @@ export const projects: Project[] = [
     sections: [
       {
         eyebrow: "01 / Level Design Pillars",
-        title: "Exploration through pacing and single-verb restraint",
+        title: "Presence through pacing and single-verb restraint",
         body: [
-          "An Echo Has No Shape was built around USC Professor Peter Brinson's concept of [Situated Player Role 2: The Traveler, World as Presence](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-2---The-Traveler,-World-as-Presence). In his environmental storytelling framework, where an Investigator game asks players to reconstruct a past plot from text logs and clues, the Traveler experiences a continuous world in the present tense through movement and attention: where you walk, when you pause, and what you stop to hear determine what the world reveals. In this basin, that idea becomes the core puzzle mechanic, since where you stand when casting an echo and when you wait in silence control which paths open.",
-          "The player's move set never expands: Emit Echo (E, 42m range, 5.0s cooldown) and Interact (F at stone tablets). Leaving out combat, inventory, and ability upgrades meant every regional puzzle had to come from level layout and signal behavior.",
+          "An Echo Has No Shape builds on USC Professor Peter Brinson's concept of [Situated Player Role 2: The Traveler, World as Presence](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-2---The-Traveler,-World-as-Presence). Unlike an Investigator structure that pieces together a past plot from text logs and clues, the Traveler experiences a continuous world in the present tense through movement and attention: where you stand, when you pause, and what you stop to hear govern what the environment discloses. In this basin, that idea becomes the core puzzle rule, as casting position and deliberate silence dictate which routes open.",
+          "The move set never expands beyond Emit Echo (E, bounded in reach by a cooldown) and Interact (F at stone tablets). Leaving out combat, inventory, and ability unlocks meant every regional twist had to come from level layout and how sound behaves.",
         ],
         widget: "traveler-arc",
         media: [
@@ -722,7 +721,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/an-echo-has-no-shape/banner-siren-clash.webp",
             alt: "An Echo Has No Shape key art showing white player echo colliding with magenta Siren waves",
-            caption: "Key visual: the player's white echo pulse colliding with the Siren's magenta wave in the Glacial Ocean.",
+            caption: "Key visual: the player's white echo colliding with the Siren's magenta interference wave in the Glacial Ocean.",
             width: 1920,
             height: 420,
             fullWidth: true,
@@ -734,7 +733,7 @@ export const projects: Project[] = [
         eyebrow: "02 / Regional Rule Matrix",
         title: "Three regional variations on one verb",
         body: [
-          "Each spoke isolates a specific habit the player forms around pressing E and changes how the environment answers.",
+          "Each spoke targets a habit players form around pressing E and changes how the environment answers.",
         ],
         widget: "rule-of-three-matrix",
       },
@@ -742,8 +741,8 @@ export const projects: Project[] = [
         eyebrow: "03 / Region 1: Glacial Ocean",
         title: "Flanking safe routes vs. baited decoy shortcuts",
         body: [
-          "First-person platforming over water gets repetitive if every visible platform is safe, and frustrating if jumps demand tight execution. The Glacial Ocean puts the challenge on pre-jump route verification.",
-          "Between Checkpoints 1 → 2 → 3, platforms are split into permanent anchor islands, hidden solid stepping stones along the flanking arc (revealed in white by the player's E pulse), and non-solid decoy floes placed along direct shortcuts. Three Siren emitters broadcast a 62m magenta wave every 7.0s that tints 35% of solid ice pink, hides 40% back in fog, and lights 70% of non-solid decoys in pink. Players have to pause on safe islands and press E to confirm solid white geometry before jumping.",
+          "First-person platforming over water gets repetitive if every lit foothold is safe, and frustrating if survival depends on tight jump physics. The Glacial Ocean puts the challenge on verifying each route before jumping.",
+          "Between checkpoints, floes split into permanent anchor islands, hidden solid stepping stones along a flanking arc (always returned in pure white by the player's pulse), and non-solid decoy floes along tempting direct shortcuts. Periodic Siren emitters sweep the strait with magenta interference waves that tint some solid ice magenta, hide other true platforms back in fog, and falsely light most decoys in the same hue. Because magenta returns can be either solid ice or empty traps, players have to pause on anchor islands and confirm pure white geometry with their own echo before jumping.",
         ],
         widget: "glacier-state-machine",
         media: [
@@ -751,7 +750,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/an-echo-has-no-shape/map-02-glacial-ocean.webp",
             alt: "Region 1 Flow & Platform Classification Map: Glacial Ocean showing the Safe Flanking Route vs. Baited Direct Shortcuts",
-            caption: "Region 1 Flow & Gating Map (Glacial Ocean): Showing the Safe Flanking Route (blue arrows) across solid/hidden-solid ice vs. the Baited Direct Shortcuts (red dashed arrows) over non-solid Siren decoys.",
+            caption: "Region 1 Flow & Gating Map (Glacial Ocean): Safe flanking route (blue arrows) across verifiable solid ice contrasted with baited shortcuts (red dashed arrows) over non-solid Siren decoys.",
             width: 1600,
             height: 1200,
             fullWidth: true,
@@ -761,7 +760,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/an-echo-has-no-shape/glacier-white-echo.webp",
             alt: "Glacial Ocean in-game view of white player echo illuminating ice floes and twin ice spires",
-            caption: "White Echo Verification: Player echo revealing solid white stepping stones before the twin spires.",
+            caption: "White Echo Verification: Player pulse confirming solid white stepping stones before the twin spires.",
             width: 1920,
             height: 896,
           },
@@ -769,7 +768,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/an-echo-has-no-shape/glacier-gold-splines.webp",
             alt: "Glacial Ocean completed golden route and acoustic guide spline ribbon",
-            caption: "Region 1 Completion State: Interacting with Checkpoint 3 silences the Sirens and lights the route in gold.",
+            caption: "Region 1 Completion State: Activating the final checkpoint silences the Sirens and locks the route in gold.",
             width: 1920,
             height: 897,
           },
@@ -777,18 +776,18 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "04 / Region 2: Unremembered City",
-        title: "3-wing sequential street loop and reset boundary gate",
+        title: "Three-wing sequential street loop and reset gate",
         body: [
-          "In the Unremembered City, each landmark reveals only one architectural layer of the ruined street grid. No single statue restores the city on its own. To unlock the region, the player must navigate a full clockwise loop across all three city wings in strict sequence (0 → 1 → 2 → 3).",
-          "Interacting with the center plaza tablet reveals the baseline street grid (Stage 0). Three statues in separate wings layer additional architecture onto the city: The Muse (SW, Stage 1) adds courtyard gardens and trees, The Ruler (SE, Stage 2) adds archways and citizen figures, and The Architect (NE, Stage 3 → 4) adds upper walls and roofs to lock all layers in gold. Activating a statue out of order or crossing the outer boundary before Stage 4 triggers a 45 m/s Reset Wave from the center plaza that wipes unfinished layers back to Stage 0.",
+          "In the Unremembered City, each landmark restores only one architectural layer of the ruined grid; no single statue reconstructs the city on its own. Completing the district requires walking a strict clockwise loop across all three wings in order.",
+          "Activating the center plaza tablet reveals the baseline street grid (Stage 0). Each wing statue layers another slice of architecture onto the ruins: The Muse (SW, Stage 1) adds courtyard gardens and trees, The Ruler (SE, Stage 2) adds stone archways and citizen figures, and The Architect (NE, Stage 3 to 4) restores upper walls and roofs to lock the whole city in gold. Activating a statue out of order or crossing the outer city perimeter before completion fires a fast reset wave from the center plaza that wipes unfinished layers back to Stage 0.",
         ],
         widget: "city-sequence",
         media: [
           {
             type: "image",
             src: "/projects/an-echo-has-no-shape/map-03-unremembered-city.webp",
-            alt: "Region 2 Street Loop & Reset Boundary Map: Unremembered City showing the 0 → 1 → 2 → 3 street traversal loop",
-            caption: "Region 2 Street Loop & Reset Boundary Map (Unremembered City): Showing the required street traversal loop from Center Plaza (0) → SW Muse Wing (1) → SE Ruler Wing (2) → NE Architect Wing (3) and the outer Reset Boundary.",
+            alt: "Region 2 Street Loop & Reset Boundary Map: Unremembered City showing the clockwise street traversal loop",
+            caption: "Region 2 Street Loop & Reset Boundary Map (Unremembered City): Required clockwise street loop from Center Plaza through SW Muse, SE Ruler, and NE Architect wings alongside the outer reset perimeter.",
             width: 1600,
             height: 1200,
             fullWidth: true,
@@ -846,10 +845,10 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "05 / Region 3: Illusory Woods",
-        title: "Corridor choke-point gates and the 3.0s silence window",
+        title: "Corridor choke-point gates and deliberate silence",
         body: [
-          "Across the main junctions leading to the SW Sentinel Tower, 8 pass-through illusory walls sit across the dirt paths. When the player casts a white echo (42m range, 1.4s duration), the pulse lights up these false walls with the exact same white outline as solid corridor trees, so the direct route looks like a dead end and impatient players detour into long corridor loops.",
-          "If the player casts an echo and waits 3.0s without pressing E again, the center of the forest answers with a 400m Green Reply Wave that dissolves all false walls for 5.0s so the player can walk straight through. In early playtests, a short wait (< 1.5s) caused players to trigger the green reply by accident, while a long wait (>= 5.0s) meant players pressed E out of habit as soon as the cooldown finished. Tuning the pause to 3.0s and adding a visible 0.35s wave clash (where pressing E during the open window cuts off the green wave and snaps the gates shut) raised solve rates from 15% to 90%.",
+          "Across the main junctions toward the southwest Sentinel Tower, non-solid illusory tree walls cut across the dirt paths. Casting a white echo outlines these false barriers identically to solid timber walls, making the direct path read like a dead end and funneling habitual echo-spammers into long perimeter loops.",
+          "When a player casts once and holds off past the pulse fade, the forest core answers with a wide green reply wave that temporarily dissolves every false wall so players can walk straight through. If the player recasts E during that open window, an immediate visible wave clash cuts off the green reply and snaps the gates shut in front of them.",
         ],
         widget: "woods-telemetry-and-cadence",
         media: [
@@ -857,7 +856,7 @@ export const projects: Project[] = [
             type: "image",
             src: "/projects/an-echo-has-no-shape/map-04-illusory-woods.webp",
             alt: "Region 3 Choke-Point Gates & Detour Flow Map: Illusory Woods showing the Direct Path through choke gates vs. Detour Loops",
-            caption: "Region 3 Choke-Point Gates & Detour Flow Map (Illusory Woods): Showing the Direct Path (green arrows) through pass-through choke-point gates after a 3.0s wait vs. the Winding Detour Loops (red dashed arrows) when spamming E.",
+            caption: "Region 3 Choke-Point Gates & Detour Flow Map (Illusory Woods): Direct route (green arrows) through dissolved choke-point gates after pausing in silence vs. winding detour loops (red dashed arrows) when spamming E.",
             width: 1600,
             height: 1200,
             fullWidth: true,
@@ -883,18 +882,18 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "06 / World Layout & Wayfinding",
-        title: "Hub-and-spoke routing and 4-layer sightless wayfinding",
+        title: "Hub-and-spoke routing and multi-scale wayfinding",
         body: [
-          "To keep zero HUD markers, minimaps, or loading screens, the entire ~550m x 550m basin is built inside a single continuous scene around the central Stone Monument Hub. After interacting with the hub tablet to light the three guide spline heads, players can tackle the three spokes in any order.",
-          "Players orient themselves across four distance bands: 450m golden completion waves and high-altitude sky beacons (150m to 450m), nested outer/inner fog and music crossfade bounds (50m to 150m), echo-activated breadcrumb guide splines (15m to 50m), and permanent faint silhouettes on key checkpoints (0m to 15m).",
+          "To avoid HUD markers, minimaps, and loading screens, the entire basin sits inside one continuous scene organized around the central Stone Monument Hub. Reading the hub tablet activates three guide-spline origins so players can approach the three spokes in any order.",
+          "Players orient themselves across four spatial scales, from the horizon down to close footing: basin-wide golden completion waves and high-altitude sky beacons at long range, nested fog-tint and dynamic music crossfades across regional borders, echo-activated ground guide splines along main paths, and permanent low-contrast silhouettes on key checkpoints up close.",
         ],
         widget: "world-topology-and-wayfinding",
         media: [
           {
             type: "image",
             src: "/projects/an-echo-has-no-shape/map-01-world-overview.webp",
-            alt: "World Hub-and-Spoke Flow & Wayfinding Map (~550m x 550m) showing the Central Hub, 3 spoke routes, and fog bounds",
-            caption: "World Hub-and-Spoke Flow & Wayfinding Map (~550m x 550m): Showing the Central Hub (H), the 3 spoke traversal flows (1, 2, 3), secondary inter-regional loops, and regional fog transition bounds.",
+            alt: "World Hub-and-Spoke Flow & Wayfinding Map showing the Central Hub, three spoke routes, and fog transition bounds",
+            caption: "World Hub-and-Spoke Flow & Wayfinding Map: Central Hub (H), three primary spoke routes (1, 2, 3), inter-regional links, and nested fog transition bounds.",
             width: 1600,
             height: 1200,
             fullWidth: true,
@@ -920,11 +919,10 @@ export const projects: Project[] = [
       },
       {
         eyebrow: "07 / Retrospective",
-        title: "Level design takeaways",
+        title: "Playtest tuning and takeaways",
         body: [
-          "Tuning the player pulse to fade after 1.4s on a 5.0s cooldown left a 3.6s dark window between casts. That gap gave both the Siren waves (every 7.0s) and the Forest Reply (at 3.0s) clear room to register against the terrain.",
-          "In the Illusory Woods, poetic tablet hints alone did not stop players from pressing E on cooldown. Making an early E press visibly cut off the green wave and snap the choke-point gate shut in front of the player taught the rule far more reliably, raising intentional solve rates from 15% to 90%.",
-          "Across the ~550m basin, pairing high-altitude sky beacons with 40m fog and music transition zones, echo-lit guide trails, and faint checkpoint outlines kept players oriented between spokes without HUD markers or a minimap.",
+          "Letting the player's white pulse fade well before the cooldown ends left deliberate dark space between casts, giving both Siren waves and the forest's green reply room to register against the terrain.",
+          "Playtesting the Illusory Woods exposed a narrow timing window: too brief a pause let runners trigger the green reply by accident, while a delay matching the full cooldown collided with the habit of recasting right away. Placing the reply inside the dark interval and showing an early cast cut off the green wave in front of the player taught the rule far better than tablet hints alone, sharply raising unassisted solves.",
         ],
       },
     ],
@@ -935,32 +933,26 @@ export const projects: Project[] = [
     role: "Solo Technical Game Designer",
     year: "2025",
     summary:
-      "A 15-week gameplay prototype connecting character movement, abilities, targeting, inventory, shops, and data-driven pickups.",
+      "Gameplay prototype connecting character locomotion, abilities, passive targeting, inventory, vendors, and data-driven pickups into a unified loop.",
     tags: ["Unreal Engine", "Blueprints", "Gameplay Systems", "UI"],
     cover: "/projects/starshore/hero-poster.jpg",
     heroImage: "/projects/starshore/hero-poster.jpg",
     coverWidth: 1280,
     coverHeight: 720,
-    designGoal: "Build a complete playable loop around traversal, combat, items, and vendors without isolating each system into a separate test.",
-    ownership: "Solo technical game design, gameplay implementation, level design, UI, animation integration, and scene assembly.",
     scope: "15-week solo prototype using third-party character and environment assets.",
     outcomes: [
       "Connected movement, abilities, targeting, inventory, shops, and loot through shared gameplay data.",
       "Built reusable pickup and vendor workflows that can expand without one-off actors or manually authored interface screens.",
     ],
     overview:
-      "Starshore was a solo project built over 15 weeks to explore how a small set of interconnected gameplay systems could support a complete playable loop. I handled the gameplay logic, character and animation Blueprints, level design, scene assembly, interface work, and system integration. Third-party character and environment assets were used to keep the focus on design and implementation.",
+      "Starshore explores how a compact set of interconnected gameplay systems can support one continuous playable loop. I built the gameplay logic, character and animation Blueprints, level layout, scene assembly, UI, and system integration from scratch.",
     authorNote:
       "Starshore started as my attempt to understand why certain anime action RPGs feel so fluid. I wanted to build more than a controller demo, so I kept following the design into targeting, abilities, items, shops, and the smaller systems that make a playable loop hold together.",
-    responsibilities: [
-      "Built the character movement, ability, targeting, inventory, shop, and loot systems.",
-      "Connected gameplay states, animation behavior, UI, and reusable item data.",
-      "Designed and assembled the playable space, using procedural foliage with hand-authored adjustments.",
-    ],
     media: [
       {
         type: "youtube",
         id: "oDeL2cEAWg4",
+        kind: "gameplay",
         caption: "Uncut gameplay capture from the Starshore prototype.",
         thumbnailSrc: "/projects/starshore/hero-poster.jpg",
       },
@@ -1007,8 +999,8 @@ export const projects: Project[] = [
         eyebrow: "04 / Combat support",
         title: "Automatic targeting",
         body: [
-          "Basic spell attacks use passive target acquisition so the player can focus on movement and timing. Periodic sphere traces find nearby actors that expose the shared damage interface; once a target is found, acquisition pauses to avoid unstable retargeting.",
-          "The target remains valid while it is within 750 units and within 45 degrees of the camera's forward direction. Crossing either threshold clears the target and resumes acquisition. A future pass could add manual target switching without replacing the underlying validation rules.",
+          "Basic spell attacks use passive targeting so players can focus on movement and timing. Periodic sphere traces look for nearby actors exposing the shared damage interface; once locked, acquisition pauses to avoid unstable retargeting.",
+          "An acquired target stays locked while it remains within engagement range and inside a forward camera cone; leaving either boundary clears the lock and resumes acquisition. Manual target switching could be added on top without replacing these validation rules.",
         ],
         media: [
           { type: "image", src: "/projects/starshore/targeting-01.avif", alt: "Automatic targeting Blueprint overview", caption: "Target acquisition and shared damage-interface filtering." },
@@ -1059,31 +1051,25 @@ export const projects: Project[] = [
     role: "Technical / Combat Designer",
     year: "2025",
     summary:
-      "A 10-week action-combat prototype centered on weapon-dependent movesets, directional hit reactions, lock-on targeting, and a multiphase boss encounter.",
+      "Action-combat prototype centered on weapon-dependent movesets, directional hit reactions, lock-on targeting, and a multiphase boss encounter.",
     tags: ["Unreal Engine", "Blueprints", "Combat Design", "Enemy AI"],
     cover: "/projects/fallen-valkyrie/cover.avif",
     coverWidth: 1715,
     coverHeight: 963,
-    designGoal: "Create a readable action-combat encounter whose weapon states, hit reactions, enemy behavior, and arena progression reinforce one another.",
-    ownership: "Solo technical and combat design, Blueprint implementation, boss AI, level scripting, animation systems, cinematics, and scene assembly.",
     scope: "10-week solo prototype using third-party environment, character, and source animation assets.",
     outcomes: [
       "Delivered spear and bow combat modes with weapon-aware targeting, resources, and directional reactions.",
       "Built an event-driven multiphase boss encounter with reusable StateTree tasks and phase-specific behavior.",
     ],
     overview:
-      "Fallen Valkyrie was built as a focused study of combat design, character animation, and encounter AI. I handled the gameplay logic, character and animation Blueprints, level design, cinematics, and scene assembly. Third-party environment, character, and animation assets were used for production support, while the gameplay systems, animation logic, blendspaces, and encounter behavior were implemented specifically for the prototype.",
+      "Fallen Valkyrie is a focused study of combat design, character animation, and encounter AI. I built the gameplay logic, character and animation Blueprints, blendspaces, level scripting, cinematics, and boss AI specifically for this prototype.",
     authorNote:
       "I made Fallen Valkyrie because I wanted to work on the part of action games I enjoy most: how animation, enemy behavior, timing, and player feedback work together. The boss fight gave me one place to test all of those pieces.",
-    responsibilities: [
-      "Designed and implemented the spear, bow, targeting, resource, damage, and directional reaction systems.",
-      "Built modular enemy behavior and a multiphase boss encounter with distinct combat states and transitions.",
-      "Assembled the playable boss stage and connected its progression gates, cinematics, animation, and interface feedback.",
-    ],
     media: [
       {
         type: "youtube",
         id: "b9TmdVsIF5s",
+        kind: "walkthrough",
         caption: "Full walkthrough of the Fallen Valkyrie combat prototype.",
       },
     ],
@@ -1117,8 +1103,8 @@ export const projects: Project[] = [
         eyebrow: "03 / Combat foundation",
         title: "Character resources and damage",
         body: [
-          "Health, stamina, and mana share one pattern for value changes, UI updates, and regeneration. Stamina and mana begin recovering two seconds after their most recent use, which sets a clear pace between spending resources and resetting.",
-          "Damage is routed through a Blueprint interface that filters trace results and passes hit information to downstream combat systems. Weapon colliders sit on mesh sockets and turn on only inside animation-notify windows so active hitboxes match the attack swing.",
+          "Health, stamina, and mana share one pattern for updates, UI feedback, and regeneration. Stamina and mana begin recovering after a brief post-use delay, setting a clear pace between spending resources and resetting.",
+          "Damage routes through a Blueprint interface that filters trace results and passes hit data to downstream combat systems. Weapon colliders sit on mesh sockets and turn on only inside animation-notify windows so active hitboxes match the attack swing.",
         ],
         media: [
           { type: "image", src: "/projects/fallen-valkyrie/stats-01.avif", alt: "Mana consumption and delayed regeneration Blueprint", caption: "Mana updates, interface feedback, and timer-based regeneration." },
@@ -1186,8 +1172,6 @@ export const projects: Project[] = [
     cover: "/projects/sacred-forest/cover.avif",
     coverWidth: 1715,
     coverHeight: 963,
-    designGoal: "Translate a stylized concept into a playable realtime environment with consistent materials, foliage, lighting, and effects.",
-    ownership: "Environment production and technical art: modeling, sculpting, texturing, foliage, lighting, VFX, shader integration, and Python tooling.",
     scope: "Individual environment project based on an original concept by En Moroldo.",
     outcomes: [
       "Completed the scene end to end, from its hero shrine and procedural materials through foliage, atmosphere, and final assembly.",
@@ -1195,18 +1179,14 @@ export const projects: Project[] = [
     ],
     relatedGalleryIds: ["sacred-forest", "stylized-shrine", "vertex-normals-tool"],
     overview:
-      "Sacred Forest is a stylized environment built to carry a consistent visual language from individual assets through the final scene. I handled the modeling, sculpting, texturing, lighting, visual effects, foliage, and engine assembly, using a compact production pipeline across Maya, ZBrush, Substance Painter, Substance Designer, Photoshop, and Unreal Engine.",
+      "Sacred Forest is a stylized environment built to carry a consistent visual language from individual assets through the final scene. I handled the modeling, sculpting, texturing, lighting, visual effects, foliage, and engine assembly across Maya, ZBrush, Substance Painter, Substance Designer, Photoshop, and Unreal Engine.",
     authorNote:
       "Before I focused on technical design, most of my training was in 3D art. Sacred Forest is the clearest example of that background. I built the scene from the main shrine outward, then wrote a tool when the foliage workflow became repetitive.",
-    responsibilities: [
-      "Modeled, sculpted, baked, and textured the shrine as the environment's primary focal point.",
-      "Created procedural and hand-painted materials, modular foliage, lighting, and atmospheric effects.",
-      "Built a Maya Python tool to automate vertex-normal transfers for stylized foliage assets.",
-    ],
     media: [
       {
         type: "youtube",
         id: "XUKIeKSg3Ko",
+        kind: "walkthrough",
         caption: "Full walkthrough of the Sacred Forest environment.",
       },
     ],

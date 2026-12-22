@@ -149,7 +149,7 @@ export function BrassPinThreads({ animKey }: { animKey?: string }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative z-30 mx-auto -mb-[29px] h-[51px] w-[300px] select-none sm:-mb-[38px] sm:h-[68px] sm:w-[400px]"
+      className="pointer-events-none relative z-30 mx-auto -mb-[28px] h-[48px] w-[min(280px,84%)] select-none sm:-mb-[38px] sm:h-[68px] sm:w-[400px]"
     >
       <svg
         viewBox="0 0 400 68"

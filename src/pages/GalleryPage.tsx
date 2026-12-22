@@ -111,7 +111,7 @@ export function GalleryPage() {
   }, [location.state, navigate, searchParams, setSearchParams]);
 
   return (
-    <div className="min-h-screen px-4 pb-5 text-foreground sm:px-8 lg:px-10 lg:pb-6 xl:pl-11 xl:pr-28">
+    <div className="min-h-screen overflow-x-clip px-3.5 pb-5 text-foreground sm:px-8 lg:px-10 lg:pb-6 xl:pl-11 xl:pr-28">
       <Seo
         title={text("Gallery | Leficious", "作品画廊 | Leficious")}
         description={text(
@@ -125,7 +125,7 @@ export function GalleryPage() {
       />
 
       <div aria-hidden={selected ? "true" : undefined} inert={selected ? true : undefined}>
-        <main id="main-content" tabIndex={-1} className="mx-auto mt-6 max-w-[1260px]">
+        <main id="main-content" tabIndex={-1} className="mx-auto mt-4 max-w-[1260px] lg:mt-6">
           {/* Title + Bronze-Clamped Environment Reel Stage Trigger */}
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div>
@@ -141,7 +141,7 @@ export function GalleryPage() {
               type="button"
               onClick={() => setReelExpanded((prev) => !prev)}
               aria-expanded={reelExpanded}
-              className="slate-folio group relative flex cursor-pointer items-center gap-3.5 border border-[#d8b47c]/55 p-2.5 pr-5 text-left shadow-[3px_3px_0_0_#e8dcc2,4px_4px_0_0_#0e0906,0_18px_40px_rgba(0,0,0,0.88)] transition-all hover:-translate-y-0.5 hover:border-[#f3dfb9]"
+              className="slate-folio group relative flex w-full cursor-pointer items-center gap-3 border border-[#d8b47c]/55 p-2.5 pr-4 text-left shadow-[3px_3px_0_0_#e8dcc2,4px_4px_0_0_#0e0906,0_18px_40px_rgba(0,0,0,0.88)] transition-all hover:-translate-y-0.5 hover:border-[#f3dfb9] lg:w-auto lg:gap-3.5 lg:pr-5"
             >
               <FolioCorners tone="slate" inset="inset-1" sizeClass="h-4 w-4" />
               <span className="relative z-10 block h-12 w-21 shrink-0 overflow-hidden border border-warm/40 bg-[#090706]">
@@ -177,6 +177,7 @@ export function GalleryPage() {
                 id="t5MchABcd3c"
                 thumbnailSrc="/reels/environment-props-reel-2026.jpg"
                 title={text("Environment & Props Reel 2026", "2026 环境与道具作品集锦")}
+                playLabel={text("Play 3D Environment Reel", "播放 3D 环境集锦")}
                 description={text(
                   "Realtime 3D environments, hero props, Substance material graphs, stylized foliage, and scene lighting.",
                   "实时 3D 场景、核心道具、Substance 程序化材质、风格化植被与灯光作品。",
@@ -230,7 +231,7 @@ export function GalleryPage() {
                           clipPath:
                             "polygon(6.12px 0, calc(100% - 6.12px) 0, 100% 6.12px, 100% calc(100% - 6.12px), calc(100% - 6.12px) 100%, 6.12px 100%, 0 calc(100% - 6.12px), 0 6.12px)",
                         }}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-[13.5px] font-semibold tracking-wide transition-colors sm:px-3.5 sm:text-[15px] ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-display text-[13px] font-semibold tracking-wide transition-colors sm:px-3.5 sm:py-1.5 sm:text-[15px] ${
                           active
                             ? "bg-gradient-to-b from-[#fcf6e8] to-[#eae0c8] text-parchment-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.92)]"
                             : "bg-gradient-to-b from-[#231b15] to-[#140f0c] text-[#ede2cf] group-hover:from-[#2e231b] group-hover:to-[#1b1410] group-hover:text-white"

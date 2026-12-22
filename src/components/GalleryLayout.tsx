@@ -17,10 +17,22 @@ export function GalleryLayout({ children }: { children: ReactNode }) {
 
     const pack = () => {
       const columns = window.innerWidth >= 1100 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+      const cards = Array.from(grid.children) as HTMLElement[];
+
+      if (columns === 1) {
+        grid.classList.remove("gallery-layout--packed");
+        grid.style.height = "";
+        for (const card of cards) {
+          card.style.width = "";
+          card.style.left = "";
+          card.style.top = "";
+        }
+        return;
+      }
+
       const gap = 22;
       const colWidth = (grid.clientWidth - gap * (columns - 1)) / columns;
       const bottoms = Array<number>(columns).fill(0);
-      const cards = Array.from(grid.children) as HTMLElement[];
       grid.classList.add("gallery-layout--packed");
 
       for (let idx = 0; idx < cards.length; idx++) {

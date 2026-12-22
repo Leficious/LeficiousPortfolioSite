@@ -100,9 +100,9 @@ const outsideDisciplines: {
     title: "Favorites",
     titleZh: "常玩与偏爱",
     description:
-      "Zenless Zone Zero, Fire Emblem Fates: Conquest, Arknights, René Magritte, Dostoevsky, and Shin Sekai Yori.",
+      "Zenless Zone Zero, Fire Emblem Fates: Conquest, Arknights, Dostoevsky, and Shin Sekai Yori.",
     descriptionZh:
-      "《绝区零》《火焰之纹章 if：暗夜王国》《明日方舟》、马格利特、陀思妥耶夫斯基与《来自新世界》。",
+      "《绝区零》《火焰之纹章 if：暗夜王国》《明日方舟》、陀思妥耶夫斯基与《来自新世界》。",
   },
 ];
 
@@ -284,7 +284,7 @@ export function AboutPage() {
         path={localizedPath("/about")}
       />
 
-      <main id="main-content" tabIndex={-1} className="mx-auto mt-5 max-w-[1260px] pb-14 lg:mt-6">
+      <main id="main-content" tabIndex={-1} className="mx-auto mt-3.5 max-w-[1260px] pb-14 lg:mt-6">
         <div className="grid grid-cols-1 items-start gap-9 lg:grid-cols-[1.16fr_0.84fr] lg:gap-10">
           {/* ==================== LEFT: 2-PLANE PARALLAX BIOGRAPHICAL DOSSIER ==================== */}
           <div id="dossier" className="atelier-entrance-sheet relative scroll-mt-16">
@@ -316,7 +316,7 @@ export function AboutPage() {
             >
               <BrassPinThreads animKey="about-dossier" />
 
-              <article className="parchment-sheet relative overflow-hidden border-[5px] border-[#110b07] px-6 pt-8 pb-7 shadow-[0_36px_88px_rgba(0,0,0,0.92),6px_6px_0_-1px_#dfd0b2,8px_8px_0_0_#110b07] sm:px-9 sm:pt-9 sm:pb-8">
+              <article className="parchment-sheet relative overflow-hidden border-[3px] border-[#110b07] px-4 pt-7 pb-6 shadow-[0_36px_88px_rgba(0,0,0,0.92),5px_5px_0_-1px_#dfd0b2,7px_7px_0_0_#110b07] sm:border-[5px] sm:px-9 sm:pt-9 sm:pb-8 sm:shadow-[0_36px_88px_rgba(0,0,0,0.92),6px_6px_0_-1px_#dfd0b2,8px_8px_0_0_#110b07]">
                 <FolioCorners tone="parchment" />
 
                 {/* Subtle Intaglio B-04 Crest Watermark Stamped into Upper-Right Vellum */}
@@ -329,7 +329,7 @@ export function AboutPage() {
                 <div className="relative z-10">
                   <div className="grid gap-6 sm:grid-cols-[206px_1fr] sm:items-start sm:gap-7">
                     {/* Tactile Silver-Gelatin Darkroom Portrait Plate */}
-                    <figure className="mx-auto w-full max-w-[214px] sm:mx-0">
+                    <figure className="mx-auto w-full max-w-[180px] sm:mx-0 sm:max-w-[214px]">
                       <div
                         onPointerMove={(e) => handleTactileCardMove(e, 4.2)}
                         onPointerLeave={resetTactileCard}
@@ -342,6 +342,8 @@ export function AboutPage() {
                             alt={text("Portrait of Lefi Shan", "单凯飞（Kevin Shan）肖像")}
                             width="1000"
                             height="1000"
+                            decoding="async"
+                            fetchPriority="high"
                             className="aspect-[4/5] w-full object-cover object-center contrast-[1.03] transition-[transform,filter] duration-500 group-hover/portrait:scale-[1.028] group-hover/portrait:contrast-[1.08]"
                           />
                           {/* Cursor-Tracked Silver-Gelatin Darkroom Glass Sheen */}
@@ -354,12 +356,12 @@ export function AboutPage() {
                             className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover/portrait:opacity-100"
                           />
                           {/* Bottom Specimen Register Micro-Strip */}
-                          <div className="flex items-center justify-between border-t border-[#d4ad73]/32 bg-[#0d0a08]/92 px-2.5 py-1">
-                            <span className="font-numeral text-[10.5px] font-bold tracking-[0.18em] text-[#e8c78c] uppercase">
+                          <div className="flex items-center justify-between gap-1.5 border-t border-[#d4ad73]/32 bg-[#0d0a08]/92 px-2 py-1 sm:px-2.5">
+                            <span className="whitespace-nowrap font-numeral text-[9.5px] font-bold tracking-[0.11em] text-[#e8c78c] uppercase sm:text-[10.5px] sm:tracking-[0.18em]">
                               {text("PLATE 00", "肖像 00")}
                             </span>
-                            <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-[#be2024]" />
-                            <span className="font-numeral text-[10.5px] tracking-[0.14em] text-[#d8cab2]/85 uppercase">
+                            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#be2024]" />
+                            <span className="whitespace-nowrap font-numeral text-[9.5px] tracking-[0.09em] text-[#d8cab2]/85 uppercase sm:text-[10.5px] sm:tracking-[0.14em]">
                               {text("LOS ANGELES", "洛杉矶")}
                             </span>
                           </div>
@@ -412,14 +414,14 @@ export function AboutPage() {
 
                   {/* Outside of Games: Interactive Victorian Ledger Rows w/ Custom Stencil Mini-Sigils */}
                   <section aria-labelledby="outside-engine-heading">
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                       <h2
                         id="outside-engine-heading"
                         className="font-display text-xl font-bold tracking-tight text-parchment-ink sm:text-[22px]"
                       >
                         {text("Outside of Games", "游戏之外")}
                       </h2>
-                      <span className="font-numeral text-[11px] font-bold tracking-[0.18em] text-parchment-muted/85 uppercase">
+                      <span className="whitespace-nowrap font-numeral text-[11px] font-bold tracking-[0.16em] text-parchment-muted/85 uppercase sm:tracking-[0.18em]">
                         {text("PERSONAL LEDGER · I - III", "个人侧写 · I - III")}
                       </span>
                     </div>
@@ -586,26 +588,26 @@ export function AboutPage() {
                 onClick={copyEmail}
                 onPointerMove={(e) => handleTactileCardMove(e, 2.0)}
                 onPointerLeave={resetTactileCard}
-                className="parchment-sheet tactile-tilt group relative flex w-full cursor-pointer items-center justify-between gap-4 overflow-hidden border-[3px] border-[#14100c] px-5 py-4 text-left shadow-[0_22px_52px_rgba(0,0,0,0.84),5px_5px_0_-1px_#dfd2b7,7px_7px_0_0_#14100c] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.992] sm:px-6"
+                className="parchment-sheet tactile-tilt group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden border-[3px] border-[#14100c] px-4 py-3.5 text-left shadow-[0_22px_52px_rgba(0,0,0,0.84),5px_5px_0_-1px_#dfd2b7,7px_7px_0_0_#14100c] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.992] sm:gap-4 sm:px-6 sm:py-4"
               >
                 <FolioCorners tone="parchment" inset="inset-1.5" sizeClass="h-4.5 w-4.5" />
                 <div className="relative z-10 min-w-0">
                   <span
                     ref={emailRef}
-                    className="block truncate font-display text-xl font-bold tracking-tight text-parchment-ink sm:text-[24px]"
+                    className="block truncate font-display text-[18px] font-bold tracking-tight text-parchment-ink sm:text-[24px]"
                   >
                     leficious@gmail.com
                   </span>
-                  <span className="mt-1 inline-flex items-center gap-1.5 font-numeral text-[11.5px] font-bold tracking-[0.15em] text-rubric uppercase">
+                  <span className="mt-1 inline-flex items-center gap-1.5 font-numeral text-[11px] font-bold tracking-[0.12em] text-rubric uppercase sm:text-[11.5px] sm:tracking-[0.15em]">
                     <span
                       aria-hidden="true"
-                      className={`h-1.5 w-1.5 rotate-45 transition-transform duration-300 ${
+                      className={`h-1.5 w-1.5 shrink-0 rotate-45 transition-transform duration-300 ${
                         copied ? "scale-125 bg-[#1f6f3d]" : "bg-rubric"
                       }`}
                     />
                     {copied
                       ? text("Sealed & Copied to Clipboard", "已钤印并复制信箱地址")
-                      : text("Direct Dispatch · Click Seal to Copy", "主联络信箱 · 点击红漆火印复制")}
+                      : text("Direct Dispatch · Tap Seal to Copy", "主联络信箱 · 点击红漆火印复制")}
                   </span>
                 </div>
 
@@ -615,24 +617,24 @@ export function AboutPage() {
                       <span
                         key={`burst-${stampSeq}`}
                         aria-hidden="true"
-                        className="animate-wax-burst pointer-events-none absolute h-14 w-14 rounded-full border-2 border-[#9e191c]/75 shadow-[0_0_16px_rgba(190,32,36,0.45)]"
+                        className="animate-wax-burst pointer-events-none absolute h-12 w-12 rounded-full border-2 border-[#9e191c]/75 shadow-[0_0_16px_rgba(190,32,36,0.45)] sm:h-14 sm:w-14"
                       />
                     )}
                     <div key={`stamp-${stampSeq}`} className={stampSeq > 0 ? "animate-stamp-press" : undefined}>
                       <CrimsonStamp
                         stamped={copied}
-                        className="h-13.5 w-13.5 transition-transform duration-200 group-hover:scale-106"
+                        className="h-11 w-11 transition-transform duration-200 group-hover:scale-106 sm:h-13.5 sm:w-13.5"
                       />
                     </div>
                   </div>
-                  <span className="mt-0.5 font-display text-[12.5px] italic text-parchment-muted">
+                  <span className="mt-0.5 font-display text-[12px] italic text-parchment-muted sm:text-[12.5px]">
                     {copied ? text("[ Copied ✓ ]", "[ 已复制 ✓ ]") : text("[ Stamp & Copy ]", "[ 钤印复制 ]")}
                   </span>
                 </div>
               </button>
 
               {/* 3 Distinct Bookbinding Calling Cards (Havana Morocco, Venetian Cordovan, Smoked Ebony) */}
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {callingCards.map((card) => (
                   <a
                     key={card.id}
@@ -641,7 +643,7 @@ export function AboutPage() {
                     rel="noreferrer"
                     onPointerMove={(e) => handleTactileCardMove(e, 3.8)}
                     onPointerLeave={resetTactileCard}
-                    className={`tactile-tilt group relative flex min-h-[86px] flex-col items-center justify-center border border-[#e5c489]/62 px-3 py-2.5 text-center transition-[translate,border-color] duration-200 hover:-translate-y-1 hover:border-[#fff0cc] ${card.surfaceClass}`}
+                    className={`tactile-tilt group relative flex min-h-[82px] flex-col items-center justify-center border border-[#e5c489]/62 px-1.5 py-2.5 text-center transition-[translate,border-color] duration-200 hover:-translate-y-1 hover:border-[#fff0cc] sm:min-h-[86px] sm:px-3 ${card.surfaceClass}`}
                   >
                     <span
                       aria-hidden="true"
@@ -650,7 +652,7 @@ export function AboutPage() {
                     <span className="relative z-10 mb-1 transition-transform duration-200 group-hover:scale-110">
                       <CallingCardEmblem kind={card.id} />
                     </span>
-                    <span className="relative z-10 whitespace-nowrap font-display text-[16px] font-bold leading-tight text-[#f7f0e2] transition-colors group-hover:text-white">
+                    <span className="relative z-10 whitespace-nowrap font-display text-[13.5px] font-bold leading-tight text-[#f7f0e2] transition-colors group-hover:text-white sm:text-[16px]">
                       {isChinese ? card.labelZh : card.label}{" "}
                       <span
                         aria-hidden="true"
@@ -659,7 +661,7 @@ export function AboutPage() {
                         ↗
                       </span>
                     </span>
-                    <span className="relative z-10 mt-0.5 font-numeral text-[11px] tracking-[0.08em] text-[#dccbb0]/85">
+                    <span className="relative z-10 mt-0.5 max-w-full truncate font-numeral text-[10px] tracking-[0.04em] text-[#dccbb0]/85 sm:text-[11px] sm:tracking-[0.08em]">
                       {isChinese ? card.sublabelZh : card.sublabel}
                     </span>
                   </a>

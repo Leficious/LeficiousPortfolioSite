@@ -28,7 +28,7 @@ const routes = [
     path: "/projects/remarque",
     title: "Remarque | Leficious",
     description:
-      "A 20-30 minute narrative tattooing game where you trace stencils, manage needle speed, and navigate small talk with four walk-in guests over a five-day internship.",
+      "A narrative tattooing game about tracing stencils, controlling needle speed, and keeping up a conversation with four walk-in guests over a five-day apprenticeship.",
     image: "/projects/remarque/hero-poster.webp",
     imageWidth: 1920,
     imageHeight: 1080,
@@ -39,7 +39,7 @@ const routes = [
     path: "/projects/still-life",
     title: "Still Life | Leficious",
     description:
-      "A surrealist first-person puzzle game where motionless animals serve as counterweights, bridges, and gear wedges while household appliances shiver, flee, and lean into your hand for warmth.",
+      "A surrealist first-person puzzle game where motionless animals act as counterweights, bridges, and gear wedges while household appliances shiver, flee, and lean into your hand for warmth.",
     image: "/projects/still-life/hero-poster.webp",
     imageWidth: 1920,
     imageHeight: 1080,
@@ -50,7 +50,7 @@ const routes = [
     path: "/projects/an-echo-has-no-shape",
     title: "An Echo Has No Shape | Leficious",
     description:
-      "A 4-week first-person acoustic exploration and puzzle game built around one unchanging echolocation input across three regions with distinct spatial rules.",
+      "A first-person acoustic exploration and puzzle game built around one unchanging echolocation input across three regions with distinct spatial rules.",
     image: "/projects/an-echo-has-no-shape/hero-poster.webp",
     imageWidth: 1920,
     imageHeight: 1080,
@@ -61,7 +61,7 @@ const routes = [
     path: "/projects/starshore",
     title: "Starshore | Leficious",
     description:
-      "A 15-week gameplay prototype connecting character movement, abilities, targeting, inventory, shops, and data-driven pickups.",
+      "A gameplay prototype connecting character locomotion, abilities, passive targeting, inventory, vendors, and data-driven pickups into one loop.",
     image: "/projects/starshore/design-layout-01.avif",
     imageWidth: 1589,
     imageHeight: 920,
@@ -72,7 +72,7 @@ const routes = [
     path: "/projects/fallen-valkyrie",
     title: "Fallen Valkyrie | Leficious",
     description:
-      "A 10-week action-combat prototype centered on weapon-dependent movesets, directional hit reactions, lock-on targeting, and a multiphase boss encounter.",
+      "An action-combat prototype centered on weapon-dependent movesets, directional hit reactions, lock-on targeting, and a multiphase boss encounter.",
     image: "/projects/fallen-valkyrie/cover.avif",
     imageWidth: 1715,
     imageHeight: 963,
@@ -124,7 +124,7 @@ const routes = [
     path: "/zh/projects/remarque",
     title: "Remarque | Leficious",
     description:
-      "一款 20 至 30 分钟的叙事纹身游戏：在五天实习里贴模板、控速描线，并与四位推门而入的客人边纹身边闲聊。",
+      "以五天实习为框架的叙事纹身游戏：贴模板、控速描线，同时与四位推门而入的客人聊完各自的故事。",
     image: "/projects/remarque/hero-poster.webp",
     imageWidth: 1920,
     imageHeight: 1080,
@@ -146,7 +146,7 @@ const routes = [
     path: "/zh/projects/an-echo-has-no-shape",
     title: "回声无形 | Leficious",
     description:
-      "历时 4 周独立完成的第一人称声波探索与解谜游戏，全程固定单一回声按键，通过改变三大区域对声波的反馈规则来推进关卡。",
+      "第一人称声波探索与解谜游戏，全程固定单一回声按键，通过改变三大区域对声波的反馈规则来推进关卡。",
     image: "/projects/an-echo-has-no-shape/hero-poster.webp",
     imageWidth: 1920,
     imageHeight: 1080,
@@ -156,7 +156,7 @@ const routes = [
   {
     path: "/zh/projects/starshore",
     title: "星岸 | Leficious",
-    description: "历时 15 周完成的玩法原型，将移动、技能、自动索敌、背包、商店与数据驱动拾取物串成一套完整循环。",
+    description: "将移动、技能、自动索敌、背包、商店与数据驱动拾取物串联为完整闭环的玩法原型。",
     image: "/projects/starshore/design-layout-01.avif",
     imageWidth: 1589,
     imageHeight: 920,
@@ -166,7 +166,7 @@ const routes = [
   {
     path: "/zh/projects/fallen-valkyrie",
     title: "堕落女武神 | Leficious",
-    description: "历时 10 周完成的动作战斗原型，包含武器差异化招式、方向受击、锁定系统与多阶段 Boss 战。",
+    description: "围绕武器差异化招式、方向受击、锁定系统与多阶段 Boss 战构建的动作战斗原型。",
     image: "/projects/fallen-valkyrie/cover.avif",
     imageWidth: 1715,
     imageHeight: 963,
@@ -205,8 +205,11 @@ const person = {
   sameAs: ["https://www.linkedin.com/in/leficious/", "https://github.com/Leficious", "https://leficious.itch.io/"],
 };
 const imageType = (path) => {
-  const clean = path.split("?")[0];
-  return clean.endsWith(".png") ? "image/png" : clean.endsWith(".webp") ? "image/webp" : "image/avif";
+  const clean = path.split("?")[0].toLowerCase();
+  if (clean.endsWith(".png")) return "image/png";
+  if (clean.endsWith(".webp")) return "image/webp";
+  if (clean.endsWith(".jpg") || clean.endsWith(".jpeg")) return "image/jpeg";
+  return "image/avif";
 };
 
 for (const route of routes) {

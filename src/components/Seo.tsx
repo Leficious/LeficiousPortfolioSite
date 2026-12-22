@@ -91,8 +91,15 @@ export function Seo({ title, description, path = "/", image, imageWidth = 1200, 
     setMeta('meta[property="og:image"]', "property", "og:image", resolvedImage);
     setMeta('meta[property="og:image:width"]', "property", "og:image:width", String(imageWidth));
     setMeta('meta[property="og:image:height"]', "property", "og:image:height", String(imageHeight));
-    const cleanImage = resolvedImage.split("?")[0];
-    setMeta('meta[property="og:image:type"]', "property", "og:image:type", cleanImage.endsWith(".png") ? "image/png" : cleanImage.endsWith(".webp") ? "image/webp" : "image/avif");
+    const cleanImage = resolvedImage.split("?")[0].toLowerCase();
+    const mimeType = cleanImage.endsWith(".png")
+      ? "image/png"
+      : cleanImage.endsWith(".webp")
+        ? "image/webp"
+        : cleanImage.endsWith(".jpg") || cleanImage.endsWith(".jpeg")
+          ? "image/jpeg"
+          : "image/avif";
+    setMeta('meta[property="og:image:type"]', "property", "og:image:type", mimeType);
     setMeta('meta[name="twitter:image"]', "name", "twitter:image", resolvedImage);
     setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
 

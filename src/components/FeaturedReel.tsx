@@ -9,6 +9,7 @@ type FeaturedReelProps = {
   title: string;
   description: string;
   thumbnailSrc?: string;
+  playLabel?: string;
   autoStart?: boolean;
 };
 
@@ -20,10 +21,11 @@ function PlayIcon() {
   );
 }
 
-export function FeaturedReel({ id, zhId, title, description, thumbnailSrc, autoStart = false }: FeaturedReelProps) {
+export function FeaturedReel({ id, zhId, title, description, thumbnailSrc, playLabel, autoStart = false }: FeaturedReelProps) {
   const [active, setActive] = useState(autoStart);
   const { isChinese, text } = useLanguage();
   const activeId = isChinese && zhId ? zhId : id;
+  const resolvedPlayLabel = playLabel ?? text("Play Video", "播放视频");
 
   return (
     <article className="slate-folio group relative overflow-hidden border border-warm/40 p-2">
@@ -64,9 +66,9 @@ export function FeaturedReel({ id, zhId, title, description, thumbnailSrc, autoS
               <span aria-hidden="true" className="absolute inset-0 bg-black/22 transition-colors duration-300 group-hover:bg-black/8" />
             )}
             <span className="absolute inset-0 grid place-items-center">
-              <span className="brass-plaque inline-flex items-center gap-2.5 px-5 py-2.5 font-display text-[13.5px] font-bold tracking-[0.12em] uppercase shadow-[0_10px_28px_rgba(0,0,0,0.88)] transition-transform duration-200 group-hover:scale-[1.03]">
+              <span className="brass-plaque inline-flex items-center gap-2 px-3.5 py-2 font-display text-[12.5px] font-bold tracking-[0.1em] uppercase shadow-[0_10px_28px_rgba(0,0,0,0.88)] transition-transform duration-200 group-hover:scale-[1.03] sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[13.5px] sm:tracking-[0.12em]">
                 <PlayIcon />
-                <span>{text("Play Walkthrough", "播放实机演示")}</span>
+                <span>{resolvedPlayLabel}</span>
               </span>
             </span>
           </button>

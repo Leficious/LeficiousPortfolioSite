@@ -1,8 +1,8 @@
 export const wideGalleryEntries = new Set(["remarque", "still-life", "an-echo-has-no-shape", "fallen-valkyrie-technical-design", "water-blossoms", "sacred-forest", "hazy-city", "alien-landscape"]);
 
 export const galleryCaptions: Record<string, [string, string]> = {
-  remarque: ["Narrative tattooing game, 6,851-word script, 280 VO lines & usability lab iteration", "叙事纹身游戏、6,851 字主线剧本、280 条配音与可用性实验室迭代"],
-  "still-life": ["Surrealist puzzle game, 235 kg multi-floor level design & Maya lamp rig", "超现实解谜游戏、235 kg 多层配重关卡与 Maya 台灯绑定"],
+  remarque: ["Narrative tattooing game, dialogue script, VO direction & usability iteration", "叙事纹身游戏、剧本撰写、配音导演与可用性迭代"],
+  "still-life": ["Surrealist puzzle game, multi-floor level design & Maya lamp rig", "超现实解谜游戏、多层组合关卡与 Maya 台灯绑定"],
   "an-echo-has-no-shape": ["First-person acoustic puzzle game, level design & sightless wayfinding", "第一人称声波解谜游戏、关卡设计与无 UI 寻路"],
   "fallen-valkyrie-technical-design": ["Combat systems, boss AI and technical animation", "战斗系统、Boss AI 与技术动画"],
   "starshore-technical-design": ["Movement, abilities and gameplay systems", "移动、技能与玩法系统"],

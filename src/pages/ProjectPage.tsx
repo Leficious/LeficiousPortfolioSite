@@ -21,7 +21,7 @@ import { handleTactileCardMove, resetTactileCard } from "../lib/atelierMotion";
 import { galleryEntries } from "../lib/gallery";
 import { useLanguage } from "../lib/language";
 import { localizeGalleryEntry, localizeProject } from "../lib/localizedContent";
-import { getProject, projects } from "../lib/projects";
+import { getProject, getYouTubePlayLabel, projects } from "../lib/projects";
 import { NotFoundPage } from "./NotFoundPage";
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"] as const;
@@ -99,7 +99,7 @@ export function ProjectPage() {
     .map((entry) => localizeGalleryEntry(entry, isChinese));
 
   return (
-    <div className="min-h-screen px-4 pb-5 text-foreground sm:px-8 lg:px-10 lg:pb-6 xl:pl-11 xl:pr-28">
+    <div className="min-h-screen overflow-x-clip px-3.5 pb-5 text-foreground sm:px-8 lg:px-10 lg:pb-6 xl:pl-11 xl:pr-28">
       <Seo
         title={`${project.title} | Leficious`}
         description={project.summary}
@@ -109,12 +109,35 @@ export function ProjectPage() {
         imageHeight={project.coverHeight}
       />
 
-      <article id="main-content" tabIndex={-1} className="mx-auto mt-6 max-w-[1080px] pb-16">
+      {/* Mobile Reading Progress Hairline */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-[2.5px] bg-[#120d0a]/70 lg:hidden">
+        <span
+          style={{ width: `${scrollProgress.toFixed(1)}%` }}
+          className="block h-full bg-gradient-to-r from-[#8a181a] via-[#d4ad73] to-[#f3dfb9] transition-[width] duration-150"
+        />
+      </div>
+
+      <article id="main-content" tabIndex={-1} className="mx-auto mt-3.5 max-w-[1080px] pb-14 lg:mt-6 lg:pb-16">
+        {/* Compact Mobile Back-to-Desk Breadcrumb (< lg) */}
+        <div className="mb-3 flex items-center justify-between gap-3 border-b border-warm/28 pb-2.5 lg:hidden">
+          <Link
+            to={localizedPath("/")}
+            viewTransition
+            className="inline-flex items-center gap-1.5 font-display text-[13.5px] font-bold tracking-[0.08em] text-[#ebd09e] uppercase"
+          >
+            <span aria-hidden="true">←</span>
+            <span>{text("Atelier Desk", "返回案台")}</span>
+          </Link>
+          <span className="font-numeral text-[12px] font-bold tracking-[0.16em] text-muted-foreground uppercase">
+            {text("Folio", "卷宗")} {folioRoman} / VI
+          </span>
+        </div>
+
         {/* ==================== 2. SUSPENDED RAG-VELLUM CASE HEADER ==================== */}
         <div className="atelier-entrance-sheet relative">
           <BrassPinThreads animKey={project.slug} />
 
-          <header className="parchment-sheet relative overflow-hidden border-[5px] border-[#110b07] px-6 pt-9 pb-8 shadow-[0_36px_88px_rgba(0,0,0,0.92),6px_6px_0_-1px_#dfd0b2,8px_8px_0_0_#110b07] sm:px-10 sm:pt-10 sm:pb-9">
+          <header className="parchment-sheet relative overflow-hidden border-[3px] border-[#110b07] px-4 pt-7 pb-6 shadow-[0_36px_88px_rgba(0,0,0,0.92),5px_5px_0_-1px_#dfd0b2,7px_7px_0_0_#110b07] sm:border-[5px] sm:px-10 sm:pt-10 sm:pb-9 sm:shadow-[0_36px_88px_rgba(0,0,0,0.92),6px_6px_0_-1px_#dfd0b2,8px_8px_0_0_#110b07]">
           <FolioCorners tone="parchment" />
 
           <ProjectSigil
@@ -154,13 +177,13 @@ export function ProjectPage() {
               </p>
 
               {(project.externalLink || (project.downloads && project.downloads.length > 0)) && (
-                <div className="mt-5 flex flex-wrap gap-2.5">
+                <div className="mt-5 flex flex-wrap gap-2 sm:gap-2.5">
                   {project.externalLink && (
                     <a
                       href={project.externalLink.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="victorian-ticket victorian-ticket-ink inline-flex items-center gap-1.5 bg-[#140d09] px-4.5 py-2.5 font-display text-[13.5px] font-bold tracking-[0.1em] text-[#f6eedc] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#2c1e15]"
+                      className="victorian-ticket victorian-ticket-ink inline-flex items-center gap-1.5 bg-[#140d09] px-3.5 py-2 font-display text-[12.5px] font-bold tracking-[0.09em] text-[#f6eedc] uppercase transition-all hover:-translate-y-0.5 hover:bg-[#2c1e15] sm:px-4.5 sm:py-2.5 sm:text-[13.5px] sm:tracking-[0.1em]"
                     >
                       {project.externalLink.label} <span aria-hidden="true">↗</span>
                     </a>
@@ -170,7 +193,7 @@ export function ProjectPage() {
                       key={item.url}
                       href={item.url}
                       download
-                      className="victorian-ticket victorian-ticket-heavy embossed-ticket inline-flex items-center gap-1.5 bg-parchment-deep/75 px-4.5 py-2.5 font-display text-[13.5px] font-bold tracking-[0.09em] text-parchment-ink uppercase transition-colors hover:bg-[#140d09] hover:text-[#f6eedc]"
+                      className="victorian-ticket victorian-ticket-heavy embossed-ticket inline-flex items-center gap-1.5 bg-parchment-deep/75 px-3.5 py-2 font-display text-[12.5px] font-bold tracking-[0.08em] text-parchment-ink uppercase transition-colors hover:bg-[#140d09] hover:text-[#f6eedc] sm:px-4.5 sm:py-2.5 sm:text-[13.5px] sm:tracking-[0.09em]"
                     >
                       {item.label} <span aria-hidden="true">↓</span>
                     </a>
@@ -230,10 +253,12 @@ export function ProjectPage() {
         <div className="mt-8">
           {leadVideo ? (
             <FeaturedReel
+              key={leadVideo.id}
               id={leadVideo.id}
               title={project.title}
               description={leadVideo.caption ?? text("Gameplay walkthrough", "实机演示")}
               thumbnailSrc={leadVideo.thumbnailSrc ?? heroVisual}
+              playLabel={getYouTubePlayLabel(leadVideo.kind, isChinese)}
             />
           ) : (
             <div className="slate-folio relative overflow-hidden border border-[#d8b47c]/52 p-2 shadow-[0_24px_56px_rgba(0,0,0,0.82)]">
@@ -253,31 +278,31 @@ export function ProjectPage() {
           )}
         </div>
 
-        {/* Sticky Smoked-Mahogany Chapter Index Bar + Live Reading Progress */}
+        {/* Chapter Index Bar: compact single-row swipeable index on mobile, sticky mahogany bar on desktop */}
         {project.sections && (
           <nav
             aria-label={text("Jump to chapter", "跳转章节")}
-            className="sticky top-[52px] z-30 mt-6 overflow-hidden border border-[#d4ae73]/48 bg-[#120d0a]/95 px-4 py-2.5 text-sm text-muted-foreground shadow-[0_12px_32px_rgba(0,0,0,0.78)] backdrop-blur-md lg:top-3"
+            className="relative z-20 mt-5 overflow-hidden border border-[#d4ae73]/48 bg-[#120d0a]/95 px-3.5 py-2.5 text-sm text-muted-foreground shadow-[0_12px_32px_rgba(0,0,0,0.78)] backdrop-blur-md lg:sticky lg:top-3 lg:z-30 lg:mt-6 lg:px-4"
           >
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            <div className="no-scrollbar flex flex-nowrap items-center gap-x-4 overflow-x-auto whitespace-nowrap lg:flex-wrap lg:gap-x-5 lg:gap-y-1.5 lg:overflow-visible lg:whitespace-normal">
               {project.sections.map((section, sectionIndex) => {
                 const isCurrent = activeChapter === sectionIndex + 1;
                 return (
                   <Link
                     key={section.title}
                     to={`#section-${sectionIndex + 1}`}
-                    className={`inline-flex items-baseline gap-1.5 transition-colors ${
+                    className={`inline-flex shrink-0 items-baseline gap-1.5 py-0.5 transition-colors ${
                       isCurrent ? "text-[#f7eedc]" : "hover:text-[#ebd09e]"
                     }`}
                   >
                     <span
-                      className={`font-numeral text-[13px] font-bold ${
+                      className={`font-numeral text-[12.5px] font-bold lg:text-[13px] ${
                         isCurrent ? "text-[#e2be84]" : "text-warm/80"
                       }`}
                     >
                       {toRoman(sectionIndex + 1)}
                     </span>
-                    <span className="font-display text-[15.5px] font-semibold">
+                    <span className="font-display text-[14.5px] font-semibold lg:text-[15.5px]">
                       {section.title}
                     </span>
                   </Link>
@@ -293,10 +318,10 @@ export function ProjectPage() {
         )}
 
         {/* ==================== 4. FRAMED EBONY-MOROCCO PROLOGUE & RAG-VELLUM DESIGNER'S NOTE ==================== */}
-        <ScrollReveal className="slate-folio relative mt-10 border border-[#d8b47c]/48 p-6 shadow-[0_24px_56px_rgba(0,0,0,0.86)] sm:p-9">
-          <FolioCorners tone="slate" inset="inset-2.5" sizeClass="h-6 w-6" />
+        <ScrollReveal className="slate-folio relative mt-8 border border-[#d8b47c]/48 p-4 shadow-[0_24px_56px_rgba(0,0,0,0.86)] sm:mt-10 sm:p-9">
+          <FolioCorners tone="slate" inset="inset-2 sm:inset-2.5" sizeClass="h-5 w-5 sm:h-6 sm:w-6" />
 
-          <div className="relative z-10 grid gap-8 md:grid-cols-12 md:gap-10">
+          <div className="relative z-10 grid gap-6 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-3">
               <p className="font-numeral text-[12.5px] font-bold tracking-[0.2em] text-[#e2be84] uppercase">
                 {text("PROLOGUE", "序章")}
@@ -304,16 +329,16 @@ export function ProjectPage() {
               <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-foreground">
                 {text("Overview & Scope", "项目背景与规模")}
               </h2>
-              <p className={`mt-2 text-[16.5px] leading-snug text-muted-foreground ${isChinese ? "zh-readable" : ""}`}>
+              <p className={`mt-2 text-[15.5px] leading-snug text-muted-foreground sm:text-[16.5px] ${isChinese ? "zh-readable" : ""}`}>
                 <FormattedText>{project.scope}</FormattedText>
               </p>
             </div>
 
-            <div className={`space-y-4 text-pretty leading-[1.66] md:col-span-9 ${isChinese ? "zh-readable" : ""}`}>
-              <p className="text-[18.5px] text-foreground/96">
+            <div className={`space-y-4 text-pretty leading-[1.64] sm:leading-[1.66] md:col-span-9 ${isChinese ? "zh-readable" : ""}`}>
+              <p className="text-[17px] text-foreground/96 sm:text-[18.5px]">
                 <FormattedText>{project.overview}</FormattedText>
               </p>
-              <ul className="space-y-2.5 pt-1 text-[17.5px] text-muted-foreground">
+              <ul className="space-y-2.5 pt-1 text-[16px] text-muted-foreground sm:text-[17.5px]">
                 {project.outcomes.map((outcome) => (
                   <li key={outcome} className="flex gap-3">
                     <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 border border-warm bg-rubric" />
@@ -323,12 +348,12 @@ export function ProjectPage() {
               </ul>
 
               {project.authorNote && (
-                <aside className="parchment-sheet relative mt-6 border-[3px] border-[#110b07] px-5 py-4 shadow-[0_14px_32px_rgba(0,0,0,0.65),4px_4px_0_-1px_#dfd0b2,6px_6px_0_0_#110b07] sm:px-6">
-                  <CrimsonStamp className="pointer-events-none absolute right-5 -top-3.5 h-9.5 w-9.5" />
+                <aside className="parchment-sheet relative mt-6 border-[3px] border-[#110b07] px-4 py-3.5 shadow-[0_14px_32px_rgba(0,0,0,0.65),4px_4px_0_-1px_#dfd0b2,6px_6px_0_0_#110b07] sm:px-6 sm:py-4">
+                  <CrimsonStamp className="pointer-events-none absolute right-4 -top-3.5 h-8.5 w-8.5 sm:right-5 sm:h-9.5 sm:w-9.5" />
                   <p className="relative z-10 font-numeral text-[12.5px] font-bold tracking-[0.18em] text-rubric uppercase">
                     {text("Designer's Note", "设计师手记")}
                   </p>
-                  <p className={`relative z-10 mt-1.5 text-[17px] leading-relaxed text-parchment-ink ${isChinese ? "zh-readable" : ""}`}>
+                  <p className={`relative z-10 mt-1.5 text-[16px] leading-relaxed text-parchment-ink sm:text-[17px] ${isChinese ? "zh-readable" : ""}`}>
                     <FormattedText>{project.authorNote}</FormattedText>
                   </p>
                 </aside>
@@ -346,7 +371,9 @@ export function ProjectPage() {
                   {text("PLATES", "实机记录")}
                 </p>
                 <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-foreground">
-                  {text("Walkthroughs", "实机与分解演示")}
+                  {project.media.length - (leadVideo ? 1 : 0) > 1
+                    ? text("Walkthroughs", "实机与分解演示")
+                    : text("Walkthrough", "完整实机演示")}
                 </h2>
               </div>
               <div className="space-y-8 md:col-span-9">
@@ -363,24 +390,24 @@ export function ProjectPage() {
           <section
             id={`section-${sectionIndex + 1}`}
             key={section.title}
-            className="mt-14 scroll-mt-24 md:mt-16"
+            className="mt-11 scroll-mt-28 sm:mt-14 md:mt-16 lg:scroll-mt-24"
           >
-            <BrassRule ornate tone="slate" className="mb-9" />
+            <BrassRule ornate tone="slate" className="mb-7 sm:mb-9" />
 
-            <ScrollReveal className="slate-folio relative border border-warm/40 p-6 shadow-[0_20px_48px_rgba(0,0,0,0.75)] sm:p-8">
-              <FolioCorners tone="slate" inset="inset-2" sizeClass="h-6 w-6" />
+            <ScrollReveal className="slate-folio relative border border-warm/40 p-4 shadow-[0_20px_48px_rgba(0,0,0,0.75)] sm:p-8">
+              <FolioCorners tone="slate" inset="inset-1.5 sm:inset-2" sizeClass="h-5 w-5 sm:h-6 sm:w-6" />
 
-              <div className="relative z-10 grid gap-6 md:grid-cols-12 md:gap-10">
+              <div className="relative z-10 grid gap-5 md:grid-cols-12 md:gap-10">
                 <div className="min-w-0 md:col-span-3">
                   <span className="font-numeral text-[13px] font-bold tracking-[0.2em] text-[#e2be84]">
                     {text("CHAPTER", "章节")} {toRoman(sectionIndex + 1)}
                   </span>
-                  <h2 className="mt-1.5 break-words font-display text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-[26px]">
+                  <h2 className="mt-1.5 break-words font-display text-[22px] font-bold leading-snug tracking-tight text-foreground sm:text-[26px]">
                     {section.title}
                   </h2>
                 </div>
                 <div
-                  className={`min-w-0 space-y-4 text-pretty text-[18.5px] leading-[1.68] text-foreground/92 md:col-span-9 ${
+                  className={`min-w-0 space-y-3.5 text-pretty text-[16.5px] leading-[1.64] text-foreground/92 sm:space-y-4 sm:text-[18.5px] sm:leading-[1.68] md:col-span-9 ${
                     isChinese ? "zh-readable" : ""
                   }`}
                 >
@@ -495,7 +522,7 @@ export function ProjectPage() {
           <Link
             to={localizedPath(`/projects/${next.slug}`)}
             viewTransition
-            className="parchment-sheet group relative inline-flex items-center gap-5 border-[4px] border-[#110b07] px-6 py-4 text-right shadow-[0_24px_54px_rgba(0,0,0,0.85),5px_5px_0_-1px_#dfd0b2,7px_7px_0_0_#110b07] transition-transform hover:-translate-y-1"
+            className="parchment-sheet group relative inline-flex w-full items-center justify-between gap-3.5 border-[3px] border-[#110b07] px-4 py-3.5 text-right shadow-[0_24px_54px_rgba(0,0,0,0.85),5px_5px_0_-1px_#dfd0b2,7px_7px_0_0_#110b07] transition-transform hover:-translate-y-1 sm:w-auto sm:justify-start sm:gap-5 sm:border-[4px] sm:px-6 sm:py-4"
           >
             <FolioCorners tone="parchment" inset="inset-1.5" sizeClass="h-5 w-5" />
             <ProjectSigil

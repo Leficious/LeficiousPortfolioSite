@@ -195,6 +195,7 @@ export function AmbientBackdrop({ onBackdropReady, dustActive = true }: AmbientB
     let disposed = false;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = 1;
@@ -305,7 +306,7 @@ export function AmbientBackdrop({ onBackdropReady, dustActive = true }: AmbientB
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = isCoarsePointer ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
@@ -315,6 +316,7 @@ export function AmbientBackdrop({ onBackdropReady, dustActive = true }: AmbientB
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (isCoarsePointer || e.pointerType === "touch") return;
       state.targetX = e.clientX;
       state.targetY = e.clientY;
       state.targetAlpha = 1.0;
@@ -322,11 +324,13 @@ export function AmbientBackdrop({ onBackdropReady, dustActive = true }: AmbientB
     };
 
     const onPointerLeave = () => {
+      if (isCoarsePointer) return;
       state.targetAlpha = 0.35;
       scheduleFrame();
     };
 
     const onScroll = () => {
+      if (isCoarsePointer) return;
       state.scrollY = window.scrollY;
       scheduleFrame();
     };
@@ -349,7 +353,7 @@ export function AmbientBackdrop({ onBackdropReady, dustActive = true }: AmbientB
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("visibilitychange", onVisibility);
       if (tex) gl.deleteTexture(tex);
       if (quad) gl.deleteBuffer(quad);
       gl.deleteProgram(prog);

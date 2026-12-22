@@ -13,7 +13,7 @@ import { ProjectSigil } from "../components/ProjectSigils";
 import { Seo } from "../components/Seo";
 import { useLanguage } from "../lib/language";
 import { localizeProject } from "../lib/localizedContent";
-import { projects } from "../lib/projects";
+import { getYouTubePlayLabel, projects } from "../lib/projects";
 
 type FolioBoardMeta = {
   roman: string;
@@ -42,10 +42,10 @@ const BOARD_META: Record<string, FolioBoardMeta> = {
     plateSrc: "/projects/remarque/map-01-week-architecture.webp",
     plateSrcZh: "/projects/remarque/map-01-week-architecture-zh.webp",
     plateMode: "ink",
-    plateLabelEn: "5-Day Architecture & Loop",
+    plateLabelEn: "Five-Day Architecture & Loop",
     plateLabelZh: "五日架构与双轴循环图",
-    telemetryEn: ["5-Day Story Arc", "6,851-Word Script", "280 VO · 9 Fonts"],
-    telemetryZh: ["五日叙事弧线", "6,851 字主线剧本", "280 配音 · 9 字体"],
+    telemetryEn: ["Five-Day Arc", "Full Voiced Script", "Typographic Voices"],
+    telemetryZh: ["五日叙事弧线", "完整配音剧本", "角色专属字体"],
   },
   "still-life": {
     roman: "II",
@@ -223,7 +223,9 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
     loupeRef.current.style.opacity = "0";
   };
 
-  const leadYoutubeId = activeProject.media.find((m) => m.type === "youtube")?.id ?? "hphiglctUCw";
+  const leadYoutube = activeProject.media.find((m) => m.type === "youtube");
+  const leadYoutubeId = leadYoutube?.id ?? "hphiglctUCw";
+  const leadPlayLabel = getYouTubePlayLabel(leadYoutube?.kind, isChinese);
   const plateImage = isChinese && activeMeta.plateSrcZh ? activeMeta.plateSrcZh : activeMeta.plateSrc;
   const telemetry = isChinese ? activeMeta.telemetryZh : activeMeta.telemetryEn;
 
@@ -240,7 +242,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
 
       {/* Mobile / Tablet Compact Binder Strip (< xl) */}
       <div
-        className="relative z-20 mx-auto mt-3 flex w-full max-w-4xl flex-wrap items-center justify-center gap-1.5 xl:hidden"
+        className="no-scrollbar relative z-20 -mx-4 mt-2.5 flex flex-nowrap items-center justify-start gap-1.5 overflow-x-auto px-4 py-1 sm:mx-0 sm:mt-3 sm:w-full sm:max-w-4xl sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:py-0 xl:hidden"
         role="tablist"
         aria-label={text("Select Case Folio", "切换作品卷宗")}
       >
@@ -263,7 +265,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                 clipPath:
                   "polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px)",
               }}
-              className={`group inline-flex cursor-pointer p-[1.5px] transition-colors ${
+              className={`group inline-flex shrink-0 cursor-pointer p-[1.5px] transition-colors ${
                 active
                   ? "bg-gradient-to-b from-[#fff2d4] to-[#cfa363]"
                   : "bg-gradient-to-b from-[#dfb97c]/75 to-[#8f6836]/58 hover:from-[#f6deb0] hover:to-[#b58749]"
@@ -274,7 +276,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                   clipPath:
                     "polygon(6.12px 0, calc(100% - 6.12px) 0, 100% 6.12px, 100% calc(100% - 6.12px), calc(100% - 6.12px) 100%, 6.12px 100%, 0 calc(100% - 6.12px), 0 6.12px)",
                 }}
-                className={`inline-flex items-center px-3.5 py-1.5 font-display text-[13.5px] font-semibold transition-colors ${
+                className={`inline-flex items-center whitespace-nowrap px-3 py-1.5 font-display text-[13px] font-semibold transition-colors sm:px-3.5 sm:text-[13.5px] ${
                   active
                     ? "bg-gradient-to-b from-[#fbf3e2] to-[#e6d6b8] text-parchment-ink"
                     : "bg-gradient-to-b from-[#2e1f15] to-[#1c120d] text-[#e2d4be] group-hover:text-[#fbf3e4]"
@@ -289,7 +291,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
 
       {/* ==================== 2. SPATIALLY LOCKED CASE-DESK STAGE ==================== */}
       <main id="main-content" tabIndex={-1} className="relative my-auto mx-auto w-full max-w-[1380px] py-2 lg:py-2.5 2xl:py-4">
-        {/* Stage Wrapper — aligns backing case-folders strictly within the vellum sheet's vertical span (zero top slivers or corner tangencies) */}
+        {/* Stage Wrapper - aligns backing case-folders strictly within the vellum sheet's vertical span */}
         <div className="relative">
           {/* Asymmetrically Staggered Victorian Bookbinding Backing Folios w/ Stepped Vellum Page-Edges & Airy Gilt Sigils */}
           <div
@@ -298,7 +300,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
               transform: "translate3d(calc(var(--mx) * -12px), calc(var(--my) * -6.5px), 0)",
             }}
           >
-            {/* Left Backing Case-Folder — Dark Havana Morocco Leather + Cream Vellum Fore-Edge */}
+            {/* Left Backing Case-Folder - Dark Havana Morocco Leather + Cream Vellum Fore-Edge */}
             <button
               type="button"
               onClick={() => selectBinder(leftBgProject.slug)}
@@ -309,7 +311,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                 <img
                   src={leftBgMeta.cinemaThumbSrc}
                   alt=""
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover opacity-[0.28] mix-blend-luminosity contrast-115 saturate-50 transition-[scale,opacity] duration-500 group-hover:scale-105 group-hover:opacity-[0.44]"
                 />
@@ -317,7 +319,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
               </div>
               <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 border border-[#e5c489]/48 transition-colors group-hover:border-[#f5dfb2]/75" />
 
-              {/* Dedicated Exposed Outer-Wing Column — guarantees zero tangency with foreground vellum border */}
+              {/* Dedicated Exposed Outer-Wing Column - guarantees zero tangency with foreground vellum border */}
               <div className="relative z-10 flex h-full w-[78px] flex-col justify-between xl:w-[82px] 2xl:w-[116px]">
                 <div>
                   <p className="font-numeral text-[11.5px] font-bold tracking-[0.2em] text-[#e8c78c]">
@@ -347,7 +349,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
               </div>
             </button>
 
-            {/* Right Backing Case-Folder — Deep Venetian Cordovan Morocco + Cream Vellum Fore-Edge */}
+            {/* Right Backing Case-Folder - Deep Venetian Cordovan Morocco + Cream Vellum Fore-Edge */}
             <button
               type="button"
               onClick={() => selectBinder(rightBgProject.slug)}
@@ -358,7 +360,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                 <img
                   src={rightBgMeta.cinemaThumbSrc}
                   alt=""
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover opacity-[0.28] mix-blend-luminosity contrast-115 saturate-50 transition-[scale,opacity] duration-500 group-hover:scale-105 group-hover:opacity-[0.44]"
                 />
@@ -366,7 +368,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
               </div>
               <span aria-hidden="true" className="pointer-events-none absolute inset-2.5 border border-[#e5c489]/48 transition-colors group-hover:border-[#f5dfb2]/75" />
 
-              {/* Dedicated Exposed Outer-Wing Column — guarantees zero tangency with foreground vellum border */}
+              {/* Dedicated Exposed Outer-Wing Column - guarantees zero tangency with foreground vellum border */}
               <div className="relative z-10 ml-auto flex h-full w-[78px] flex-col justify-between xl:w-[82px] 2xl:w-[116px]">
                 <div>
                   <p className="font-numeral text-[11.5px] font-bold tracking-[0.2em] text-[#e8c78c]">
@@ -409,7 +411,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
               className={`atelier-entrance-sheet relative ${folioSwitchCount > 0 ? "animate-folio-arc" : ""}`}
             >
               <BrassPinThreads animKey={activeFolioSlug} />
-              <article className="parchment-sheet relative overflow-hidden border-[5px] border-[#110b07] px-5 pt-7 pb-5 shadow-[0_36px_88px_rgba(0,0,0,0.92),6px_6px_0_-1px_#dfd0b2,8px_8px_0_0_#110b07] sm:px-9 sm:pt-7.5 sm:pb-5.5 2xl:pt-8.5 2xl:pb-7">
+              <article className="parchment-sheet relative overflow-hidden border-[3px] border-[#110b07] px-4 pt-6 pb-4.5 shadow-[0_36px_88px_rgba(0,0,0,0.92),5px_5px_0_-1px_#dfd0b2,7px_7px_0_0_#110b07] sm:border-[5px] sm:px-9 sm:pt-7.5 sm:pb-5.5 sm:shadow-[0_36px_88px_rgba(0,0,0,0.92),6px_6px_0_-1px_#dfd0b2,8px_8px_0_0_#110b07] 2xl:pt-8.5 2xl:pb-7">
             <FolioCorners tone="parchment" />
 
             {isReelActive ? (
@@ -446,10 +448,10 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                       <p className="font-display text-[13px] font-bold tracking-[0.22em] text-parchment-muted uppercase">
                         {text("ATELIER SHOWCASE · MMXXVI", "年度实机集锦 · 2026")}
                       </p>
-                      <h1 className="mt-0.5 font-display text-3xl font-bold tracking-tight text-parchment-ink sm:text-[38px] sm:leading-[1.08]">
+                      <h1 className="mt-0.5 font-display text-[26px] leading-[1.12] font-bold tracking-tight text-parchment-ink sm:text-[38px] sm:leading-[1.08]">
                         {primaryReelTitle}
                       </h1>
-                      <p className="mt-0.5 font-display text-[17px] font-medium italic text-rubric sm:text-[18.5px]">
+                      <p className="mt-1 font-display text-[15.5px] font-medium italic text-rubric sm:mt-0.5 sm:text-[18.5px]">
                         {primaryReelSub}
                       </p>
                     </header>
@@ -457,7 +459,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                     <BrassRule ornate tone="parchment" className="my-2.5 2xl:my-3.5" />
 
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.16fr_0.84fr] lg:items-stretch lg:gap-6 xl:gap-7">
-                      {/* LEFT WING: Primary 2026 Reel Stage + 5 Case-Folio Quick-Open Tickets */}
+                      {/* LEFT WING: Primary 2026 Reel Stage + 6 Case-Folio Quick-Open Tickets */}
                       <div className="flex flex-col justify-between gap-3.5">
                         <div className="relative border border-[#5c3f1e] bg-[#0a0806] p-2 shadow-[0_16px_38px_rgba(0,0,0,0.52)]">
                           <BrassCornerClasps sizeClass="h-7 w-7 sm:h-8 sm:w-8" />
@@ -487,7 +489,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                                   decoding="async"
                                   className="h-full w-full object-cover brightness-[1.05] contrast-[1.02] transition-[transform,filter] duration-500 group-hover:scale-[1.018] group-hover:brightness-[1.09]"
                                 />
-                                <span className="brass-plaque absolute bottom-4 left-4 inline-flex items-center gap-2 px-4 py-2 font-display text-[13.5px] font-bold tracking-[0.12em] uppercase shadow-[0_8px_24px_rgba(0,0,0,0.88)] transition-transform duration-200 group-hover:scale-103 sm:px-5">
+                                <span className="brass-plaque absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-[12px] font-bold tracking-[0.1em] uppercase shadow-[0_8px_24px_rgba(0,0,0,0.88)] transition-transform duration-200 group-hover:scale-103 sm:bottom-4 sm:left-4 sm:gap-2 sm:px-5 sm:py-2 sm:text-[13.5px] sm:tracking-[0.12em]">
                                   <span aria-hidden="true">▶</span>
                                   <span>
                                     {isDesignReel
@@ -511,7 +513,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                                 key={proj.slug}
                                 type="button"
                                 onClick={() => selectBinder(proj.slug)}
-                                className="victorian-ticket victorian-ticket-vellum victorian-ticket-vellum-interactive embossed-ticket cursor-pointer bg-[#fcf7eb] px-2 py-2 text-center font-display text-[12.5px] font-bold tracking-[0.02em] whitespace-nowrap text-parchment-ink transition-colors hover:bg-[#15100c] hover:text-[#f7f0e2] xl:px-2.5 xl:text-[13px] 2xl:text-[13.5px]"
+                                className="victorian-ticket victorian-ticket-vellum victorian-ticket-vellum-interactive embossed-ticket min-w-0 cursor-pointer truncate bg-[#fcf7eb] px-2 py-2 text-center font-display text-[12px] font-bold tracking-[0.02em] text-parchment-ink transition-colors hover:bg-[#15100c] hover:text-[#f7f0e2] sm:text-[12.5px] xl:px-2.5 xl:text-[13px] 2xl:text-[13.5px]"
                               >
                                 {shortLabel}
                               </button>
@@ -562,14 +564,14 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                           <Link
                             to={localizedPath("/gallery")}
                             viewTransition
-                            className="slate-folio group relative flex items-center justify-between gap-3 border border-[#d8b47c]/62 px-4 py-3 text-left shadow-[3px_3px_0_0_#14100c,0_10px_22px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-0.5 hover:border-[#f5dfb2]"
+                            className="slate-folio group relative flex items-center justify-between gap-3 border border-[#d8b47c]/62 px-3.5 py-2.5 text-left shadow-[3px_3px_0_0_#14100c,0_10px_22px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-0.5 hover:border-[#f5dfb2] sm:px-4 sm:py-3"
                           >
                             <div className="min-w-0">
-                              <p className="flex items-center gap-2 font-display text-[15px] font-bold tracking-[0.09em] whitespace-nowrap text-[#f7f0e2] uppercase group-hover:text-white">
+                              <p className="flex items-center gap-2 font-display text-[14px] font-bold tracking-[0.08em] text-[#f7f0e2] uppercase group-hover:text-white sm:text-[15px] sm:tracking-[0.09em] sm:whitespace-nowrap">
                                 <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e8c78c]" />
                                 {text("Gallery · 30 Plates", "作品画廊 · 30 件")}
                               </p>
-                              <p className="mt-0.5 truncate font-display text-[15px] italic text-[#ded1bc]">
+                              <p className="mt-0.5 font-display text-[14px] leading-snug italic text-[#ded1bc] sm:truncate sm:text-[15px]">
                                 {text(
                                   "3D environments, shaders, character rigs & Maya tools",
                                   "实时 3D 场景、程序化材质、绑定与 Maya 工具",
@@ -584,14 +586,14 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                           <Link
                             to={localizedPath("/about")}
                             viewTransition
-                            className="slate-folio group relative flex items-center justify-between gap-3 border border-[#d8b47c]/62 px-4 py-3 text-left shadow-[3px_3px_0_0_#14100c,0_10px_22px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-0.5 hover:border-[#f5dfb2]"
+                            className="slate-folio group relative flex items-center justify-between gap-3 border border-[#d8b47c]/62 px-3.5 py-2.5 text-left shadow-[3px_3px_0_0_#14100c,0_10px_22px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-0.5 hover:border-[#f5dfb2] sm:px-4 sm:py-3"
                           >
                             <div className="min-w-0">
-                              <p className="flex items-center gap-2 font-display text-[15px] font-bold tracking-[0.09em] whitespace-nowrap text-[#f7f0e2] uppercase group-hover:text-white">
+                              <p className="flex items-center gap-2 font-display text-[14px] font-bold tracking-[0.08em] text-[#f7f0e2] uppercase group-hover:text-white sm:text-[15px] sm:tracking-[0.09em] sm:whitespace-nowrap">
                                 <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#e8c78c]" />
                                 {text("About, Dossier & Dispatch", "个人档案、履历与联络信函")}
                               </p>
-                              <p className="mt-0.5 truncate font-display text-[15px] italic text-[#ded1bc]">
+                              <p className="mt-0.5 font-display text-[14px] leading-snug italic text-[#ded1bc] sm:truncate sm:text-[15px]">
                                 {text(
                                   "USC SCA & Gnomon credentials, direct email & CV",
                                   "南加大与 Gnomon 学术背景、直达信箱与简历",
@@ -611,15 +613,15 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
             ) : (
               /* ==================== I–V · LOCKED TWO-WING VICTORIAN CASE DIPTYCH ==================== */
               <div className="relative z-10">
-                {/* Unified Garamond Case Header — zero inline font collision */}
+                {/* Unified Garamond Case Header - zero inline font collision */}
                 <header className="text-center">
                   <p className="font-display text-[13px] font-bold tracking-[0.22em] text-parchment-muted uppercase">
                     {text("CASE FOLIO", "作品拆解卷")} {activeMeta.roman} · {activeProject.year}
                   </p>
-                  <h1 className="mt-0.5 font-display text-3xl font-bold tracking-tight text-parchment-ink sm:text-[38px] sm:leading-[1.08]">
+                  <h1 className="mt-0.5 font-display text-[28px] leading-[1.12] font-bold tracking-tight text-parchment-ink sm:text-[38px] sm:leading-[1.08]">
                     {activeProject.title}
                   </h1>
-                  <p className="mt-0.5 font-display text-[17px] font-medium italic text-rubric sm:text-[18.5px]">
+                  <p className="mt-1 font-display text-[15.5px] font-medium italic text-rubric sm:mt-0.5 sm:text-[18.5px]">
                     {isChinese ? activeMeta.subtitleZh : activeMeta.subtitleEn} · {activeProject.role}
                   </p>
                 </header>
@@ -648,7 +650,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                             type="button"
                             onClick={() => setPlayingVideo(true)}
                             className="group relative block h-full w-full cursor-pointer text-left"
-                            aria-label={`${text("Play walkthrough", "播放实机演示")}: ${activeProject.title}`}
+                            aria-label={`${leadPlayLabel}: ${activeProject.title}`}
                           >
                             <img
                               src={activeMeta.cinemaThumbSrc}
@@ -661,9 +663,9 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                             />
                             <span className="absolute inset-0 bg-gradient-to-t from-black/62 via-transparent to-black/18 transition-opacity group-hover:opacity-78" />
 
-                            <span className="brass-plaque absolute bottom-4 left-4 inline-flex items-center gap-2 px-4 py-2 font-display text-[13.5px] font-bold tracking-[0.12em] uppercase transition-transform duration-200 group-hover:scale-103 sm:px-4.5">
+                            <span className="brass-plaque absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-[12px] font-bold tracking-[0.1em] uppercase transition-transform duration-200 group-hover:scale-103 sm:bottom-4 sm:left-4 sm:gap-2 sm:px-4.5 sm:py-2 sm:text-[13.5px] sm:tracking-[0.12em]">
                               <span aria-hidden="true">▶</span>
-                              <span>{text("Play Walkthrough", "播放实机演示")}</span>
+                              <span>{leadPlayLabel}</span>
                             </span>
                           </button>
                         )}
@@ -678,7 +680,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                           className="flex items-center justify-center gap-1.5 px-2 py-1 text-center sm:py-0.5"
                         >
                           <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-rubric" />
-                          <span className="whitespace-nowrap font-display text-[13px] font-bold tracking-[0.02em] text-parchment-ink xl:text-[13.5px]">
+                          <span className="font-display text-[13px] font-bold tracking-[0.02em] text-parchment-ink sm:whitespace-nowrap xl:text-[13.5px]">
                             {spec}
                           </span>
                         </div>
@@ -761,13 +763,14 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                           {isChinese ? activeMeta.plateLabelZh : activeMeta.plateLabelEn}
                         </span>
                         <span className="shrink-0 font-numeral text-[12px] font-bold tracking-[0.11em] text-rubric uppercase">
-                          {text("Loupe / Inspect →", "放大镜 / 拆解 →")}
+                          <span className="hidden lg:inline">{text("Loupe / Inspect →", "放大镜 / 拆解 →")}</span>
+                          <span className="lg:hidden">{text("Inspect →", "查看拆解 →")}</span>
                         </span>
                       </div>
                     </Link>
 
                     {/* Sharp High-Contrast Architectural CTAs (exact-height single-row pair) */}
-                    <div className="flex flex-wrap items-center gap-2 pt-0.5 sm:flex-nowrap xl:gap-2.5">
+                    <div className="flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center xl:gap-2.5">
                       <Link
                         to={localizedPath(`/projects/${activeProject.slug}`)}
                         viewTransition
@@ -813,7 +816,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
         <span className="font-numeral text-[12.5px] font-semibold tracking-[0.18em] text-warm uppercase">
           {text("CASE INDEX", "卷宗索引")} {isReelActive ? "00" : activeMeta.roman} / VI
         </span>
-        <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-rubric" />
+        <span aria-hidden="true" className="hidden h-1.5 w-1.5 rotate-45 bg-rubric sm:inline-block" />
         <span className="hidden font-display italic sm:inline">
           {text("Switch folios with ← / → or side tabs", "使用 ← / → 或侧边书签切换卷宗")}
         </span>

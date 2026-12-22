@@ -27,6 +27,7 @@ export function LamplightDustCanvas({ active = true }: { active?: boolean }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -221,9 +222,13 @@ export function AtelierIntroCurtain({
       criticalImages.push(
         "/reels/game-design-reel-2026.webp",
         "/reels/environment-props-reel-2026.jpg",
-        "/projects/remarque/hero-poster.webp",
-        "/projects/still-life/hero-poster.webp",
       );
+      if (window.innerWidth >= 1024) {
+        criticalImages.push(
+          "/projects/remarque/hero-poster.webp",
+          "/projects/still-life/hero-poster.webp",
+        );
+      }
     } else if (cleanPath === "/about") {
       criticalImages.push("/about/lefi-shan-portrait.webp");
     }

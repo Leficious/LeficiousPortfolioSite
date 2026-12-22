@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLanguage, type Language } from "../lib/language";
+import { localizeProject } from "../lib/localizedContent";
 import { projects } from "../lib/projects";
 import { AstrolabeCrest } from "./AtelierChrome";
 import { B04ColophonSeal, LeficiousWordmark } from "./BrandMark";
@@ -22,18 +23,22 @@ type SiteNavProps = {
 
 export function SiteNav({ activeFolioSlug, onSelectFolioSlug, detentStep = 0 }: SiteNavProps) {
   const { pathname } = useLocation();
-  const { language, setLanguage, text, localizedPath } = useLanguage();
+  const { language, isChinese, setLanguage, text, localizedPath } = useLanguage();
 
   const cleanPath = pathname.replace(/^\/zh(?=\/|$)/, "") || "/";
   const isHome = cleanPath === "/";
 
+  const isGallery = cleanPath.startsWith("/gallery");
+
   const resumeHref =
     language === "zh"
       ? "/resume/Kevin_Shan_CN_Game_Resume.pdf"
-      : "/resume/Leficious_Technical_Game_Designer_Resume.pdf";
+      : isGallery
+        ? "/resume/Leficious_3D_Environment_Artist_Resume.pdf"
+        : "/resume/Leficious_Technical_Game_Designer_Resume.pdf";
 
-  const folioItems = FOLIO_SLUGS.map(
-    (slug) => projects.find((p) => p.slug === slug) ?? projects[0],
+  const folioItems = FOLIO_SLUGS.map((slug) =>
+    localizeProject(projects.find((p) => p.slug === slug) ?? projects[0], isChinese),
   );
 
   const renderCoinMedallion = (label: string, active: boolean, isReel = false) => (
@@ -57,7 +62,7 @@ export function SiteNav({ activeFolioSlug, onSelectFolioSlug, detentStep = 0 }: 
     <>
       <a
         href="#main-content"
-        className="fixed left-28 top-4 z-[200] -translate-y-24 border border-[#7a582e] bg-parchment px-4 py-2 text-sm font-semibold text-parchment-ink transition-transform focus:translate-y-0"
+        className="fixed left-4 top-4 z-[200] -translate-y-24 border border-[#7a582e] bg-parchment px-4 py-2 text-sm font-semibold text-parchment-ink transition-transform focus:translate-y-0 lg:left-28"
       >
         {text("Skip to content", "跳至主要内容")}
       </a>
@@ -75,7 +80,7 @@ export function SiteNav({ activeFolioSlug, onSelectFolioSlug, detentStep = 0 }: 
           onClick={() => {
             if (isHome && onSelectFolioSlug) onSelectFolioSlug("reel");
           }}
-          aria-label="Leficious: Home and Reel"
+          aria-label={text("Leficious: Home and Reel", "Leficious：首页与集锦")}
           className="group flex flex-col items-center gap-2.5 pt-0.5"
         >
           <AstrolabeCrest
@@ -176,7 +181,7 @@ export function SiteNav({ activeFolioSlug, onSelectFolioSlug, detentStep = 0 }: 
           </div>
         </nav>
 
-        {/* Foot: Centered 44px Vertical Language Toggle & Compact CV Plaque (22px clear margin on both sides — zero tangents) */}
+        {/* Foot: Centered 44px Vertical Language Toggle & Compact CV Plaque (22px clear margin on both sides) */}
         <div className="flex w-full flex-col items-center gap-3">
           <div
             role="group"
@@ -230,58 +235,126 @@ export function SiteNav({ activeFolioSlug, onSelectFolioSlug, detentStep = 0 }: 
       </aside>
 
       {/* Mobile / Tablet Compact Top Bar (< lg) */}
-      <header className="site-header sticky top-0 z-50 border-b border-warm/45 bg-spine/95 backdrop-blur-md lg:hidden">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+      <header className="site-header isolate sticky top-0 z-[80] border-b border-warm/45 bg-[#060504]/[0.98] pt-[env(safe-area-inset-top)] shadow-[0_6px_22px_rgba(0,0,0,0.8)] [transform:translateZ(0)] lg:hidden">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2.5 px-3.5 py-2 sm:px-6 sm:py-2.5">
           <Link
             to={localizedPath("/")}
             viewTransition
-            aria-label="Leficious: Home"
-            className="group inline-flex items-center gap-2.5"
+            onClick={() => {
+              if (isHome && onSelectFolioSlug) onSelectFolioSlug("reel");
+            }}
+            aria-label={text("Leficious: Home", "Leficious：首页")}
+            className="group inline-flex min-w-0 shrink-0 items-center gap-2"
           >
-            <AstrolabeCrest compact interactive detentStep={detentStep} className="h-8.5 w-8.5" />
+            <AstrolabeCrest compact interactive detentStep={detentStep} className="h-7.5 w-7.5 sm:h-8.5 sm:w-8.5" />
             <LeficiousWordmark
-              className="h-[19px] w-auto translate-y-[1px]"
+              className="h-[16.5px] w-auto translate-y-[1px] sm:h-[19px]"
               color="#ebd09e"
               triggerKey={cleanPath}
               ariaLabel={null}
             />
           </Link>
 
-          <div className="flex items-center gap-4 text-[15px] font-display">
+          <nav
+            aria-label={text("Primary navigation", "主导航")}
+            className="hidden items-center gap-5 font-display text-[15.5px] sm:flex"
+          >
             <NavLink
               to={localizedPath("/")}
               end
               viewTransition
-              className={({ isActive }) => (isActive ? "font-bold text-[#fbf3e4]" : "font-bold text-muted-foreground")}
+              className={({ isActive }) =>
+                isActive ? "font-bold text-[#fbf3e4]" : "font-bold text-muted-foreground transition-colors hover:text-[#ebd09e]"
+              }
             >
               {text("Atelier", "案台")}
             </NavLink>
             <NavLink
               to={localizedPath("/gallery")}
               viewTransition
-              className={({ isActive }) => (isActive ? "font-bold text-[#fbf3e4]" : "font-bold text-muted-foreground")}
+              className={({ isActive }) =>
+                isActive ? "font-bold text-[#fbf3e4]" : "font-bold text-muted-foreground transition-colors hover:text-[#ebd09e]"
+              }
             >
               {text("Gallery", "画廊")}
             </NavLink>
             <NavLink
               to={localizedPath("/about")}
               viewTransition
-              className={({ isActive }) => (isActive ? "font-bold text-[#fbf3e4]" : "font-bold text-muted-foreground")}
+              className={({ isActive }) =>
+                isActive ? "font-bold text-[#fbf3e4]" : "font-bold text-muted-foreground transition-colors hover:text-[#ebd09e]"
+              }
             >
               {text("About", "档案")}
             </NavLink>
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2 font-display">
             <button
               type="button"
               onClick={() => setLanguage(language === "en" ? "zh" : "en")}
-              className="border border-warm/45 px-2 py-0.5 text-[13px] font-semibold text-[#e5c287]"
+              aria-label={text("Switch to Chinese", "切换至英文")}
+              className="inline-flex min-h-[34px] min-w-[42px] cursor-pointer items-center justify-center border border-warm/45 px-2.5 py-1 text-[13px] font-semibold text-[#e5c287] transition-colors active:bg-warm/15"
             >
               {language === "en" ? "中文" : "EN"}
             </button>
-            <a href={resumeHref} download className="brass-plaque px-2.5 py-1 text-[13px] font-bold">
-              {text("CV", "简历")} ↓
+            <a
+              href={resumeHref}
+              download
+              className="brass-plaque inline-flex min-h-[34px] items-center justify-center gap-1 px-3 py-1 text-[13px] font-bold tracking-[0.06em] uppercase"
+            >
+              <span>{text("CV", "简历")}</span>
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
+
+        {/* Dedicated 3-column mobile route bar (< sm) so nav never wraps awkwardly */}
+        <nav
+          aria-label={text("Primary navigation", "主导航")}
+          className="grid grid-cols-3 border-t border-warm/22 bg-[#090705]/95 font-display text-[14.5px] sm:hidden"
+        >
+          <NavLink
+            to={localizedPath("/")}
+            end
+            viewTransition
+            className={({ isActive }) =>
+              `flex min-h-[40px] items-center justify-center border-b-2 transition-colors ${
+                isActive
+                  ? "border-[#e5c489] bg-[#16100b] font-bold text-[#fbf3e4]"
+                  : "border-transparent font-semibold text-muted-foreground active:text-[#fbf3e4]"
+              }`
+            }
+          >
+            {text("Atelier", "案台")}
+          </NavLink>
+          <NavLink
+            to={localizedPath("/gallery")}
+            viewTransition
+            className={({ isActive }) =>
+              `flex min-h-[40px] items-center justify-center border-x border-warm/15 border-b-2 transition-colors ${
+                isActive
+                  ? "border-b-[#e5c489] bg-[#16100b] font-bold text-[#fbf3e4]"
+                  : "border-b-transparent font-semibold text-muted-foreground active:text-[#fbf3e4]"
+              }`
+            }
+          >
+            {text("Gallery", "画廊")}
+          </NavLink>
+          <NavLink
+            to={localizedPath("/about")}
+            viewTransition
+            className={({ isActive }) =>
+              `flex min-h-[40px] items-center justify-center border-b-2 transition-colors ${
+                isActive
+                  ? "border-[#e5c489] bg-[#16100b] font-bold text-[#fbf3e4]"
+                  : "border-transparent font-semibold text-muted-foreground active:text-[#fbf3e4]"
+              }`
+            }
+          >
+            {text("About", "档案")}
+          </NavLink>
+        </nav>
       </header>
     </>
   );

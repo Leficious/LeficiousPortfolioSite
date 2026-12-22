@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { MediaItem } from "../lib/projects";
+import { getYouTubePlayLabel, type MediaItem } from "../lib/projects";
 import { useLanguage } from "../lib/language";
 import { BrassCornerClasps } from "./AtelierChrome";
 import { FormattedText } from "./FormattedText";
@@ -84,7 +84,7 @@ function ExpandableImage({ item }: { item: Extract<MediaItem, { type: "image" }>
           decoding="async"
           className={`${item.naturalAspect ? "" : "aspect-video "}h-auto w-full bg-[#0b0806] object-contain transition-transform duration-300 group-hover:scale-[1.008]`}
         />
-        <span className="absolute bottom-3 right-3 flex items-center gap-1.5 border border-warm/45 bg-[#120d0a]/92 px-2.5 py-1.5 font-numeral text-[12.5px] font-semibold tracking-wider text-[#f2e5cb] uppercase opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="absolute bottom-2 right-2 flex items-center gap-1.5 border border-warm/45 bg-[#120d0a]/92 px-2 py-1 font-numeral text-[11px] font-semibold tracking-wider text-[#f2e5cb] uppercase opacity-90 backdrop-blur-sm transition-opacity duration-150 sm:bottom-3 sm:right-3 sm:px-2.5 sm:py-1.5 sm:text-[12.5px] lg:opacity-0 lg:group-hover:opacity-100 group-focus-visible:opacity-100">
           <ExpandIcon />
           {text("Inspect Plate", "放大检视")}
         </span>
@@ -93,7 +93,7 @@ function ExpandableImage({ item }: { item: Extract<MediaItem, { type: "image" }>
       {expanded &&
         createPortal(
           <div
-            className="fixed inset-0 z-[220] flex cursor-zoom-out items-center justify-center bg-[#080605]/94 p-4 backdrop-blur-md sm:p-8"
+            className="fixed inset-0 z-[220] flex cursor-zoom-out items-center justify-center bg-[#080605]/94 p-3 backdrop-blur-md sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={`${text("Expanded plate", "放大图版")}: ${item.alt}`}
@@ -109,7 +109,7 @@ function ExpandableImage({ item }: { item: Extract<MediaItem, { type: "image" }>
                 ref={closeRef}
                 type="button"
                 onClick={() => setExpanded(false)}
-                className="brass-plaque self-end inline-flex cursor-pointer items-center gap-2 px-3.5 py-1.5 font-display text-[13.5px] font-bold tracking-[0.1em] uppercase"
+                className="brass-plaque self-end inline-flex min-h-[38px] cursor-pointer items-center gap-2 px-3.5 py-1.5 font-display text-[13px] font-bold tracking-[0.1em] uppercase sm:text-[13.5px]"
                 aria-label={text("Close expanded image", "关闭大图")}
               >
                 {text("Close Plate", "关闭图版")} <ExpandIcon close />
@@ -117,7 +117,7 @@ function ExpandableImage({ item }: { item: Extract<MediaItem, { type: "image" }>
               <img
                 src={item.src}
                 alt={item.alt}
-                className="max-h-[calc(100vh-8rem)] max-w-full border-2 border-warm/45 bg-[#090706] object-contain shadow-2xl"
+                className="max-h-[calc(100dvh-7.5rem)] max-w-full border-2 border-warm/45 bg-[#090706] object-contain shadow-2xl"
               />
               {item.caption && (
                 <p className="max-w-4xl text-center font-display text-[16px] italic text-[#ddd0ba]">
@@ -132,7 +132,17 @@ function ExpandableImage({ item }: { item: Extract<MediaItem, { type: "image" }>
   );
 }
 
-function YouTubeEmbed({ id, title, thumbnailSrc }: { id: string; title: string; thumbnailSrc?: string }) {
+function YouTubeEmbed({
+  id,
+  title,
+  thumbnailSrc,
+  playLabel,
+}: {
+  id: string;
+  title: string;
+  thumbnailSrc?: string;
+  playLabel: string;
+}) {
   const { text } = useLanguage();
   const [active, setActive] = useState(false);
   const [thumbnail, setThumbnail] = useState(thumbnailSrc ?? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
@@ -168,11 +178,11 @@ function YouTubeEmbed({ id, title, thumbnailSrc }: { id: string; title: string; 
       />
       <span aria-hidden="true" className="absolute inset-0 bg-black/22 transition-colors duration-300 group-hover:bg-black/8" />
       <span className="absolute inset-0 grid place-items-center">
-        <span className="brass-plaque inline-flex items-center gap-2.5 px-5 py-2.5 font-display text-[13.5px] font-bold tracking-[0.12em] whitespace-nowrap uppercase shadow-[0_10px_28px_rgba(0,0,0,0.88)] transition-transform duration-200 group-hover:scale-[1.03]">
+        <span className="brass-plaque inline-flex items-center gap-2 px-3.5 py-2 font-display text-[12.5px] font-bold tracking-[0.1em] whitespace-nowrap uppercase shadow-[0_10px_28px_rgba(0,0,0,0.88)] transition-transform duration-200 group-hover:scale-[1.03] sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[13.5px] sm:tracking-[0.12em]">
           <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 fill-current">
             <path d="M8.25 5.1v13.8L19 12 8.25 5.1Z" />
           </svg>
-          <span>{text("Play Clip", "播放片段")}</span>
+          <span>{playLabel}</span>
         </span>
       </span>
     </button>
@@ -180,6 +190,7 @@ function YouTubeEmbed({ id, title, thumbnailSrc }: { id: string; title: string; 
 }
 
 export function Media({ item }: { item: MediaItem }) {
+  const { isChinese } = useLanguage();
   return (
     <figure className="space-y-2.5">
       <div className="slate-folio relative overflow-hidden border border-[#d4ae73]/45 p-2 shadow-[0_18px_42px_rgba(0,0,0,0.72)]">
@@ -191,7 +202,13 @@ export function Media({ item }: { item: MediaItem }) {
           )}
           {item.type === "youtube" && (
             <div className="relative aspect-video w-full overflow-hidden">
-              <YouTubeEmbed id={item.id} title={item.caption ?? "Project video"} thumbnailSrc={item.thumbnailSrc} />
+              <YouTubeEmbed
+                key={item.id}
+                id={item.id}
+                title={item.caption ?? "Project video"}
+                thumbnailSrc={item.thumbnailSrc}
+                playLabel={getYouTubePlayLabel(item.kind, isChinese)}
+              />
             </div>
           )}
         </div>

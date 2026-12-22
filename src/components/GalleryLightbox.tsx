@@ -87,7 +87,7 @@ export function GalleryLightbox({
     >
       <div
         ref={dialogRef}
-        className="parchment-sheet animate-folio-arc relative flex max-h-[95vh] w-full max-w-[1440px] flex-col overflow-hidden border-[5px] border-[#110b07] px-4 py-4 shadow-[0_36px_88px_rgba(0,0,0,0.92),6px_6px_0_-1px_#dfd0b2,8px_8px_0_0_#110b07] sm:px-7 sm:py-6"
+        className="parchment-sheet animate-folio-arc relative flex max-h-[94dvh] w-full max-w-[1440px] flex-col overflow-hidden border-[3px] border-[#110b07] px-3 py-3 shadow-[0_36px_88px_rgba(0,0,0,0.92),5px_5px_0_-1px_#dfd0b2,7px_7px_0_0_#110b07] sm:border-[5px] sm:px-7 sm:py-6 sm:shadow-[0_36px_88px_rgba(0,0,0,0.92),6px_6px_0_-1px_#dfd0b2,8px_8px_0_0_#110b07]"
         onClick={(event) => event.stopPropagation()}
       >
         <FolioCorners tone="parchment" inset="inset-2 sm:inset-3" />
@@ -109,18 +109,18 @@ export function GalleryLightbox({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="brass-plaque shrink-0 cursor-pointer px-4 py-1.5 font-display text-[13px] font-bold tracking-[0.1em] uppercase transition-transform active:scale-95"
+            className="brass-plaque shrink-0 cursor-pointer px-3 py-1.5 font-display text-[12px] font-bold tracking-[0.09em] uppercase transition-transform active:scale-95 sm:px-4 sm:text-[13px] sm:tracking-[0.1em]"
           >
             <span aria-hidden="true" className="mr-1.5">×</span>
             {text("Back to Gallery", "返回画廊")}
           </button>
         </header>
 
-        <div className="relative z-10 mt-4 flex min-h-0 flex-1 flex-col overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-6 lg:overflow-hidden">
-          <div className="flex min-h-0 flex-col justify-between gap-3">
+        <div className="relative z-10 mt-3.5 flex min-h-0 flex-1 flex-col overflow-y-auto lg:mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-6 lg:overflow-hidden">
+          <div className="flex shrink-0 flex-col justify-between gap-3 lg:min-h-0 lg:shrink">
             <section
-              className="relative flex min-h-[42vh] flex-1 touch-pan-y items-center justify-center overflow-hidden border-2 border-[#6e4e27] bg-[#0b0806] p-3 shadow-[inset_0_0_32px_rgba(0,0,0,0.85)] lg:min-h-0"
-              aria-label={`${entry.title} media`}
+              className="relative flex min-h-[28dvh] touch-pan-y items-center justify-center overflow-hidden border-2 border-[#6e4e27] bg-[#0b0806] p-2 shadow-[inset_0_0_32px_rgba(0,0,0,0.85)] sm:min-h-[38dvh] sm:p-3 lg:min-h-0 lg:flex-1"
+              aria-label={text(`${entry.title} media`, `${entry.title} 媒体预览`)}
               onPointerDown={(event) => {
                 pointerStart.current = event.clientX;
               }}
@@ -138,13 +138,13 @@ export function GalleryLightbox({
                   key={`${entry.id}-img-${slide}`}
                   src={media.src}
                   alt={media.alt}
-                  className="animate-pass-settle max-h-[54vh] w-full max-w-full object-contain lg:h-full lg:max-h-full"
+                  className="animate-pass-settle max-h-[46dvh] w-full max-w-full object-contain sm:max-h-[54dvh] lg:h-full lg:max-h-full"
                   decoding="async"
                 />
               ) : (
                 <div
                   key={`${entry.id}-vid-${slide}`}
-                  className="animate-pass-settle aspect-video max-h-[52vh] w-full max-w-[min(100%,calc(52vh*16/9))] overflow-hidden border border-warm/35 bg-black lg:h-full lg:max-h-full lg:w-auto lg:max-w-full"
+                  className="animate-pass-settle aspect-video max-h-[44dvh] w-full max-w-[min(100%,calc(44dvh*16/9))] overflow-hidden border border-warm/35 bg-black sm:max-h-[52dvh] sm:max-w-[min(100%,calc(52dvh*16/9))] lg:h-full lg:max-h-full lg:w-auto lg:max-w-full"
                 >
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${getYouTubeId(media.url)}`}
@@ -162,7 +162,7 @@ export function GalleryLightbox({
                     type="button"
                     onClick={() => go(-1)}
                     aria-label={text("Previous pass", "上一张分解图")}
-                    className="absolute left-3 top-1/2 z-20 -translate-y-1/2 cursor-pointer border border-[#c6a06a]/55 bg-[#120d0a]/92 px-3 py-2 font-numeral text-sm text-[#f2e5cb] shadow-lg backdrop-blur-xs transition-colors hover:border-[#c6a06a] hover:bg-[#b8925d] hover:text-[#150e08]"
+                    className="absolute left-2 top-1/2 z-20 flex min-h-[40px] min-w-[40px] -translate-y-1/2 cursor-pointer items-center justify-center border border-[#c6a06a]/55 bg-[#120d0a]/92 font-numeral text-lg text-[#f2e5cb] shadow-lg backdrop-blur-xs transition-colors hover:border-[#c6a06a] hover:bg-[#b8925d] hover:text-[#150e08] sm:left-3"
                   >
                     ‹
                   </button>
@@ -170,7 +170,7 @@ export function GalleryLightbox({
                     type="button"
                     onClick={() => go(1)}
                     aria-label={text("Next pass", "下一张分解图")}
-                    className="absolute right-3 top-1/2 z-20 -translate-y-1/2 cursor-pointer border border-[#c6a06a]/55 bg-[#120d0a]/92 px-3 py-2 font-numeral text-sm text-[#f2e5cb] shadow-lg backdrop-blur-xs transition-colors hover:border-[#c6a06a] hover:bg-[#b8925d] hover:text-[#150e08]"
+                    className="absolute right-2 top-1/2 z-20 flex min-h-[40px] min-w-[40px] -translate-y-1/2 cursor-pointer items-center justify-center border border-[#c6a06a]/55 bg-[#120d0a]/92 font-numeral text-lg text-[#f2e5cb] shadow-lg backdrop-blur-xs transition-colors hover:border-[#c6a06a] hover:bg-[#b8925d] hover:text-[#150e08] sm:right-3"
                   >
                     ›
                   </button>
@@ -203,7 +203,7 @@ export function GalleryLightbox({
                           <img src={item.src} alt="" className="h-full w-full object-cover" loading="lazy" />
                         ) : (
                           <span className="flex h-full items-center justify-center font-numeral text-[11px] tracking-widest text-[#d8b47c]">
-                            ▶ REEL
+                            {text("▶ VIDEO", "▶ 视频")}
                           </span>
                         )}
                         <span

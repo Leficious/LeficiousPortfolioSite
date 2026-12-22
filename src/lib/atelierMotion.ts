@@ -137,6 +137,7 @@ export function useInViewOnce<T extends HTMLElement = HTMLDivElement>(rootMargin
  * Pointer-tracked subtle 3D tilt & metallic brass foil glint handler for tactile cards.
  */
 export function handleTactileCardMove(event: PointerEvent<HTMLElement>, maxDeg = 3.5) {
+  if (event.pointerType !== "mouse") return;
   const el = event.currentTarget;
   const rect = el.getBoundingClientRect();
   const px = (event.clientX - rect.left) / Math.max(rect.width, 1);
