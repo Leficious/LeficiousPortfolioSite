@@ -344,8 +344,9 @@ export const projects: Project[] = [
     coverWidth: 1920,
     coverHeight: 1080,
     scope:
-      "Solo Unity 6 project for USC Professor Peter Brinson's course around [Situated Player Role 4: The Dreamer, World as Enigma](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma) (game/level design, Maya companion model & rig, AI-assisted C# prototyping).",
+      "Solo Unity 6 project (#2 in Mechanics out of 513 entries, thatgamejam #02) built for USC Professor Peter Brinson's course around [Situated Player Role 4: The Dreamer, World as Enigma](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma) (game/level design, Maya companion model & rig, AI-assisted C# prototyping).",
     outcomes: [
+      "Placed #2 in Mechanics out of 513 entries in thatgamecompany's thatgamejam #02 as a solo Unity 6 build.",
       "Built a five-room facility centered on a zero-slack, four-stage multi-floor archive (Room 2) where every tier commits the entire unlocked weight pool across lifts, bridges, focus stands, and gates.",
       "Modeled and rigged a Desk Lamp companion in Maya with a five-state reactive behavior flow (flee, shiver, petting recovery, hopping follow, hazard halt) guided by color-coded floor conduits.",
     ],
@@ -369,6 +370,10 @@ export const projects: Project[] = [
       },
     ],
     references: [
+      {
+        url: "https://itch.io/jam/thatgamejam02/results",
+        label: "thatgamejam #02 Results (#2 in Mechanics / 513 entries)",
+      },
       {
         url: "https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma",
         label: "Peter Brinson: The Dreamer, World as Enigma",

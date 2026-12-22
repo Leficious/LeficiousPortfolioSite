@@ -59,8 +59,8 @@ const BOARD_META: Record<string, FolioBoardMeta> = {
     plateMode: "ink",
     plateLabelEn: "1F–3F Archive Floorplan",
     plateLabelZh: "1F–3F 展馆动线图",
-    telemetryEn: ["Weight & Escort Puzzles", "5 Rooms", "0 Dialogue · 0 HUD"],
-    telemetryZh: ["配重与护送解谜", "5 座展厅关卡", "零对白 · 零 UI"],
+    telemetryEn: ["#2/513 Mechanics (thatgamejam #02)", "Weight & Escort Puzzles", "0 Dialogue · 0 HUD"],
+    telemetryZh: ["thatgamejam #02 机制 #2/513", "配重与护送解谜", "零对白 · 零 UI"],
   },
   "an-echo-has-no-shape": {
     roman: "III",
@@ -224,7 +224,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
   };
 
   const leadYoutube = activeProject.media.find((m) => m.type === "youtube");
-  const leadYoutubeId = leadYoutube?.id ?? "hphiglctUCw";
+  const leadYoutubeId = leadYoutube?.id ?? "nz_7lEfaICA";
   const leadPlayLabel = getYouTubePlayLabel(leadYoutube?.kind, isChinese);
   const plateImage = isChinese && activeMeta.plateSrcZh ? activeMeta.plateSrcZh : activeMeta.plateSrc;
   const telemetry = isChinese ? activeMeta.telemetryZh : activeMeta.telemetryEn;
@@ -418,7 +418,7 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
               /* ==================== 00 · LANDING TWO-WING MASTER REEL & ATELIER DIRECTORY ==================== */
               (() => {
                 const isDesignReel = activeReelKind === "design";
-                const primaryReelId = isDesignReel ? "hphiglctUCw" : "t5MchABcd3c";
+                const primaryReelId = isDesignReel ? "nz_7lEfaICA" : "t5MchABcd3c";
                 const primaryReelThumb = isDesignReel
                   ? "/reels/game-design-reel-2026.webp"
                   : "/reels/environment-props-reel-2026.jpg";
@@ -427,8 +427,8 @@ export function HomePage({ activeFolioSlug, onSelectFolioSlug }: HomePageProps) 
                   : text("3D Environment & Props Reel", "3D 环境与道具作品集锦");
                 const primaryReelSub = isDesignReel
                   ? text(
-                      "Playable puzzle games, action combat prototypes & level design · 2026",
-                      "空间解谜、动作战斗原型与关卡设计 · 2026",
+                      "Narrative-driven systems, spatial puzzles, sightless level design & UE5 combat 3C · 2026",
+                      "叙事交互系统、空间解谜、无视觉关卡设计与 UE5 战斗 3C · 2026",
                     )
                   : text(
                       "Realtime 3D environments, shaders, stylized foliage & Maya tools · 2026",

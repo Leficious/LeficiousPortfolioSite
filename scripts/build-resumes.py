@@ -238,7 +238,7 @@ def technical_resume():
     story = header(
         "GAME, LEVEL & TECHNICAL DESIGNER  (SYSTEMS · LEVEL · COMBAT 3C)",
         "https://leficious.com/",
-        "https://youtu.be/hphiglctUCw",
+        "https://youtu.be/nz_7lEfaICA",
         compact=True,
     )
     story += [
@@ -263,12 +263,12 @@ def technical_resume():
                 "Full Script",
                 "https://leficious.com/projects/remarque/Remarque_Master_Dialogue_Script.pdf",
             ),
-            "4-person Unity 6 team (USC SCA)  |  Lead Game Designer & Writer, VO/Audio Direction, Character Design (Lumi)",
+            "4-person Unity 6 team (USC SCA)  |  Lead Game Designer (Systems, Narrative & Audio), Sole Writer, Character Design (Lumi)",
             "2026",
             [
-                "Co-led the concept pivot into a 5-day narrative tattooing game and designed its asymmetric core loop pairing explicit Precision% against diegetic guest Comfort, backed by a multiplicative star-rating model and decoupled 3x3 review matrix.",
-                "Authored the complete dialogue script, bookend letters, and character-coded typography (including Lumi's live persona font swap), designed Lumi, and directed full-cast voice recording and loudness mastering across VO, music, and foley.",
-                "Translated informal playtests and formal USC SCI 301 usability lab observations into a full-screen arm overlay, release-gated untimed choices, peripheral comfort cues, and a scope cut from 5 guests to 4 to protect single-sitting pacing.",
+                "Owned overall game design and 5-day String-of-Pearls pacing for a narrative tattooing game, designing its asymmetric Precision% vs. diegetic Comfort core loop, multiplicative star-rating model, and decoupled 3x3 review matrix.",
+                "Authored the full script, letters, and character-coded typography, designed Lumi and per-guest mechanical twists (tender-skin speed zones, Day 4 fatigue rupture, Day 5 freehand finale), and directed full-cast VO and audio mastering.",
+                "Directed playtest iteration across classroom runs and formal USC SCI 301 usability lab sessions, driving the shift to a full-screen arm overlay, release-gated untimed choices, peripheral comfort cues, and a scope cut from 5 guests to 4.",
             ],
             compact=True,
             width=w,
@@ -285,7 +285,7 @@ def technical_resume():
             + link("GDD", "https://leficious.com/projects/still-life/Still_Life_GDD.pdf")
             + "  |  "
             + link("1-Page Pitch", "https://leficious.com/projects/still-life/Still_Life_1Page_Pitch.pdf"),
-            "Solo Unity 6 prototype  |  Game & multi-floor level design, Maya 3D modeling/rigging, and AI-assisted C# prototyping",
+            "Solo Unity 6 prototype  |  #2 Mechanics, thatgamejam #02 (513 entries)  |  Level design, Maya 3D/rigging & AI-assisted C#",
             "2026",
             [
                 "Designed a 200m, 5-room surrealist puzzle facility centered on a 3-story, 4-stage counterweight atrium where unlocking each animal requires allocating 100% of a 235 kg weight pool across elevators, gap bridges, focus lenses, and gates.",
@@ -633,7 +633,7 @@ def draw_cn_page1_bg(canvas, doc):
         y -= 13.0
 
     canvas.linkURL("https://leficious.com/zh", (80, PAGE_H - 93, 198, PAGE_H - 80), relative=0)
-    canvas.linkURL("https://youtu.be/hphiglctUCw", (204, PAGE_H - 93, 260, PAGE_H - 80), relative=0)
+    canvas.linkURL("https://youtu.be/nz_7lEfaICA", (204, PAGE_H - 93, 260, PAGE_H - 80), relative=0)
 
     photo_path = ensure_opt_photo()
     if photo_path.exists():
@@ -807,9 +807,9 @@ def chinese_resume():
             + link("[英文GDD]", "https://leficious.com/projects/still-life/Still_Life_GDD.pdf", "#148578")
             + " "
             + link("[试玩]", "https://leficious.itch.io/still-life", "#148578"),
-            "UNITY 6 · MAYA · 关卡设计 · 2026",
+            "thatgamejam 机制#2/513 · 2026",
             [
-                "三层立体满额配重与无台词反转：独立负责纵深 200m 的五厅超现实解谜关卡设计（C# 代码由 AI 辅助实现）；核心 2 号房设计三层立体大厅与四阶段 235 kg 满额配重推进（每解锁新动物均须将当前总重 100% 同步分配于升降梯、4.2m 断口桥梁、聚光灯座与门锁，0 kg 剩余），3 号房以“取走即断电”冷风踏板与冲压机齿轮卡塞反转常规逻辑，借操作习惯铺垫终局粉碎机的无台词反转。",
+                "三层立体满额配重与无台词反转：独立负责纵深 200m 的五厅超现实解谜关卡设计（Unity 6，C# 由 AI 辅助实现）；核心 2 号房设计三层立体大厅与四阶段 235 kg 满额配重推进（每解锁新动物均须将当前总重 100% 同步分配于升降梯、4.2m 断口桥梁、聚光灯座与门锁，0 kg 剩余），3 号房以“取走即断电”冷风踏板与冲压机齿轮卡塞反转常规逻辑，借操作习惯铺垫终局粉碎机的无台词反转。",
                 "伙伴行为设计、Maya 建模绑定与空间引导：在 Maya 中自制台灯 3D 模型与 18 骨骼绑定，设计受惊逃跑、角落发抖、抚摸回暖、跳跃跟随与遇险停步五态行为交互，配合聚光定身宝箱怪与三色地面导流线完成零文字教学。",
             ],
             right_w,
@@ -1082,7 +1082,7 @@ def chinese_resume():
 
     links_data = [
         [Paragraph("作品集主站（国内直连）", S_MUTED), Paragraph(link("leficious.com/zh", "https://leficious.com/zh", "#148578"), S_SMALL)],
-        [Paragraph("2026 游戏设计实机混剪", S_MUTED), Paragraph(link("youtu.be/hphiglctUCw", "https://youtu.be/hphiglctUCw", "#148578"), S_SMALL)],
+        [Paragraph("2026 游戏设计实机混剪", S_MUTED), Paragraph(link("youtu.be/nz_7lEfaICA", "https://youtu.be/nz_7lEfaICA", "#148578"), S_SMALL)],
         [
             Paragraph("《Remarque》文档", S_MUTED),
             Paragraph(

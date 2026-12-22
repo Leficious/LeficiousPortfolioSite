@@ -138,8 +138,9 @@ const projectTranslations: Record<string, ProjectTranslation> = {
     summary:
       "第一人称超现实空间解谜：静止无声的动物充当压力板配重、断口桥梁与齿轮塞，而怕黑的台灯伙伴依靠你的引导与温暖前行。",
     scope:
-      "使用 Unity 6 独立完成，源自南加州大学（USC）Peter Brinson 教授课程课题 [情境化玩家角色 4：梦游者（世界作为谜题）](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma)（独立游戏与关卡设计、Maya 建模绑定、AI 辅助 C# 原型）。",
+      "使用 Unity 6 独立完成（thatgamecompany 主办 thatgamejam #02 机制类第 2 名 / 513 份作品），源自南加州大学（USC）Peter Brinson 教授课程课题 [情境化玩家角色 4：梦游者（世界作为谜题）](https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma)（独立游戏与关卡设计、Maya 建模绑定、AI 辅助 C# 原型）。",
     outcomes: [
+      "以独立开发者身份在 thatgamecompany 主办的 thatgamejam #02 中获机制类第 2 名（共 513 份参赛作品）。",
       "搭建涵盖五间展厅的线性设施，核心 2 号房采用无冗余四阶段多层架构，每阶段必须将当前全部解锁配重同步投入升降梯、桥梁、聚光灯座与闸门。",
       "在 Maya 中建模并绑定台灯伙伴，设计其五种响应状态（逃跑、发抖、抚摸回暖、跳跃跟随、遇险停步），配合三色地面导流线实现零 HUD 引导。",
     ],
@@ -162,6 +163,10 @@ const projectTranslations: Record<string, ProjectTranslation> = {
       },
     ],
     references: [
+      {
+        url: "https://itch.io/jam/thatgamejam02/results",
+        label: "thatgamejam #02 赛事结果（机制类第 2 名 / 513 份作品）",
+      },
       {
         url: "https://peterbrinson.github.io/teach/PBOH/Design/Storytelling/Situated-Player-Role-4---The-Dreamer,-World-as-Enigma",
         label: "Peter Brinson：梦游者（世界作为谜题）",
